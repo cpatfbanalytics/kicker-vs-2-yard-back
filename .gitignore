@@ -5,3 +5,4 @@ __pycache__/
 .chrome/
 images/*.html
 .DS_Store
+media/_frames/

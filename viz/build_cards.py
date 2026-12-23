@@ -3,6 +3,7 @@
 Usage: python3 build_cards.py <no_blocks.json> <out_dir>
 Every number on the cards is read from the results file.
 """
+import os
 import json
 import subprocess
 import sys
@@ -170,6 +171,7 @@ def shot(html_path, png_path, profile):
 
 
 def main(res_path, out_dir):
+    out_dir = os.path.abspath(out_dir)
     m = json.load(open(res_path))["matchups"]
     kick_h2h = m["perfect kicker vs exactly-2 back [optimal]"]["win_prob_A"]
     wk = 17 * m["perfect kicker vs average team [optimal]"]["win_prob_A"]
