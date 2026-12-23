@@ -1,6 +1,7 @@
 """Build the README charts from the saved results.
 
-Usage: python3 build_charts.py <results_dir> <out_dir>
+Usage: python3 build_charts.py <results_dir> <out_dir> [--versions]
+--versions also draws the chart that compares the blocked-kick runs.
 Every number is read from the result files. Needs Google Chrome (macOS path) to turn each page into a PNG.
 """
 import os
@@ -92,7 +93,7 @@ def chart_scoring(out_dir, sim, games):
         svg.append(f'<text x="{x + 24:.1f}" y="{y + 96}" class="mut" font-size="20">points a game</text>')
     a, b = rows[0][2], rows[1][2]
     page(out_dir, "chart_scoring", title="How each team scores", eyebrow="How each team scores",
-         headline="Both teams average about 39 points.<br>They get there in different ways.",
+         headline=f"Both teams average about {round((a + b) / 2)} points.<br>They get there in different ways.",
          sub="The back's team scores more touchdowns and turns most of them into 8 points. The kicker's team gets half its points from field goals.",
          svg="".join(svg), foot=f"Averages across {n:,} simulated games with no blocked kicks. After touchdowns means extra points and two-point tries, plus the rare safety.")
 
@@ -135,6 +136,8 @@ def chart_always_kick(out_dir, nb, ak):
     opt_avg = nb["perfect kicker vs average team [optimal]"]["win_prob_A"]
     opt_back = nb["perfect kicker vs exactly-2 back [optimal]"]["win_prob_A"]
     groups = [("AGAINST AN AVERAGE TEAM", opt_avg, ak["always_kick_vs_plain"]), ("AGAINST THE EXACTLY-2 BACK", opt_back, ak["always_kick_vs_rbx"])]
+    lost = round(17 * (opt_avg - ak["always_kick_vs_plain"]))
+    words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
     base, hgt = 400, 340
     svg = [f'<line x1="0" x2="1000" y1="{base}" y2="{base}" stroke="{CHALK}" stroke-opacity=".35" stroke-width="2"/>']
     for t in (25, 50, 75, 100):
@@ -153,7 +156,7 @@ def chart_always_kick(out_dir, nb, ak):
     svg.append(f'<text x="1110" y="150" class="val" font-size="72">{17 * opt_avg:.1f}</text><text x="1112" y="186" class="mut">wins a season with the solved strategy</text>')
     svg.append(f'<text x="1110" y="290" class="val" font-size="72">{17 * ak["always_kick_vs_plain"]:.1f}</text><text x="1112" y="326" class="mut">wins a season kicking every snap</text>')
     page(out_dir, "chart_always_kick", title="Why the kicker should not kick on every snap", eyebrow="Why not just take the 3 every time?",
-         headline="Kicking on every snap costs the<br>kicker's team three wins a season.",
+         headline=f"Kicking on every snap costs the<br>kicker's team {words.get(lost, str(lost))} wins a season.",
          sub="The 3 points are still there on 4th down, so three tries at a touchdown first are close to free. Kicking right away also hands the ball straight back.",
          svg="".join(svg), foot="Kicker's chance to win a game, no blocked kicks. Season wins are 17 times the chance to beat an average team.")
 
@@ -269,7 +272,7 @@ def chart_snap_game(out_dir, results):
     short = {"light box (6 or fewer)": ("LIGHT BOX", "6 or fewer defenders near the line"),
              "standard box (7)": ("STANDARD BOX", "7 defenders near the line"),
              "stacked box (8 or more)": ("STACKED BOX", "8 or more defenders near the line")}
-    x0, cw, y0, rh = 330, 262, 150, 104
+    x0, cw, y0, rh = 330, 364, 150, 118
     svg = [f'<text x="0" y="26" class="mut" font-size="20">THE OFFENSE CALLS</text>',
            f'<text x="{x0}" y="26" class="mut" font-size="20">THE DEFENSE SHOWS</text>']
     for j, b in enumerate(boxes):
@@ -290,15 +293,14 @@ def chart_snap_game(out_dir, results):
             x = x0 + j * cw
             v = table[pl][b]
             svg.append(f'<rect x="{x}" y="{y}" width="{cw - 24}" height="{rh - 16}" rx="8" fill="{CHALK}" fill-opacity=".08"/>')
-            svg.append(f'<text x="{x + (cw - 24) / 2}" y="{y + 58}" class="val" font-size="44" text-anchor="middle">{100 * v:.1f}%</text>')
+            svg.append(f'<text x="{x + (cw - 24) / 2}" y="{y + 68}" class="val" font-size="52" text-anchor="middle">{100 * v:.1f}%</text>')
     val = e["offense_win_prob_by_choice"]["run a play"]
-    rx = x0 + len(boxes) * cw + 30
-    svg.append(f'<text x="{rx}" y="{y0 + 70}" class="val" font-size="76">{100 * val:.1f}%</text>')
-    for k, line in enumerate(["is the offense's chance to win", "the game when both sides use", "their best mix. Neither can", "gain by changing it."]):
-        svg.append(f'<text x="{rx}" y="{y0 + 108 + k * 28}" class="mut">{line}</text>')
+    yr = y0 + 18 + len(plays) * rh + 44
+    svg.append(f'<text x="0" y="{yr}" class="val" font-size="46">{100 * val:.1f}%</text>')
+    svg.append(f'<text x="150" y="{yr - 2}" class="mut" font-size="24">is the offense\'s chance to win the game when both sides use their best mix. Neither can gain by changing it.</text>')
     dn = ["1st", "2nd", "3rd", "4th"][e["down"] - 1]
     where = "midfield" if e["yards_to_goal"] == 50 else (f"its own {100 - e['yards_to_goal']}" if e["yards_to_goal"] > 50 else f"the opposing {e['yards_to_goal']}")
-    h = y0 + 18 + len(plays) * rh + 10
+    h = yr + 20
     page(out_dir, "chart_snap_game", h=max(h, 400), title="How one snap is decided", eyebrow="How the best strategy is found",
          headline="Every snap is a guessing game, and<br>both sides guess as well as possible.",
          sub=f"Example: the {e['offense']} has {dn} and {e['to_go']} at {where}, opening drive, score tied. Each box is the offense's chance to win the game if that call meets that defense.",
@@ -348,7 +350,7 @@ def chart_decisions(out_dir):
          svg="".join(svg), foot="Filled circles are defenders in the box, open circles the rest of the defense, squares the offensive line. Every choice is made to maximize the chance of winning the game.")
 
 
-def main(results, out_dir):
+def main(results, out_dir, with_versions=False):
     out_dir = os.path.abspath(out_dir)
     os.makedirs(out_dir, exist_ok=True)
     sim, games, nb, wb, rm, ak = load(results)
@@ -356,7 +358,8 @@ def main(results, out_dir):
     chart_margins(out_dir, sim, games)
     chart_always_kick(out_dir, nb, ak)
     chart_kick_map(out_dir, ak)
-    chart_versions(out_dir, nb, wb, rm)
+    if with_versions:
+        chart_versions(out_dir, nb, wb, rm)
     chart_assumptions(out_dir)
     chart_decisions(out_dir)
     if os.path.exists(f"{results}/sim/snap_examples.json"):
@@ -365,4 +368,4 @@ def main(results, out_dir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(sys.argv[1], sys.argv[2], "--versions" in sys.argv)

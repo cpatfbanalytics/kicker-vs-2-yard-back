@@ -157,14 +157,16 @@ def spot_label(x):
 
 
 def down_label(d, y, x):
-    return ["1ST", "2ND", "3RD", "4TH"][d - 1] + " & " + ("GOAL" if y >= x else ("15+" if y >= 15 else str(y)))
+    return ["1ST", "2ND", "3RD", "4TH"][d - 1] + " & " + ("GOAL" if y >= x else str(y))
 
 
 def describe(p):
-    """Caption and tags for one snap."""
+    """Caption and tags for one snap, using what the real play behind the outcome was."""
     act, et, net, fl, o, x = p["action"], p["event"], p["net"], p["flags"], p["offense"], p["yards_to_goal"]
+    det = p.get("detail", 0)
     tags = []
     gain = (f"gain of {net}" if net > 0 else ("no gain" if net == 0 else f"loss of {-net}"))
+    turnover = bool(fl & 16) or et == 5
     if act == 3:
         cap = f"Field goal from {x + 18} yards is " + ("good" if et == 4 else "no good")
         if et == 4:
@@ -173,17 +175,29 @@ def describe(p):
         cap = "Punt returned for a touchdown" if et == 5 else f"Punt, {x - (100 - p['aux'])} yards net"
     elif act == 5:
         cap = "Kneel down"
-    elif fl & 1:
+    elif act == 2 and not (fl & 1):
+        cap = "Exactly-2 back carries for 2"
+    elif det == 8 or fl & 1:
         cap = f"Penalty, {abs(net)} yards " + ("on the defense" if net > 0 else "on the offense")
+    elif det == 5:
+        cap = "Pass intercepted" + (" and returned for a touchdown" if et == 5 else "")
+        tags.append(("INTERCEPTION", 1 - o))
+    elif det == 6:
+        cap = "Fumble lost" + (" and returned for a touchdown" if et == 5 else "")
+        tags.append(("FUMBLE", 1 - o))
+    elif turnover:
+        cap = "Turnover"
+        tags.append(("TURNOVER", 1 - o))
+    elif det == 3:
+        cap = "Sack, " + gain
+    elif det == 4:
+        cap = "Quarterback scramble, " + gain
+    elif det == 1:
+        cap = "Pass complete, " + gain
+    elif det == 2:
+        cap = "Pass incomplete" if net == 0 else f"Pass incomplete, penalty yards make it a {gain}"
     else:
-        who = {0: "Pass", 1: "Run", 2: "Exactly-2 back carries"}[act]
-        if fl & 16 or et == 5:
-            cap = ("Pass picked off or fumbled away" if act == 0 else "Fumble lost")
-            tags.append(("TURNOVER", 1 - o))
-        elif act == 2:
-            cap = "Exactly-2 back carries for 2"
-        else:
-            cap = f"{who}, {gain}"
+        cap = ("Run, " if act == 1 else "Pass play, ") + gain
     if et == 3:
         tags.insert(0, ("TOUCHDOWN", o))
     if et == 5:
@@ -191,12 +205,11 @@ def describe(p):
     if et == 6:
         tags.append(("SAFETY", 1 - o))
     if et in (3, 5):
-        conv = p["aux"]
         tags.append(({10: "EXTRA POINT MISSED", 11: "EXTRA POINT GOOD", 20: "TWO-POINT TRY FAILED",
-                      21: "TWO-POINT TRY GOOD"}.get(conv, ""), None))
-    if et == 2 and act <= 2 and not (fl & 16):
+                      21: "TWO-POINT TRY GOOD"}.get(p["aux"], ""), None))
+    if et == 2 and act <= 2 and not turnover:
         tags.append(("TURNOVER ON DOWNS", 1 - o))
-    if et in (0, 1) and act <= 2 and (net >= p["to_go"] or fl & 2) and p["down"] >= 1:
+    if et in (0, 1) and act <= 2 and (net >= p["to_go"] or fl & 2):
         tags.append(("FIRST DOWN", None))
     if fl & 4:
         tags.append(("TIMEOUT, DEFENSE", None))
@@ -310,7 +323,7 @@ def build_beats(game, n_games):
         post = base(p, los=None, fd=None, ball=u_end if arc is None else None, trail=(drive_start, u_end, o) if arc is None and et in (0, 1, 3) else None,
                     chip=(down_label(d, y, x), spot_label(x), o), cap=cap, tags=tags, nwp=len(wp_pts))
         post["score"], post["to"], post["stats"] = list(score), list(to_left), copy.deepcopy(stats)
-        big_tag = any(t[0].startswith(("TURNOVER", "TIMEOUT")) for t in tags)
+        big_tag = any(t[0].startswith(("TURNOVER", "TIMEOUT", "INTERCEPTION", "FUMBLE")) for t in tags)
         post["frames"] = 22 if et in (3, 5) else (14 if et in (4, 6) else (10 if big_tag else (4 if tags else 2)))
         beats.append(post)
         if et == 2 or et == 6:

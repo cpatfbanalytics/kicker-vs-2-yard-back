@@ -131,7 +131,7 @@ ANSWER = r"""<!DOCTYPE html>
   </div>
   <div class="method">
    <div class="m"><b>2,639 real games</b><span>Ten NFL seasons of plays, 2016 to 2025</span></div>
-   <div class="m"><b>1.7 billion situations</b><span>solved per matchup, both coaches always optimal</span></div>
+   <div class="m"><b>3.1 billion situations</b><span>solved per matchup, both coaches always optimal</span></div>
    <div class="m"><b>__ROBUST_FIG__</b><span>__ROBUST_TXT__</span></div>
   </div>
  </div>
