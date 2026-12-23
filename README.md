@@ -7,7 +7,7 @@ You are an NFL general manager. Every other player on your roster is league aver
 
 Which one wins you more games? This project answers it with ten seasons of real NFL plays and a computer model in which both coaches always make the smartest possible call.
 
-> **Corrected.** An earlier version of this page had the back winning head to head 57 to 43. That version treated any distance longer than 15 yards to go as 15, which made long conversions too easy. With distances tracked up to 30 yards the result is 54 to 46. The headline numbers, charts and video below use the corrected model. The blocked-kick and 2-yard-floor versions are still being rerun.
+> **Corrected.** An earlier version of this page had the back winning head to head 57 to 43. That version treated any distance longer than 15 yards to go as 15, which made long conversions too easy. With distances tracked up to 30 yards the result is 54 to 46. Every number, chart and video on this page now uses the corrected model.
 
 ![Question card](images/kicker_vs_back_question.png)
 
@@ -75,9 +75,14 @@ The smart version of the kicker's team only kicks early when it is pinned near i
 
 ## Does the answer hold up?
 
-The head-to-head result was also solved with both teams calling passes and runs at real NFL rates, instead of the pass-heavy mix the model prefers. The back still wins, 52 to 48.
+The head-to-head matchup was solved again under different assumptions. The back wins in every one.
 
-Two other versions are being rerun with the corrected model: one where the kicker's kicks can be blocked at real rates, and one with a back whose carries can never gain less than 2 yards but can still break long runs. In the earlier runs the back won head to head when kicks could be blocked, and the 2-yard-floor back was much stronger than either player above. Details are in the [method notes](docs/method.md).
+![Does the answer hold up](images/chart_versions.png)
+
+- **Real play-calling.** Both teams call passes and runs at real NFL rates, instead of the pass-heavy mix the model prefers. The back still wins, 52 to 48.
+- **Blocked kicks.** The kicker never misses, but his kicks can be blocked at the real rate for their distance. The back wins 59 to 41. No real kick in the data is longer than 70 yards, so nobody knows how often a 90-yard try would be blocked. If the risk keeps rising with distance, the back wins 63 to 37.
+
+A different back was tested too: one whose carries can never gain less than 2 yards but can still break long runs. He is much stronger than either player above. His team beats an average team 87% of the time, about 14.8 wins a season, and beats the kicker's team 76% of the time when kicks can be blocked. Details are in the [method notes](docs/method.md).
 
 ## The rules of the thought experiment
 

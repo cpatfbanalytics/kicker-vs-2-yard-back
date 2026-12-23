@@ -8,7 +8,7 @@ Win probability is the chance to win a single game, with a tie after overtime co
 
 The first published version tracked distance to go only up to 15 yards, so a 3rd and 28 was solved as a 3rd and 15. That made long conversions too easy and helped the back's team more than the kicker's, because the back's team depends on first downs. Distance is now tracked up to 30 yards (in the real data 4% of snaps have more than 15 to go and 0.04% have more than 30). The back's head-to-head number moved from 56.9% to 54.1%.
 
-Everything on this page uses the corrected model except the two variant sections marked as awaiting a rerun.
+Every result on this page uses the corrected model. The blocked-kick numbers moved the same way: with flat block risk the back's head-to-head number went from 61.0% to 58.6%.
 
 ## Results
 
@@ -57,30 +57,28 @@ At the opening kickoff of a tied game against an average team, the solved strate
 
 ### Variant: the perfect kicker can be blocked
 
-*Awaiting a rerun: the numbers in this section were computed before the distance correction.*
-
 Here the kicker never misses, but his kicks are blocked at the real rate for their distance. No real kick in the data is longer than 70 yards, so there are two assumptions for longer kicks: block risk stays flat at the 70-yard level (7.6%), or it keeps rising with distance (19% at 90 yards, 41% at 110).
 
-| Matchup, fully optimal play-calling | Flat block risk past 70 yards | Rising block risk |
-|---|---|---|
-| Kicker beats an average team | 75.0% | 69.7% |
-| Exactly-2 back beats an average team | 77.3% | 77.3% |
-| Exactly-2 back beats the kicker | 61.0% | 65.2% |
+| Matchup | Play-calling | Flat block risk past 70 yards | Rising block risk |
+|---|---|---|---|
+| Exactly-2 back beats the kicker | Fully optimal | 58.6% | 63.2% |
+| Exactly-2 back beats the kicker | Real rates | 56.9% | 61.6% |
+| Kicker beats an average team | Fully optimal | 76.3% | 70.9% |
+| Kicker beats an average team | Real rates | 78.6% | 73.2% |
 
-With real play-calling rates the back beats the kicker 59.2% (flat) or 63.5% (rising).
+The exactly-2 back beats an average team 76.7% of the time in this version (76.9% with real play-calling rates), almost unchanged from the headline version. With flat block risk the kicker's team projects to 13.0 wins instead of 13.8, level with the back's team. With rising block risk it projects to 12.0.
 
 ### Variant: a back with a 2-yard floor
 
-*Awaiting a rerun: the numbers in this section were computed before the distance correction.*
-
-This back is a league-average runner whose carries can never gain less than 2 yards. Each carry is a real running back run from the data with any gain under 2 raised to 2. He still fumbles at the real rate. These numbers use blockable kicks with flat block risk.
+This back is a league-average runner whose carries can never gain less than 2 yards. Each carry is a real running back run from the data with any gain under 2 raised to 2. He still fumbles at the real rate. These numbers use blockable kicks.
 
 | Matchup | Fully optimal | Real play-calling rates |
 |---|---|---|
-| Floor-2 back beats an average team | 87.2% | 88.6% |
-| Floor-2 back beats the kicker | 76.9% | 77.9% |
+| Floor-2 back beats an average team | 87.2% | 88.5% |
+| Floor-2 back beats the kicker, flat block risk | 75.9% | 76.9% |
+| Floor-2 back beats the kicker, rising block risk | 78.8% | 79.8% |
 
-He carries 77 to 85 times a game in the fully optimal strategy. Nothing in the model accounts for fatigue or injury. In the real play-calling version the defense gets its best box on every one of his carries, which is the harsh case for him.
+His team projects to 14.8 wins in a 17-game season. Nothing in the model accounts for fatigue or injury. In the real play-calling version the defense gets its best box on every one of his carries, which is the harsh case for him.
 
 ## How it works
 
@@ -133,8 +131,8 @@ The data cannot show how defenses would adjust to an offense that passes every d
 ## Checks
 
 - An even matchup (average team against average team) solves to exactly 50%.
-- With real play-calling and real fourth-down habits, the model produces 21.4 points and 74.4 snaps per team per game against 22.8 and 72.8 in the real games. Per drive it produces 2.10 points against 2.17 real, and a touchdown on 23.0% of drives against 24.5% real. So the model runs about 6% low on scoring.
-- Halving the clock step from 10 seconds to 5 moved no result by more than 2.2 percentage points.
+- With real play-calling and real fourth-down habits, the model produces 21.3 points and 74.5 snaps per team per game against 22.8 and 72.8 in the real games. Per drive it produces 2.05 points against 2.17 real, and a touchdown on 22.3% of drives against 24.5% real. So the model runs 5 to 7% low on scoring.
+- Halving the clock step from 10 seconds to 5 moved no result by more than 2.2 percentage points. This check was run on the version before the distance correction and has not been repeated.
 - The 10,000 forward-simulated games reproduce the solved win probability (see "Playing games forward").
 
 ## Limits
@@ -161,9 +159,9 @@ python3 sim/load_part.py data/participation cache/part.pkl
 python3 sim/run_no_blocks.py cache results/no_blocks.json 5 28
 python3 sim/check_always_kick.py cache results/always_kick.json
 
-# last argument: 6 also tracks points, special-player plays and snaps; 1 tracks win probability only
-python3 sim/run_optimal.py cache results/optimal_with_blocks.json 5 28 6
-python3 sim/run_real_mix.py cache results/real_mix_with_blocks.json 5 28 6
+# last argument: 1 tracks win probability only, as in the saved results; 6 also tracks points, special-player plays and snaps
+python3 sim/run_optimal.py cache results/optimal_with_blocks.json 5 28 1
+python3 sim/run_real_mix.py cache results/real_mix_with_blocks.json 5 28 1
 
 # forward games: the solve step writes about 14 GB to cache/, the run step takes games and starting seed
 python3 sim/simulate_games.py solve cache
@@ -172,7 +170,7 @@ python3 sim/snap_examples.py cache results/sim/snap_examples.json
 python3 sim/chart_tables.py cache results/sim/chart_tables.json
 
 python3 viz/build_cards.py results/no_blocks.json images
-python3 viz/build_charts.py results images --versions
+python3 viz/build_charts.py results images
 python3 viz/make_video.py results/sim media
 ```
 

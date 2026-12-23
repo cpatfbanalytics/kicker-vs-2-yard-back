@@ -1,7 +1,6 @@
 """Build the README charts from the saved results.
 
-Usage: python3 build_charts.py <results_dir> <out_dir> [--versions]
---versions also draws the chart that compares the blocked-kick runs.
+Usage: python3 build_charts.py <results_dir> <out_dir>
 Every number is read from the result files. Needs Google Chrome (macOS path) to turn each page into a PNG.
 """
 import os
@@ -531,7 +530,7 @@ def chart_back_usage(out_dir, tables):
          svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games against the perfect kicker's team. Most first downs are 1st and 10, where he almost never carries.")
 
 
-def main(results, out_dir, with_versions=False):
+def main(results, out_dir):
     out_dir = os.path.abspath(out_dir)
     os.makedirs(out_dir, exist_ok=True)
     sim, games, nb, wb, rm, ak = load(results)
@@ -539,8 +538,7 @@ def main(results, out_dir, with_versions=False):
     chart_margins(out_dir, sim, games)
     chart_always_kick(out_dir, nb, ak)
     chart_kick_map(out_dir, ak)
-    if with_versions:
-        chart_versions(out_dir, nb, wb, rm)
+    chart_versions(out_dir, nb, wb, rm)
     chart_assumptions(out_dir)
     chart_decisions(out_dir)
     if os.path.exists(f"{results}/sim/snap_examples.json"):
@@ -556,4 +554,4 @@ def main(results, out_dir, with_versions=False):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], "--versions" in sys.argv)
+    main(sys.argv[1], sys.argv[2])
