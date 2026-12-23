@@ -183,7 +183,7 @@ def chart_kick_map(out_dir, ak):
                 svg.append(f'<text x="{(xa + xb) / 2:.1f}" y="{y + 44}" class="ink" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="1.5">KICKS FROM ANYWHERE</text>')
                 txt = ""
             else:
-                svg.append(f'<text x="{xb + 16:.1f}" y="{y + 43}" class="mut">kicks right away from his own 1 to his own {own_hi}, {txt}</text>')
+                svg.append(f'<text x="{xb + 16:.1f}" y="{y + 43}" class="mut">kicks right away inside his own {own_hi + 1}</text>')
         for t in range(90, 9, -10):
             xx = x0 + (99 - t) * px
             svg.append(f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{y + 56}" y2="{y + 68}" stroke="{CHALK}" stroke-opacity=".4" stroke-width="2"/>')
@@ -350,6 +350,187 @@ def chart_decisions(out_dir):
          svg="".join(svg), foot="Filled circles are defenders in the box, open circles the rest of the defense, squares the offensive line. Every choice is made to maximize the chance of winning the game.")
 
 
+GO, FGC, PUNT = "#00a888", "#d28e05", "#5d6d63"
+
+
+def chart_fourth_down(out_dir, tables):
+    grids = tables["fourth_down"]["choice"]
+    cols = {0: GO, 1: FGC, 2: PUNT}
+    pw, rh, top = 672, 25, 74
+    cw = pw / 99.0
+    svg = []
+    for pi, (team, key, tcol) in enumerate((("EXACTLY-2 BACK'S TEAM", "back's team", BACK), ("PERFECT KICKER'S TEAM", "kicker's team", KICK))):
+        x0 = pi * 752
+        svg.append(chip(x0 + 44, 30, tcol) + f'<text x="{x0 + 78}" y="30" class="lab">{team}</text>')
+        for r, row in enumerate(grids[key]):
+            y = top + r * rh
+            c0, start = None, 0
+            cells = [row[99 - 1 - k] for k in range(99)]          # left to right: own goal line to the opposing goal line
+            for k in range(100):
+                c = cells[k] if k < 99 else None
+                if c != c0:
+                    if c0 is not None and c0 >= 0:
+                        svg.append(f'<rect x="{x0 + 44 + start * cw:.1f}" y="{y}" width="{(k - start) * cw + 0.4:.1f}" height="{rh - 2}" fill="{cols[c0]}"/>')
+                    c0, start = c, k
+            if r in (0, 4, 9, 14):
+                svg.append(f'<text x="{x0 + 34}" y="{y + 18}" class="mut" font-size="18" text-anchor="end">{r + 1}</text>')
+        yb = top + 15 * rh + 22
+        for t, lab, anchor in ((0, "own goal line", "start"), (49.5, "midfield", "middle"), (99, "opposing goal line", "end")):
+            svg.append(f'<text x="{x0 + 44 + t * cw:.1f}" y="{yb}" class="mut" font-size="18" text-anchor="{anchor}">{lab}</text>')
+        svg.append(f'<text x="{x0}" y="{top - 14}" class="mut" font-size="16">YARDS TO GO</text>')
+    ly = top + 15 * rh + 70
+    lx = 44
+    for col, lab in ((GO, "GO FOR IT"), (FGC, "KICK A FIELD GOAL"), (PUNT, "PUNT")):
+        svg.append(f'<rect x="{lx}" y="{ly - 20}" width="22" height="22" rx="5" fill="{col}"/><text x="{lx + 34}" y="{ly}" class="lab" font-size="20">{lab}</text>')
+        lx += 80 + 13.5 * len(lab)
+    page(out_dir, "chart_fourth_down", h=ly + 16, title="Fourth-down choices for both teams", eyebrow="Fourth down",
+         headline="On fourth down the back's team goes for it<br>and the kicker's team takes the points.",
+         sub="The best fourth-down choice from every spot on the field, at the opening kickoff of a tied game.",
+         svg="".join(svg), foot="From the solved strategies with no blocked kicks. Rows are yards to go, columns are field position.")
+
+
+def chart_wp_game(out_dir, results):
+    g = json.load(open(f"{results}/sim/typical_game.json"))
+    tick = g["tick_seconds"]
+    x0, x1, y0, y1 = 70, 1424, 20, 420
+    X = lambda sec: x0 + (x1 - x0) * sec / 3600.0
+    Y = lambda wp_back: y1 - (y1 - y0) * wp_back
+    pts, marks = [], []
+    final = None
+    for p in g["plays"]:
+        if p["row_type"] == 3:
+            final = (p["points_A"], p["points_B"])
+            continue
+        sec = (p["half"] - 1) * 1800 + (360 * tick - max(p["ticks_left"], 0) * tick)
+        pts.append((sec, 1 - p["win_prob_A"]))
+        if p["row_type"] == 0 and p["event"] in (3, 4, 5):
+            scorer = p["offense"] if p["event"] in (3, 4) else 1 - p["offense"]
+            marks.append((sec, "fg" if p["event"] == 4 else "td", scorer))
+    pts.append((3600, 1.0 if final[1] > final[0] else 0.0))
+    svg = []
+    for q in range(5):
+        svg.append(f'<line x1="{X(q * 900):.1f}" x2="{X(q * 900):.1f}" y1="{y0}" y2="{y1}" stroke="{CHALK}" stroke-opacity=".12" stroke-width="2"/>')
+        if q < 4:
+            svg.append(f'<text x="{X(q * 900 + 450):.1f}" y="{y1 + 34}" class="mut" text-anchor="middle">{["1st", "2nd", "3rd", "4th"][q]} quarter</text>')
+    for v in (0, 0.5, 1):
+        svg.append(f'<line x1="{x0}" x2="{x1}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{CHALK}" stroke-opacity="{0.45 if v == 0.5 else 0.12}" stroke-width="2"/>')
+        svg.append(f'<text x="{x0 - 12}" y="{Y(v) + 7:.1f}" class="mut" font-size="20" text-anchor="end">{100 * v:.0f}%</text>')
+    mid = Y(0.5)
+    path = " ".join(f"{X(t):.1f},{Y(w):.1f}" for t, w in pts)
+    svg.append(f'<clipPath id="up"><rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{mid - y0}"/></clipPath><clipPath id="dn"><rect x="{x0}" y="{mid}" width="{x1 - x0}" height="{y1 - mid}"/></clipPath>')
+    area = f"{X(0):.1f},{mid:.1f} {path} {X(3600):.1f},{mid:.1f}"
+    svg.append(f'<polygon points="{area}" fill="{BACK}" fill-opacity=".45" clip-path="url(#up)"/><polygon points="{area}" fill="{KICK}" fill-opacity=".45" clip-path="url(#dn)"/>')
+    svg.append(f'<polyline points="{path}" fill="none" stroke="{CHALK}" stroke-width="3" stroke-linejoin="round"/>')
+    wp_at = dict(pts)
+    for sec, kind, team in marks:
+        col = BACK if team == 1 else KICK
+        later = [w for t, w in pts if t > sec]
+        yv = Y(later[0] if later else pts[-1][1])
+        if kind == "td":
+            svg.append(f'<circle cx="{X(sec):.1f}" cy="{yv:.1f}" r="10" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+        else:
+            svg.append(f'<rect x="{X(sec) - 7:.1f}" y="{yv - 7:.1f}" width="14" height="14" fill="{col}" stroke="{INK}" stroke-width="2.5"/>')
+    svg.append(f'<text x="{x0 + 14}" y="{y0 + 26}" class="lab" font-size="18">BACK\'S TEAM FAVORED</text><text x="{x0 + 14}" y="{y1 - 12}" class="lab" font-size="18">KICKER\'S TEAM FAVORED</text>')
+    lx = 880
+    svg.append(f'<circle cx="{lx}" cy="{y1 + 62}" r="9" fill="{CHALK2}"/><text x="{lx + 18}" y="{y1 + 69}" class="mut" font-size="20">touchdown</text>'
+               f'<rect x="{lx + 150}" y="{y1 + 55}" width="14" height="14" fill="{CHALK2}"/><text x="{lx + 174}" y="{y1 + 69}" class="mut" font-size="20">field goal</text>'
+               + chip(lx + 300, y1 + 73, BACK) + f'<text x="{lx + 330}" y="{y1 + 69}" class="mut" font-size="20">back</text>'
+               + chip(lx + 400, y1 + 73, KICK) + f'<text x="{lx + 430}" y="{y1 + 69}" class="mut" font-size="20">kicker</text>')
+    lead = sum(1 for (t, w) in pts if w > 0.5) / len(pts)
+    page(out_dir, "chart_wp_game", h=y1 + 84, title="Win probability through the typical simulated game", eyebrow="The typical game, play by play",
+         headline=f"The typical game ended back {final[1]}, kicker {final[0]}.<br>Here is how the chance to win moved.",
+         sub=f"Chance to win after every play of simulated game {g['sim_number']:,}, the one closest to the middle of all {g['of_games']:,}.",
+         svg="".join(svg), foot="The line is the back's team's chance to win under the solved strategies. Each mark is a score by the team shown.")
+
+
+def _binom(n, p):
+    from math import comb
+    return [comb(n, k) * p ** k * (1 - p) ** (n - k) for k in range(n + 1)]
+
+
+def chart_season(out_dir, nb):
+    pk = nb["perfect kicker vs average team [optimal]"]["win_prob_A"]
+    pb = nb["exactly-2 back vs average team [optimal]"]["win_prob_A"]
+    dk, db = _binom(17, pk), _binom(17, pb)
+    lo = 8
+    top = max(max(dk), max(db))
+    x0, gw, base, hgt = 20, 104, 400, 330
+    svg = [f'<line x1="0" x2="{x0 + (18 - lo) * gw}" y1="{base}" y2="{base}" stroke="{CHALK}" stroke-opacity=".35" stroke-width="2"/>']
+    for k in range(lo, 18):
+        x = x0 + (k - lo) * gw
+        for j, (dist, col) in enumerate(((db, BACK), (dk, KICK))):
+            h = hgt * dist[k] / top
+            svg.append(f'<rect x="{x + j * 44}" y="{base - h:.1f}" width="40" height="{h:.1f}" rx="5" fill="{col}"/>')
+            if dist[k] >= 0.10:
+                svg.append(f'<text x="{x + j * 44 + 20}" y="{base - h - 10:.1f}" class="mut" font-size="19" text-anchor="middle">{100 * dist[k]:.0f}%</text>')
+        svg.append(f'<text x="{x + 42}" y="{base + 34}" class="lab" font-size="22" text-anchor="middle">{k}</text>')
+    svg.append(f'<text x="{x0 + (18 - lo) * gw / 2:.0f}" y="{base + 70}" class="mut" text-anchor="middle">wins in a 17-game season</text>')
+    rx = x0 + (18 - lo) * gw + 40
+    for i, (name, col, p, dist) in enumerate((("EXACTLY-2 BACK", BACK, pb, db), ("PERFECT KICKER", KICK, pk, dk))):
+        y = 60 + i * 150
+        svg.append(chip(rx, y, col) + f'<text x="{rx + 34}" y="{y}" class="lab">{name}</text>')
+        svg.append(f'<text x="{rx}" y="{y + 52}" class="val" font-size="48">{17 * p:.1f} wins</text>')
+        svg.append(f'<text x="{rx}" y="{y + 82}" class="mut" font-size="21">on average, {100 * sum(dist[14:]):.0f}% chance of 14 or more</text>')
+    page(out_dir, "chart_season", h=base + 84, title="Chance of each win total over a 17-game season", eyebrow="A full season",
+         headline=f"Both teams win about {17 * pb:.0f} or {17 * pk:.0f} games a season.<br>The kicker's team wins a little more.",
+         sub="Chance of each win total against a schedule of average teams.",
+         svg="".join(svg), foot="Each game is treated as an independent game against an average team, using the solved win chances with no blocked kicks.")
+
+
+def chart_fg_distance(out_dir, tables):
+    sim_d = tables["usage"]["kicker_field_goal_tries"]
+    real = tables["real_field_goal_tries"]
+    bins = list(range(20, 120, 5))
+    def shares(by):
+        tot = sum(by)
+        return [sum(by[b:b + 5]) / tot for b in bins]
+    a, r = shares(sim_d["by_distance"]), shares(real["by_distance"])
+    top = max(max(a), max(r))
+    x0, bw, base, hgt = 0, 71.2, 400, 340
+    svg = [f'<line x1="0" x2="1424" y1="{base}" y2="{base}" stroke="{CHALK}" stroke-opacity=".35" stroke-width="2"/>']
+    for i, b in enumerate(bins):
+        x = x0 + i * bw
+        h = hgt * a[i] / top
+        svg.append(f'<rect x="{x + 4:.1f}" y="{base - h:.1f}" width="{bw - 8:.1f}" height="{h:.1f}" rx="5" fill="{KICK}"/>')
+        hr = hgt * r[i] / top
+        if r[i] > 0.0005:
+            svg.append(f'<rect x="{x + 12:.1f}" y="{base - hr:.1f}" width="{bw - 24:.1f}" height="{hr:.1f}" rx="3" fill="none" stroke="{CHALK}" stroke-width="2.5" stroke-dasharray="1 0"/>')
+        if i % 2 == 0:
+            svg.append(f'<text x="{x + bw / 2:.1f}" y="{base + 32}" class="mut" font-size="20" text-anchor="middle">{b}</text>')
+    svg.append(f'<text x="712" y="{base + 68}" class="mut" text-anchor="middle">length of the field goal try, in yards</text>')
+    lx = 880
+    svg.append(f'<rect x="{lx}" y="26" width="26" height="22" rx="5" fill="{KICK}"/><text x="{lx + 38}" y="45" class="mut">the perfect kicker, simulated</text>'
+               f'<rect x="{lx + 2}" y="64" width="22" height="20" rx="3" fill="none" stroke="{CHALK}" stroke-width="2.5"/><text x="{lx + 38}" y="82" class="mut">real NFL kicks, 2016 to 2025</text>')
+    page(out_dir, "chart_fg_distance", h=base + 84, title="Length of the perfect kicker's field goal tries", eyebrow="How the kicker gets used",
+         headline=f"His typical field goal is from {sim_d['median_distance']:.0f} yards.<br>The longest real one made is {real['longest_made']}.",
+         sub=f"He tries {sim_d['per_game']:.1f} a game and {100 * sim_d['share_60_or_longer']:.0f}% are from 60 yards or longer. For real NFL kickers that share is {100 * real['share_60_or_longer']:.0f}%.",
+         svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games, no blocked kicks, and {real['tries']:,} real field goal tries. Bars show the share of tries in each 5-yard range.")
+
+
+def chart_back_usage(out_dir, tables):
+    snaps = tables["usage"]["back_team_snaps_by_down_and_to_go"]
+    carries = tables["usage"]["back_carries_by_down_and_to_go"]
+    x0, cw, y0, rh = 150, 124, 64, 96
+    svg = [f'<text x="{x0}" y="16" class="mut" font-size="18">YARDS TO GO</text>']
+    for c in range(10):
+        svg.append(f'<text x="{x0 + c * cw + (cw - 8) / 2:.0f}" y="{y0 - 2}" class="lab" font-size="20" text-anchor="middle" dy="-6">{c + 1}</text>')
+    for d in range(4):
+        y = y0 + 18 + d * rh
+        svg.append(f'<text x="0" y="{y + 54}" class="lab">{["1ST", "2ND", "3RD", "4TH"][d]} DOWN</text>')
+        for c in range(10):
+            share = carries[d][c] / max(snaps[d][c], 1)
+            x = x0 + c * cw
+            svg.append(f'<rect x="{x}" y="{y}" width="{cw - 8}" height="{rh - 8}" rx="7" fill="{CHALK}" fill-opacity=".07"/>')
+            svg.append(f'<rect x="{x}" y="{y}" width="{cw - 8}" height="{rh - 8}" rx="7" fill="{BACK}" fill-opacity="{share:.3f}"/>')
+            tc = INK if share > 0.6 else CHALK
+            svg.append(f'<text x="{x + (cw - 8) / 2:.0f}" y="{y + 56}" font-size="34" font-weight="900" fill="{tc}" text-anchor="middle">{100 * share:.0f}%</text>')
+    per_game = tables["usage"]["calls_per_game"]["back's team"]["exactly-2 back carry"]
+    page(out_dir, "chart_back_usage", h=y0 + 18 + 4 * rh + 6, title="How often the exactly-2 back carries, by down and distance", eyebrow="How the back gets used",
+         headline="The back gets the ball when a sure<br>2 yards is exactly enough.",
+         sub=f"Share of his team's snaps where he carries, by down and yards to go. He carries about {per_game:.0f} times a game.",
+         svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games against the perfect kicker's team. Most first downs are 1st and 10, where he almost never carries.")
+
+
 def main(results, out_dir, with_versions=False):
     out_dir = os.path.abspath(out_dir)
     os.makedirs(out_dir, exist_ok=True)
@@ -364,6 +545,13 @@ def main(results, out_dir, with_versions=False):
     chart_decisions(out_dir)
     if os.path.exists(f"{results}/sim/snap_examples.json"):
         chart_snap_game(out_dir, results)
+    chart_wp_game(out_dir, results)
+    chart_season(out_dir, nb)
+    if os.path.exists(f"{results}/sim/chart_tables.json"):
+        tables = json.load(open(f"{results}/sim/chart_tables.json"))
+        chart_fourth_down(out_dir, tables)
+        chart_fg_distance(out_dir, tables)
+        chart_back_usage(out_dir, tables)
     print("charts written to", out_dir)
 
 

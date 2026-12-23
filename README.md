@@ -18,6 +18,10 @@ Which one wins you more games? This project answers it with ten seasons of real 
 
 ![Answer card](images/kicker_vs_back_answer.png)
 
+Either player turns an average roster into a 13 or 14 win team. Over a full season against average opponents, the kicker's team finishes a little ahead:
+
+![Season win totals](images/chart_season.png)
+
 ## Watch a typical game
 
 The matchup was played out 10,000 times, snap by snap. This is the game whose box score is closest to the middle of all of them: the back's team wins 35 to 32.
@@ -25,6 +29,10 @@ The matchup was played out 10,000 times, snap by snap. This is the game whose bo
 ![The typical simulated game](media/typical_game.gif)
 
 The line under the scoreboard is each team's chance to win as the game goes on. There is a smoother [MP4 version](media/typical_game.mp4) too.
+
+The same game as a single chart, with every score marked:
+
+![Win probability through the typical game](images/chart_wp_game.png)
 
 ## What 10,000 games look like
 
@@ -40,6 +48,20 @@ Both teams average about 38 points, but they get there differently:
 - **The back's team scores touchdowns worth 8.** His two-point tries work 97% of the time, because only a penalty can stop a guaranteed 2 yards.
 - **The back's team almost never gives the ball up.** Fourth and 2 or shorter is automatic, so it goes for it on fourth down about 12 times a game and runs 105 plays to the kicker's 68.
 - **The kicker's team never comes away empty.** It kicks about 6 field goals a game and makes all of them, including from its own side of the field.
+
+## How each superpower gets used
+
+The back does not carry on every play. He averages about 27 carries a game, and they come when a sure 2 yards finishes the job: almost always on 4th and 1 or 2 and on 3rd and 2 to 4, and almost never on 1st and 10.
+
+![When the back carries](images/chart_back_usage.png)
+
+The kicker turns the whole field into scoring range. He tries about 6 field goals a game, and his typical kick is from 77 yards. The longest real field goal made in ten seasons of data is 68.
+
+![Length of the kicker's field goals](images/chart_fg_distance.png)
+
+Fourth down is where the two teams look most different. The back's team keeps the ball, going for it almost everywhere when it needs 9 yards or less. The kicker's team takes the points from almost anywhere, and only goes for it on short yardage close to the other end zone.
+
+![Fourth-down choices](images/chart_fourth_down.png)
 
 ## Why not just kick every time?
 
@@ -118,6 +140,7 @@ python3 sim/run_no_blocks.py cache results/no_blocks.json 5 28
 python3 sim/simulate_games.py solve cache
 python3 sim/simulate_games.py run cache results/sim 10000 1
 python3 sim/snap_examples.py cache results/sim/snap_examples.json
+python3 sim/chart_tables.py cache results/sim/chart_tables.json
 python3 sim/check_always_kick.py cache results/always_kick.json
 python3 viz/build_cards.py results/no_blocks.json images
 python3 viz/build_charts.py results images

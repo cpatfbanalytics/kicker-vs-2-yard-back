@@ -169,6 +169,7 @@ python3 sim/run_real_mix.py cache results/real_mix_with_blocks.json 5 28 6
 python3 sim/simulate_games.py solve cache
 python3 sim/simulate_games.py run cache results/sim 10000 1
 python3 sim/snap_examples.py cache results/sim/snap_examples.json
+python3 sim/chart_tables.py cache results/sim/chart_tables.json
 
 python3 viz/build_cards.py results/no_blocks.json images
 python3 viz/build_charts.py results images --versions
@@ -191,6 +192,7 @@ The download is about 480 MB. Each run script skips matchups already present in 
 | `sim/check_always_kick.py` | The kick-on-every-snap comparison |
 | `sim/simulate_games.py` | Plays full games forward under the solved strategies |
 | `sim/snap_examples.py` | Writes out the play-call and box choice for a few example snaps |
+| `sim/chart_tables.py` | Usage tables from 3,000 recorded games and the fourth-down choice from every spot |
 | `viz/build_cards.py` | The question and answer cards |
 | `viz/build_charts.py` | The README charts |
 | `viz/make_video.py`, `viz/encode_mp4.swift` | The typical-game GIF and MP4 |
