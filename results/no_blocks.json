@@ -38,25 +38,25 @@
     "kicker",
     "rbx"
    ],
-   "win_prob_A": 0.4313965701522324,
-   "win_prob_A_if_A_receives_first": 0.4296885590655326,
-   "win_prob_A_if_B_receives_first": 0.43310458123893214,
-   "overtime_win_prob_A": 0.5097016270615923,
-   "overtime_A_if_A_first": 0.5589463818062946,
-   "overtime_A_if_B_first": 0.46045687231689,
+   "win_prob_A": 0.45923520053159944,
+   "win_prob_A_if_A_receives_first": 0.4574449513995582,
+   "win_prob_A_if_B_receives_first": 0.4610254496636407,
+   "overtime_win_prob_A": 0.5226891412976001,
+   "overtime_A_if_A_first": 0.5690156652253194,
+   "overtime_A_if_B_first": 0.4763626173698809,
    "play_calling": "optimal",
    "policy_at_kickoff_tied": {
     "A offense (perfect kicker)": {
      "1st&10 own 25": {
       "offense": {
-       "pass": 0.48,
-       "run": 0.52,
+       "pass": 0.47,
+       "run": 0.53,
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.77,
+       "light": 0.72,
        "standard": 0.0,
-       "stacked": 0.23
+       "stacked": 0.28
       }
      },
      "1st&10 midfield": {
@@ -97,14 +97,14 @@
      },
      "3rd&2 midfield": {
       "offense": {
-       "pass": 0.45,
-       "run": 0.55,
+       "pass": 0.44,
+       "run": 0.56,
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.74,
+       "light": 0.75,
        "standard": 0.0,
-       "stacked": 0.26
+       "stacked": 0.25
       }
      },
      "3rd&8 midfield": {
@@ -169,14 +169,14 @@
      },
      "1st&10 opp 25": {
       "offense": {
-       "pass": 0.79,
-       "run": 0.21,
+       "pass": 0.8,
+       "run": 0.2,
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.85,
+       "light": 0.81,
        "standard": 0.0,
-       "stacked": 0.15
+       "stacked": 0.19
       }
      },
      "2nd&5 midfield": {
@@ -289,12 +289,12 @@
     "kicker",
     "plain"
    ],
-   "win_prob_A": 0.796352768576839,
-   "win_prob_A_if_A_receives_first": 0.7956573881270373,
-   "win_prob_A_if_B_receives_first": 0.7970481490266407,
-   "overtime_win_prob_A": 0.6302373431241008,
-   "overtime_A_if_A_first": 0.6393947461080061,
-   "overtime_A_if_B_first": 0.6210799401401956,
+   "win_prob_A": 0.8114539816721169,
+   "win_prob_A_if_A_receives_first": 0.8108450515806795,
+   "win_prob_A_if_B_receives_first": 0.8120629117635543,
+   "overtime_win_prob_A": 0.6389986620402387,
+   "overtime_A_if_A_first": 0.6475927637414338,
+   "overtime_A_if_B_first": 0.6304045603390436,
    "play_calling": "optimal",
    "policy_at_kickoff_tied": {
     "A offense (perfect kicker)": {
@@ -305,9 +305,9 @@
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.76,
+       "light": 0.68,
        "standard": 0.0,
-       "stacked": 0.24
+       "stacked": 0.32
       }
      },
      "1st&10 midfield": {
@@ -348,8 +348,8 @@
      },
      "3rd&2 midfield": {
       "offense": {
-       "pass": 0.4,
-       "run": 0.6,
+       "pass": 0.39,
+       "run": 0.61,
        "special back": 0.0
       },
       "defense box": {
@@ -376,8 +376,8 @@
      "4th&10 own 30": "FIELD GOAL",
      "4th&goal at 2": {
       "offense": {
-       "pass": 0.98,
-       "run": 0.02,
+       "pass": 0.97,
+       "run": 0.03,
        "special back": 0.0
       },
       "defense box": {
@@ -387,9 +387,9 @@
       }
      },
      "field goal use": {
-      "down 1, 10 to go": "kicks from 16 of 90 yard lines; farthest is own 1",
-      "down 2, 10 to go": "kicks from 21 of 90 yard lines; farthest is own 1",
-      "down 3, 10 to go": "kicks from 23 of 90 yard lines; farthest is own 1",
+      "down 1, 10 to go": "kicks from 18 of 90 yard lines; farthest is own 1",
+      "down 2, 10 to go": "kicks from 23 of 90 yard lines; farthest is own 1",
+      "down 3, 10 to go": "kicks from 25 of 90 yard lines; farthest is own 1",
       "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
      }
     },
@@ -449,9 +449,9 @@
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.64,
+       "light": 0.65,
        "standard": 0.0,
-       "stacked": 0.36
+       "stacked": 0.35
       }
      },
      "3rd&8 midfield": {
@@ -473,9 +473,9 @@
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.2,
+       "light": 0.21,
        "standard": 0.0,
-       "stacked": 0.8
+       "stacked": 0.79
       }
      },
      "4th&1 midfield": {
@@ -521,8 +521,8 @@
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.67,
-       "standard": 0.33,
+       "light": 0.68,
+       "standard": 0.32,
        "stacked": 0.0
       }
      },
@@ -540,12 +540,12 @@
     "rbx",
     "plain"
    ],
-   "win_prob_A": 0.7731811099484627,
-   "win_prob_A_if_A_receives_first": 0.7721449888849671,
-   "win_prob_A_if_B_receives_first": 0.7742172310119584,
-   "overtime_win_prob_A": 0.5879291641459374,
-   "overtime_A_if_A_first": 0.6342203373823139,
-   "overtime_A_if_B_first": 0.5416379909095609,
+   "win_prob_A": 0.7669950434346412,
+   "win_prob_A_if_A_receives_first": 0.7659566654947348,
+   "win_prob_A_if_B_receives_first": 0.7680334213745476,
+   "overtime_win_prob_A": 0.5850019917645894,
+   "overtime_A_if_A_first": 0.6275536216247884,
+   "overtime_A_if_B_first": 0.5424503619043904,
    "play_calling": "optimal",
    "policy_at_kickoff_tied": {
     "A offense (exactly-2 back)": {
@@ -580,9 +580,9 @@
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.97,
+       "light": 0.96,
        "standard": 0.0,
-       "stacked": 0.03
+       "stacked": 0.04
       }
      },
      "2nd&5 midfield": {
@@ -685,7 +685,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 34 of 90 yard lines; farthest is own 57"
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
      }
     },
     "B offense (average team)": {
@@ -739,14 +739,14 @@
      },
      "3rd&2 midfield": {
       "offense": {
-       "pass": 0.46,
-       "run": 0.54,
+       "pass": 0.45,
+       "run": 0.55,
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.64,
+       "light": 0.65,
        "standard": 0.0,
-       "stacked": 0.36
+       "stacked": 0.35
       }
      },
      "3rd&8 midfield": {
@@ -768,9 +768,9 @@
        "special back": 0.0
       },
       "defense box": {
-       "light": 0.17,
+       "light": 0.19,
        "standard": 0.0,
-       "stacked": 0.83
+       "stacked": 0.81
       }
      },
      "4th&1 midfield": {
@@ -824,12 +824,12 @@
     "kicker",
     "rbx"
    ],
-   "win_prob_A": 0.4510499698335178,
-   "win_prob_A_if_A_receives_first": 0.4495682004309531,
-   "win_prob_A_if_B_receives_first": 0.45253173923608253,
-   "overtime_win_prob_A": 0.5108494732168142,
-   "overtime_A_if_A_first": 0.5563589738610415,
-   "overtime_A_if_B_first": 0.4653399725725868,
+   "win_prob_A": 0.4777483657331602,
+   "win_prob_A_if_A_receives_first": 0.47616769566929207,
+   "win_prob_A_if_B_receives_first": 0.47932903579702835,
+   "overtime_win_prob_A": 0.5243011277738582,
+   "overtime_A_if_A_first": 0.5668185818427504,
+   "overtime_A_if_B_first": 0.48178367370496605,
    "play_calling": "real mix",
    "policy_at_kickoff_tied": {
     "A offense (perfect kicker)": {
@@ -1075,12 +1075,12 @@
     "kicker",
     "plain"
    ],
-   "win_prob_A": 0.8211978556261825,
-   "win_prob_A_if_A_receives_first": 0.8207720044233766,
-   "win_prob_A_if_B_receives_first": 0.8216237068289886,
-   "overtime_win_prob_A": 0.6422128958072093,
-   "overtime_A_if_A_first": 0.653906196803747,
-   "overtime_A_if_B_first": 0.6305195948106715,
+   "win_prob_A": 0.8342880658279066,
+   "win_prob_A_if_A_receives_first": 0.8339202106340768,
+   "win_prob_A_if_B_receives_first": 0.8346559210217365,
+   "overtime_win_prob_A": 0.6511402131844569,
+   "overtime_A_if_A_first": 0.6625208288715191,
+   "overtime_A_if_B_first": 0.6397595974973947,
    "play_calling": "real mix",
    "policy_at_kickoff_tied": {
     "A offense (perfect kicker)": {
@@ -1173,9 +1173,9 @@
       }
      },
      "field goal use": {
-      "down 1, 10 to go": "kicks from 19 of 90 yard lines; farthest is own 1",
-      "down 2, 10 to go": "kicks from 24 of 90 yard lines; farthest is own 1",
-      "down 3, 10 to go": "kicks from 31 of 90 yard lines; farthest is own 1",
+      "down 1, 10 to go": "kicks from 21 of 90 yard lines; farthest is own 1",
+      "down 2, 10 to go": "kicks from 26 of 90 yard lines; farthest is own 1",
+      "down 3, 10 to go": "kicks from 32 of 90 yard lines; farthest is own 1",
       "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
      }
     },
@@ -1315,12 +1315,12 @@
     "rbx",
     "plain"
    ],
-   "win_prob_A": 0.7750157209437329,
-   "win_prob_A_if_A_receives_first": 0.7741663267886645,
-   "win_prob_A_if_B_receives_first": 0.7758651150988015,
-   "overtime_win_prob_A": 0.594418326141372,
-   "overtime_A_if_A_first": 0.6396067019536698,
-   "overtime_A_if_B_first": 0.5492299503290742,
+   "win_prob_A": 0.7690575849368586,
+   "win_prob_A_if_A_receives_first": 0.7681991192188284,
+   "win_prob_A_if_B_receives_first": 0.7699160506548889,
+   "overtime_win_prob_A": 0.5911203836122332,
+   "overtime_A_if_A_first": 0.6337143854039284,
+   "overtime_A_if_B_first": 0.548526381820538,
    "play_calling": "real mix",
    "policy_at_kickoff_tied": {
     "A offense (exactly-2 back)": {

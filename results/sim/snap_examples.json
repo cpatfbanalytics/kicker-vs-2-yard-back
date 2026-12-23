@@ -1,0 +1,350 @@
+{
+ "note": "Values are the offense's chance to win the game. A box shown as null is not offered to the defense in that spot because real defenses rarely used it there.",
+ "examples": [
+  {
+   "offense": "kicker's team",
+   "down": 3,
+   "to_go": 2,
+   "yards_to_goal": 50,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.4624,
+     "standard box (7)": 0.4657,
+     "stacked box (8 or more)": 0.4703
+    },
+    "run": {
+     "light box (6 or fewer)": 0.466,
+     "standard box (7)": 0.4639,
+     "stacked box (8 or more)": 0.4598
+    }
+   },
+   "offense_best_mix": {
+    "pass": 0.44,
+    "run": 0.56
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 0.747,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.253
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.4644,
+    "field goal": 0.4461,
+    "punt": null,
+    "kneel": 0.4465
+   },
+   "best_choice": "run a play"
+  },
+  {
+   "offense": "kicker's team",
+   "down": 1,
+   "to_go": 10,
+   "yards_to_goal": 75,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.4563,
+     "standard box (7)": 0.4566,
+     "stacked box (8 or more)": 0.4568
+    },
+    "run": {
+     "light box (6 or fewer)": 0.4566,
+     "standard box (7)": 0.4565,
+     "stacked box (8 or more)": 0.4561
+    }
+   },
+   "offense_best_mix": {
+    "pass": 0.472,
+    "run": 0.528
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 0.72,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.28
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.4564,
+    "field goal": 0.4461,
+    "punt": null,
+    "kneel": 0.4526
+   },
+   "best_choice": "run a play"
+  },
+  {
+   "offense": "kicker's team",
+   "down": 4,
+   "to_go": 1,
+   "yards_to_goal": 50,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.4251,
+     "standard box (7)": 0.4255,
+     "stacked box (8 or more)": 0.4368
+    },
+    "run": {
+     "light box (6 or fewer)": 0.4392,
+     "standard box (7)": 0.4412,
+     "stacked box (8 or more)": 0.4416
+    }
+   },
+   "offense_best_mix": {
+    "pass": 0.0,
+    "run": 1.0
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 1.0,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.0
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.4392,
+    "field goal": 0.4461,
+    "punt": 0.3895,
+    "kneel": null
+   },
+   "best_choice": "field goal"
+  },
+  {
+   "offense": "kicker's team",
+   "down": 4,
+   "to_go": 2,
+   "yards_to_goal": 2,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.4669,
+     "standard box (7)": 0.4673,
+     "stacked box (8 or more)": 0.4743
+    },
+    "run": {
+     "light box (6 or fewer)": 0.4722,
+     "standard box (7)": 0.4592,
+     "stacked box (8 or more)": 0.4363
+    }
+   },
+   "offense_best_mix": {
+    "pass": 0.972,
+    "run": 0.028
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 0.604,
+    "standard box (7)": 0.396,
+    "stacked box (8 or more)": 0.0
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.467,
+    "field goal": 0.4461,
+    "punt": 0.3806,
+    "kneel": null
+   },
+   "best_choice": "run a play"
+  },
+  {
+   "offense": "back's team",
+   "down": 1,
+   "to_go": 10,
+   "yards_to_goal": 75,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.6249,
+     "standard box (7)": 0.6251,
+     "stacked box (8 or more)": 0.6256
+    },
+    "run": {
+     "light box (6 or fewer)": 0.6241,
+     "standard box (7)": 0.6239,
+     "stacked box (8 or more)": 0.6227
+    },
+    "exactly-2 back carry": {
+     "light box (6 or fewer)": 0.6175,
+     "standard box (7)": 0.6175,
+     "stacked box (8 or more)": 0.6175
+    }
+   },
+   "offense_best_mix": {
+    "pass": 1.0,
+    "run": 0.0,
+    "exactly-2 back carry": 0.0
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 1.0,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.0
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.6249,
+    "field goal": null,
+    "punt": null,
+    "kneel": 0.6084
+   },
+   "best_choice": "run a play"
+  },
+  {
+   "offense": "back's team",
+   "down": 2,
+   "to_go": 5,
+   "yards_to_goal": 50,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.6505,
+     "standard box (7)": 0.6489,
+     "stacked box (8 or more)": 0.6524
+    },
+    "run": {
+     "light box (6 or fewer)": 0.6515,
+     "standard box (7)": 0.651,
+     "stacked box (8 or more)": 0.6488
+    },
+    "exactly-2 back carry": {
+     "light box (6 or fewer)": 0.6538,
+     "standard box (7)": 0.6538,
+     "stacked box (8 or more)": 0.6538
+    }
+   },
+   "offense_best_mix": {
+    "pass": 0.0,
+    "run": 0.0,
+    "exactly-2 back carry": 1.0
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 1.0,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.0
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.6538,
+    "field goal": 0.5431,
+    "punt": null,
+    "kneel": 0.6335
+   },
+   "best_choice": "run a play"
+  },
+  {
+   "offense": "back's team",
+   "down": 3,
+   "to_go": 2,
+   "yards_to_goal": 50,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.6508,
+     "standard box (7)": 0.6542,
+     "stacked box (8 or more)": 0.6601
+    },
+    "run": {
+     "light box (6 or fewer)": 0.6521,
+     "standard box (7)": 0.6522,
+     "stacked box (8 or more)": 0.6459
+    },
+    "exactly-2 back carry": {
+     "light box (6 or fewer)": 0.654,
+     "standard box (7)": 0.654,
+     "stacked box (8 or more)": 0.654
+    }
+   },
+   "offense_best_mix": {
+    "pass": 0.0,
+    "run": 0.0,
+    "exactly-2 back carry": 1.0
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 1.0,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.0
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.654,
+    "field goal": 0.5431,
+    "punt": null,
+    "kneel": 0.6002
+   },
+   "best_choice": "run a play"
+  },
+  {
+   "offense": "back's team",
+   "down": 3,
+   "to_go": 8,
+   "yards_to_goal": 50,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.6239,
+     "standard box (7)": null,
+     "stacked box (8 or more)": null
+    },
+    "run": {
+     "light box (6 or fewer)": 0.6232,
+     "standard box (7)": null,
+     "stacked box (8 or more)": null
+    },
+    "exactly-2 back carry": {
+     "light box (6 or fewer)": 0.5959,
+     "standard box (7)": null,
+     "stacked box (8 or more)": null
+    }
+   },
+   "offense_best_mix": {
+    "pass": 1.0,
+    "run": 0.0,
+    "exactly-2 back carry": 0.0
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 1.0,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.0
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.6239,
+    "field goal": 0.5431,
+    "punt": null,
+    "kneel": 0.5819
+   },
+   "best_choice": "run a play"
+  },
+  {
+   "offense": "back's team",
+   "down": 4,
+   "to_go": 10,
+   "yards_to_goal": 70,
+   "situation": "opening kickoff, score tied",
+   "offense_win_prob_by_play_and_box": {
+    "pass": {
+     "light box (6 or fewer)": 0.5617,
+     "standard box (7)": null,
+     "stacked box (8 or more)": null
+    },
+    "run": {
+     "light box (6 or fewer)": 0.5379,
+     "standard box (7)": null,
+     "stacked box (8 or more)": null
+    },
+    "exactly-2 back carry": {
+     "light box (6 or fewer)": 0.5174,
+     "standard box (7)": null,
+     "stacked box (8 or more)": null
+    }
+   },
+   "offense_best_mix": {
+    "pass": 1.0,
+    "run": 0.0,
+    "exactly-2 back carry": 0.0
+   },
+   "defense_best_mix": {
+    "light box (6 or fewer)": 1.0,
+    "standard box (7)": 0.0,
+    "stacked box (8 or more)": 0.0
+   },
+   "offense_win_prob_by_choice": {
+    "run a play": 0.5617,
+    "field goal": null,
+    "punt": 0.5423,
+    "kneel": null
+   },
+   "best_choice": "run a play"
+  }
+ ]
+}
