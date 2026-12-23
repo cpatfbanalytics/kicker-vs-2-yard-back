@@ -4,23 +4,29 @@ This page has the details behind the [README](../README.md): every result, how t
 
 Win probability is the chance to win a single game, with a tie after overtime counted as half a win. Projected wins are 17 times the chance to beat an average team.
 
+## Correction
+
+The first published version tracked distance to go only up to 15 yards, so a 3rd and 28 was solved as a 3rd and 15. That made long conversions too easy and helped the back's team more than the kicker's, because the back's team depends on first downs. Distance is now tracked up to 30 yards (in the real data 4% of snaps have more than 15 to go and 0.04% have more than 30). The back's head-to-head number moved from 56.9% to 54.1%.
+
+Everything on this page uses the corrected model except the two variant sections marked as awaiting a rerun.
+
 ## Results
 
 ### Headline version: kicks cannot be blocked
 
 | | Exactly-2 back | Perfect kicker |
 |---|---|---|
-| Head to head | 56.9% | 43.1% |
-| Chance to beat an average team | 77.3% | 79.6% |
-| Projected wins, 17-game season | 13.1 | 13.5 |
+| Head to head | 54.1% | 45.9% |
+| Chance to beat an average team | 76.7% | 81.2% |
+| Projected wins, 17-game season | 13.0 | 13.8 |
 
 The same matchups with ordinary pass and run calls held at real NFL rates (see "Two versions of play-calling" below):
 
 | | Exactly-2 back | Perfect kicker |
 |---|---|---|
-| Head to head | 54.9% | 45.1% |
-| Chance to beat an average team | 77.5% | 82.1% |
-| Projected wins, 17-game season | 13.2 | 14.0 |
+| Head to head | 52.2% | 47.8% |
+| Chance to beat an average team | 76.9% | 83.4% |
+| Projected wins, 17-game season | 13.1 | 14.2 |
 
 ### The 10,000 simulated games
 
@@ -28,28 +34,30 @@ These are full games between the two teams, played snap by snap with the solved 
 
 | | Exactly-2 back's team | Perfect kicker's team |
 |---|---|---|
-| Wins in regulation | 55.3% | 41.5% |
-| Points a game | 38.6 | 38.7 |
-| Touchdowns a game | 4.4 | 3.0 |
-| Field goals made a game | 1.1 | 5.9 |
-| Two-point tries a game | 4.4 (4.3 made) | 0.6 |
-| Offensive snaps a game | 105.7 | 68.1 |
-| Fourth-down tries a game | 11.8 | 1.8 |
-| Punts a game | 0.4 | 0.03 |
-| Turnovers a game | 1.7 | 1.1 |
+| Wins in regulation | 52.7% | 44.5% |
+| Points a game | 37.8 | 38.8 |
+| Touchdowns a game | 4.3 | 2.8 |
+| Field goals made a game | 1.2 | 6.3 |
+| Two-point tries a game | 4.3 (4.1 made) | 0.6 |
+| Offensive snaps a game | 104.8 | 68.1 |
+| Fourth-down tries a game | 11.5 | 1.7 |
+| Punts a game | 0.7 | 0.03 |
+| Turnovers a game | 1.6 | 1.1 |
 
-3.2% of the games were tied after regulation. The typical game shown in the video is simulated game 2,852: the one decided in regulation, won by the back's team, whose box score (points, touchdowns and field goals for each side, the back's carries, and drives for each side) is closest to the median across all 10,000 games.
+2.8% of the games were tied after regulation. When the back's team wins, the average margin is 9 points; when the kicker's team wins, it is 13. The typical game shown in the video is simulated game 1,673 (back 35, kicker 32): the one decided in regulation, won by the back's team, whose box score (points, touchdowns and field goals for each side, the back's carries, and drives for each side) is closest to the median across all 10,000 games.
 
 ### Kicking on every snap
 
 | Kicker's strategy | Beats an average team | Beats the exactly-2 back |
 |---|---|---|
-| Solved strategy | 79.6% | 43.1% |
-| Field goal on every snap | 61.9% | 17.9% |
+| Solved strategy | 81.2% | 45.9% |
+| Field goal on every snap | 65.5% | 21.4% |
 
-At the opening kickoff of a tied game against an average team, the solved strategy kicks immediately on 1st and 10 from its own 1 through its own 16, on 2nd and 10 through its own 21, on 3rd and 10 through its own 23, and on 4th and 10 from everywhere. The kick-every-snap rule still allows kneeling and punting.
+At the opening kickoff of a tied game against an average team, the solved strategy kicks immediately on 1st and 10 from its own 1 through its own 18, on 2nd and 10 through its own 23, on 3rd and 10 through its own 25, and on 4th and 10 from everywhere. The kick-every-snap rule still allows kneeling and punting.
 
 ### Variant: the perfect kicker can be blocked
+
+*Awaiting a rerun: the numbers in this section were computed before the distance correction.*
 
 Here the kicker never misses, but his kicks are blocked at the real rate for their distance. No real kick in the data is longer than 70 yards, so there are two assumptions for longer kicks: block risk stays flat at the 70-yard level (7.6%), or it keeps rising with distance (19% at 90 yards, 41% at 110).
 
@@ -62,6 +70,8 @@ Here the kicker never misses, but his kicks are blocked at the real rate for the
 With real play-calling rates the back beats the kicker 59.2% (flat) or 63.5% (rising).
 
 ### Variant: a back with a 2-yard floor
+
+*Awaiting a rerun: the numbers in this section were computed before the distance correction.*
 
 This back is a league-average runner whose carries can never gain less than 2 yards. Each carry is a real running back run from the data with any gain under 2 raised to 2. He still fumbles at the real rate. These numbers use blockable kicks with flat block risk.
 
@@ -95,7 +105,7 @@ Every action a team can take (pass, run, special-back carry, field goal, punt, k
 
 ### The game is solved exactly, with both coaches optimal
 
-The model works backward from the final whistle. For every possible situation it computes the win probability when both teams play their best from that point on. A situation is the half, the clock in 5-second steps, the score gap up to 28 points, who has the ball, down, distance, yard line, and timeouts left late in each half. That is about 1.7 billion situations per matchup.
+The model works backward from the final whistle. For every possible situation it computes the win probability when both teams play their best from that point on. A situation is the half, the clock in 5-second steps, the score gap up to 28 points, who has the ball, down, distance up to 30 yards, yard line, and timeouts left late in each half. That is about 3.1 billion situations per matchup.
 
 On each snap:
 
@@ -109,7 +119,9 @@ On each snap:
 
 `sim/simulate_games.py` solves the kicker against exactly-2 back matchup once and keeps the win probability of every situation on disk. It then plays games forward: at each snap it rebuilds both teams' best choices from those saved values, draws the play call and box from their best mixes, draws a real outcome, and moves to the next situation. Regulation ties are not played out; they are credited with the solved overtime value.
 
-Because the forward games use exactly the same rules as the solve, their results should match it, and they do: across 10,000 games the kicker's side came out at 43.1% (standard error 0.5 points) against 43.1% from the solve.
+Two details make the play-by-play read like a real game. The forward games track the true distance to go, even beyond the solver's 30-yard limit. And each outcome carries the result of the real NFL play it came from (complete pass, incomplete pass, sack, scramble, interception, fumble lost, run or penalty), so the video captions report what actually happened. Keeping that label does not change any win probability.
+
+Because the forward games use the same rules as the solve, their results should match it, and they do: across 10,000 games the kicker's side came out at 45.9% (standard error 0.5 points) against 45.9% from the solve.
 
 ### Two versions of play-calling
 
@@ -131,10 +143,9 @@ The data cannot show how defenses would adjust to an offense that passes every d
 - A box is only available to the defense in spots where real defenses used it often enough to measure.
 - Timeouts are modeled only in the last three minutes of each half, and not in overtime.
 - There are no onside kicks, fake kicks, spikes or penalties that extend a half.
-- The score gap is tracked up to 28 points.
-- Optimal football scores far more than real football: the two teams here average about 39 points each. Optimal fourth-down decisions and pass-heavy play-calling add scoring, and when pace makes no difference to win probability the solver defaults to the fastest tempo, which adds snaps. Win probabilities are not affected by the tempo default.
+- The score gap is tracked up to 28 points, and distance to go up to 30 yards.
+- Optimal football scores far more than real football: the two teams here average about 38 points each. Optimal fourth-down decisions and pass-heavy play-calling add scoring, and when pace makes no difference to win probability the solver defaults to the fastest tempo, which adds snaps. Win probabilities are not affected by the tempo default.
 - "No blocked kicks" removes blocked field goals and extra points for every team. Average kickers still miss at real rates.
-- Play captions in the video come from outcomes, not from play types the data cannot separate. A pass that ends in a turnover could be an interception or a fumble, and a pass for no gain could be an incompletion.
 
 ## Reproduce it
 
@@ -154,16 +165,17 @@ python3 sim/check_always_kick.py cache results/always_kick.json
 python3 sim/run_optimal.py cache results/optimal_with_blocks.json 5 28 6
 python3 sim/run_real_mix.py cache results/real_mix_with_blocks.json 5 28 6
 
-# forward games: the solve step writes about 8 GB to cache/, the run step takes games and starting seed
+# forward games: the solve step writes about 14 GB to cache/, the run step takes games and starting seed
 python3 sim/simulate_games.py solve cache
 python3 sim/simulate_games.py run cache results/sim 10000 1
+python3 sim/snap_examples.py cache results/sim/snap_examples.json
 
 python3 viz/build_cards.py results/no_blocks.json images
-python3 viz/build_charts.py results images
+python3 viz/build_charts.py results images --versions
 python3 viz/make_video.py results/sim media
 ```
 
-The download is about 480 MB. Each run script skips matchups already present in its output file, so point it at a new file name to recompute from scratch. On a 10-core Apple M4 laptop with 24 GB of memory, a win-probability-only solve took roughly 2 to 4 minutes per matchup, a solve that also tracks points took roughly 8 to 10 minutes, and the 10,000 forward games took under a minute once the values were saved.
+The download is about 480 MB. Each run script skips matchups already present in its output file, so point it at a new file name to recompute from scratch. On a 10-core Apple M4 laptop with 24 GB of memory, a win-probability-only solve took roughly 4 to 6 minutes per matchup, and the 10,000 forward games took about a minute once the values were saved.
 
 ## Files
 
@@ -178,6 +190,7 @@ The download is about 480 MB. Each run script skips matchups already present in 
 | `sim/run_real_mix.py` | Blocked-kick variant with real play-calling rates |
 | `sim/check_always_kick.py` | The kick-on-every-snap comparison |
 | `sim/simulate_games.py` | Plays full games forward under the solved strategies |
+| `sim/snap_examples.py` | Writes out the play-call and box choice for a few example snaps |
 | `viz/build_cards.py` | The question and answer cards |
 | `viz/build_charts.py` | The README charts |
 | `viz/make_video.py`, `viz/encode_mp4.swift` | The typical-game GIF and MP4 |

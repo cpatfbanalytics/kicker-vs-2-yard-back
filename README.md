@@ -7,20 +7,20 @@ You are an NFL general manager. Every other player on your roster is league aver
 
 Which one wins you more games? This project answers it with ten seasons of real NFL plays and a computer model in which both coaches always make the smartest possible call.
 
-> **Update in progress.** A correction to how the model handles very long yardage (more than 15 yards to go) is being rerun. Early results tighten the head-to-head number from 57 to 43 down to about 54 to 46, still in the back's favor. The numbers, charts and video below will be refreshed when the rerun finishes.
+> **Corrected.** An earlier version of this page had the back winning head to head 57 to 43. That version treated any distance longer than 15 yards to go as 15, which made long conversions too easy. With distances tracked up to 30 yards the result is 54 to 46. The headline numbers, charts and video below use the corrected model. The blocked-kick and 2-yard-floor versions are still being rerun.
 
 ![Question card](images/kicker_vs_back_question.png)
 
 ## The short answer
 
-- **Head to head, take the back.** His team beats the kicker's team 57% of the time.
-- **Over a season, the kicker is slightly ahead.** Against average teams the kicker's team projects to 13.5 wins in 17 games and the back's team to 13.1.
+- **Head to head, take the back.** His team beats the kicker's team 54% of the time.
+- **Over a season, the kicker is slightly ahead.** Against average teams the kicker's team projects to 13.8 wins in 17 games and the back's team to 13.0.
 
 ![Answer card](images/kicker_vs_back_answer.png)
 
 ## Watch a typical game
 
-The matchup was played out 10,000 times, snap by snap. This is the game whose box score is closest to the middle of all of them: the back's team wins 34 to 32.
+The matchup was played out 10,000 times, snap by snap. This is the game whose box score is closest to the middle of all of them: the back's team wins 35 to 32.
 
 ![The typical simulated game](media/typical_game.gif)
 
@@ -30,15 +30,15 @@ The line under the scoreboard is each team's chance to win as the game goes on. 
 
 ![Final margins](images/chart_margins.png)
 
-- The back's team won 55% of the games in regulation, the kicker's team won 42%, and 3% were tied and went to overtime.
+- The back's team won 53% of the games in regulation, the kicker's team won 44%, and 3% were tied and went to overtime.
 - The back's wins are mostly close. The kicker's wins are often comfortable.
 
 ![How each team scores](images/chart_scoring.png)
 
-Both teams average about 39 points, but they get there differently:
+Both teams average about 38 points, but they get there differently:
 
 - **The back's team scores touchdowns worth 8.** His two-point tries work 97% of the time, because only a penalty can stop a guaranteed 2 yards.
-- **The back's team almost never gives the ball up.** Fourth and 2 or shorter is automatic, so it goes for it on fourth down about 12 times a game and runs 106 plays to the kicker's 68.
+- **The back's team almost never gives the ball up.** Fourth and 2 or shorter is automatic, so it goes for it on fourth down about 12 times a game and runs 105 plays to the kicker's 68.
 - **The kicker's team never comes away empty.** It kicks about 6 field goals a game and makes all of them, including from its own side of the field.
 
 ## Why not just kick every time?
@@ -53,11 +53,9 @@ The smart version of the kicker's team only kicks early when it is pinned near i
 
 ## Does the answer hold up?
 
-The head-to-head result was checked under different assumptions: letting kicks be blocked at real rates, and making both teams call passes and runs at real NFL rates. The back wins the matchup every time.
+The head-to-head result was also solved with both teams calling passes and runs at real NFL rates, instead of the pass-heavy mix the model prefers. The back still wins, 52 to 48.
 
-![Versions](images/chart_versions.png)
-
-There is also a version with a back whose carries can never gain less than 2 yards but can still break long runs. He is much stronger than either player above. Details are in the [method notes](docs/method.md).
+Two other versions are being rerun with the corrected model: one where the kicker's kicks can be blocked at real rates, and one with a back whose carries can never gain less than 2 yards but can still break long runs. In the earlier runs the back won head to head when kicks could be blocked, and the 2-yard-floor back was much stronger than either player above. Details are in the [method notes](docs/method.md).
 
 ## The rules of the thought experiment
 
@@ -84,8 +82,8 @@ There is also a version with a back whose carries can never gain less than 2 yar
 
 1. **Start with real plays.** Ten NFL seasons (2016 to 2025, 2,639 games) show what actually happens on passes, runs, punts and kicks from every down, distance and spot on the field.
 2. **Add the superpowers.** The back's carries always gain 2. The kicker's kicks always go in. Everything else stays league average.
-3. **Solve the game backward.** Starting from the final whistle, the model works out the best decision in every possible situation: about 1.7 billion of them per matchup. The offense picks its play, the defense picks how to line up, and neither knows what the other chose.
-4. **Play it out.** With the best decisions known, 10,000 full games are simulated. As a check, the kicker's side came out at 43.1% across those games once overtime is counted, the same as the 43.1% the solve predicted.
+3. **Solve the game backward.** Starting from the final whistle, the model works out the best decision in every possible situation: about 3.1 billion of them per matchup. The offense picks its play, the defense picks how to line up, and neither knows what the other chose.
+4. **Play it out.** With the best decisions known, 10,000 full games are simulated. As a check, the kicker's side came out at 45.9% across those games once overtime is counted, the same as the 45.9% the solve predicted.
 
 The [method notes](docs/method.md) cover the details, every result table, the checks against real NFL scoring, and the limits of the model.
 
@@ -101,6 +99,10 @@ Neither team gets to play against a predictable opponent.
 - **The bigger calls are optimized too.** Whether to go for it, kick or punt on fourth down, how fast to play, when to call timeout, and whether to kick the extra point or go for two.
 - **The goal is winning, not points.** Every choice is the one that gives the best chance to win the game from that exact score, time and spot on the field.
 
+Here is one real example from the model. On third and 2 the kicker's offense runs a little more than it passes, and the defense mostly plays a light box but stacks it a quarter of the time. If either side leaned further one way, the other could take advantage.
+
+![One snap as a guessing game](images/chart_snap_game.png)
+
 One limit: the defense cannot invent a brand new scheme for these players. Its choices are the looks real defenses have used.
 
 ## Run it yourself
@@ -115,12 +117,14 @@ python3 sim/load_part.py data/participation cache/part.pkl
 python3 sim/run_no_blocks.py cache results/no_blocks.json 5 28
 python3 sim/simulate_games.py solve cache
 python3 sim/simulate_games.py run cache results/sim 10000 1
+python3 sim/snap_examples.py cache results/sim/snap_examples.json
+python3 sim/check_always_kick.py cache results/always_kick.json
 python3 viz/build_cards.py results/no_blocks.json images
 python3 viz/build_charts.py results images
 python3 viz/make_video.py results/sim media
 ```
 
-The download is about 480 MB and the game simulator keeps about 8 GB of working files in `cache/`. The full list of scripts and options is in the [method notes](docs/method.md).
+The download is about 480 MB and the game simulator keeps about 14 GB of working files in `cache/`. The full list of scripts and options is in the [method notes](docs/method.md).
 
 ## What is in the repo
 
