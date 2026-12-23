@@ -1,0 +1,2407 @@
+{
+ "config": {
+  "tick_seconds": 5,
+  "max_score_gap": 28,
+  "channels": 6,
+  "timeout_window_seconds": 180,
+  "play_calling": "real mix on ordinary snaps"
+ },
+ "matchups": {
+  "average team vs average team [held]": {
+   "types": [
+    "plain",
+    "plain"
+   ],
+   "win_prob_A": 0.5000000002881839,
+   "win_prob_A_if_A_receives_first": 0.4979065804756902,
+   "win_prob_A_if_B_receives_first": 0.5020934201006777,
+   "overtime_win_prob_A": 0.5000000076419882,
+   "overtime_A_if_A_first": 0.5179235670035961,
+   "overtime_A_if_B_first": 0.4820764482803802,
+   "points_A": 28.882958128617638,
+   "points_B": 28.883743774808497,
+   "flagged_plays_A": 0.0,
+   "flagged_plays_B": 0.0,
+   "snaps_total": 176.46819373794304,
+   "block_mode": "held",
+   "policy_at_kickoff_tied": {
+    "A offense (average team)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": "PUNT",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+     }
+    },
+    "B offense (average team)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": "PUNT",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+     }
+    }
+   }
+  },
+  "perfect kicker vs exactly-2 back [held]": {
+   "types": [
+    "kicker",
+    "rbx"
+   ],
+   "win_prob_A": 0.4084182103862161,
+   "win_prob_A_if_A_receives_first": 0.407035679070064,
+   "win_prob_A_if_B_receives_first": 0.40980074170236824,
+   "overtime_win_prob_A": 0.49606430824886305,
+   "overtime_A_if_A_first": 0.5397168423387027,
+   "overtime_A_if_B_first": 0.4524117741590234,
+   "block_mode": "held",
+   "policy_at_kickoff_tied": {
+    "A offense (perfect kicker)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": "FIELD GOAL",
+     "4th&1 midfield": "FIELD GOAL",
+     "4th&5 opp 40": "FIELD GOAL",
+     "4th&10 own 30": "FIELD GOAL",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "kicks from 1 of 90 yard lines; farthest is own 1",
+      "down 2, 10 to go": "kicks from 1 of 90 yard lines; farthest is own 1",
+      "down 3, 10 to go": "kicks from 1 of 90 yard lines; farthest is own 1",
+      "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
+     }
+    },
+    "B offense (exactly-2 back)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 28 of 90 yard lines; farthest is own 63"
+     }
+    }
+   }
+  },
+  "perfect kicker vs average team [held]": {
+   "types": [
+    "kicker",
+    "plain"
+   ],
+   "win_prob_A": 0.7745905482144395,
+   "win_prob_A_if_A_receives_first": 0.7739658579501892,
+   "win_prob_A_if_B_receives_first": 0.7752152384786899,
+   "overtime_win_prob_A": 0.6213256741249145,
+   "overtime_A_if_A_first": 0.6320029361488617,
+   "overtime_A_if_B_first": 0.6106484121009671,
+   "block_mode": "held",
+   "policy_at_kickoff_tied": {
+    "A offense (perfect kicker)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": "FIELD GOAL",
+     "4th&1 midfield": "FIELD GOAL",
+     "4th&5 opp 40": "FIELD GOAL",
+     "4th&10 own 30": "FIELD GOAL",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "kicks from 7 of 90 yard lines; farthest is own 1",
+      "down 2, 10 to go": "kicks from 9 of 90 yard lines; farthest is own 1",
+      "down 3, 10 to go": "kicks from 24 of 90 yard lines; farthest is own 1",
+      "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
+     }
+    },
+    "B offense (average team)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+     }
+    }
+   }
+  },
+  "exactly-2 back vs average team [held]": {
+   "types": [
+    "rbx",
+    "plain"
+   ],
+   "win_prob_A": 0.7745721655372244,
+   "win_prob_A_if_A_receives_first": 0.7737186483541537,
+   "win_prob_A_if_B_receives_first": 0.7754256827202951,
+   "overtime_win_prob_A": 0.5937249211352186,
+   "overtime_A_if_A_first": 0.6394815278169138,
+   "overtime_A_if_B_first": 0.5479683144535233,
+   "block_mode": "held",
+   "policy_at_kickoff_tied": {
+    "A offense (exactly-2 back)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 30 of 90 yard lines; farthest is own 61"
+     }
+    },
+    "B offense (average team)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": "PUNT",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is own 59"
+     }
+    }
+   }
+  },
+  "perfect kicker vs exactly-2 back [trend]": {
+   "types": [
+    "kicker",
+    "rbx"
+   ],
+   "win_prob_A": 0.36488860575448356,
+   "win_prob_A_if_A_receives_first": 0.36361845631874623,
+   "win_prob_A_if_B_receives_first": 0.36615875519022084,
+   "overtime_win_prob_A": 0.48300902466714024,
+   "overtime_A_if_A_first": 0.520154000862119,
+   "overtime_A_if_B_first": 0.4458640484721615,
+   "block_mode": "trend",
+   "policy_at_kickoff_tied": {
+    "A offense (perfect kicker)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": "FIELD GOAL",
+     "4th&1 midfield": "FIELD GOAL",
+     "4th&5 opp 40": "FIELD GOAL",
+     "4th&10 own 30": "FIELD GOAL",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
+     }
+    },
+    "B offense (exactly-2 back)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 29 of 90 yard lines; farthest is own 62"
+     }
+    }
+   }
+  },
+  "perfect kicker vs average team [trend]": {
+   "types": [
+    "kicker",
+    "plain"
+   ],
+   "win_prob_A": 0.721919270684015,
+   "win_prob_A_if_A_receives_first": 0.7210432364432203,
+   "win_prob_A_if_B_receives_first": 0.7227953049248097,
+   "overtime_win_prob_A": 0.6030479059418695,
+   "overtime_A_if_A_first": 0.6085803087033288,
+   "overtime_A_if_B_first": 0.5975155031804102,
+   "block_mode": "trend",
+   "policy_at_kickoff_tied": {
+    "A offense (perfect kicker)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": "FIELD GOAL",
+     "4th&1 midfield": "FIELD GOAL",
+     "4th&5 opp 40": "FIELD GOAL",
+     "4th&10 own 30": "FIELD GOAL",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
+     }
+    },
+    "B offense (average team)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+     }
+    }
+   }
+  },
+  "floor-2 back vs average team [held]": {
+   "types": [
+    "rbf",
+    "plain"
+   ],
+   "win_prob_A": 0.8861469970138489,
+   "win_prob_A_if_A_receives_first": 0.8858451586357224,
+   "win_prob_A_if_B_receives_first": 0.8864488353919754,
+   "overtime_win_prob_A": 0.6705338092811384,
+   "overtime_A_if_A_first": 0.7361759443954322,
+   "overtime_A_if_B_first": 0.6048916741668444,
+   "block_mode": "held",
+   "policy_at_kickoff_tied": {
+    "A offense (floor-2 back)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 1.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 1.0,
+       "stacked": 0.0
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is own 59"
+     }
+    },
+    "B offense (average team)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 28 of 90 yard lines; farthest is own 63"
+     }
+    }
+   }
+  },
+  "perfect kicker vs floor-2 back [held]": {
+   "types": [
+    "kicker",
+    "rbf"
+   ],
+   "win_prob_A": 0.2206380830835209,
+   "win_prob_A_if_A_receives_first": 0.22013912703993038,
+   "win_prob_A_if_B_receives_first": 0.22113703912711144,
+   "overtime_win_prob_A": 0.4057079008731129,
+   "overtime_A_if_A_first": 0.4706495887802905,
+   "overtime_A_if_B_first": 0.3407662129659354,
+   "block_mode": "held",
+   "policy_at_kickoff_tied": {
+    "A offense (perfect kicker)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": "FIELD GOAL",
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": "FIELD GOAL",
+     "4th&10 own 30": "FIELD GOAL",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "kicks from 1 of 90 yard lines; farthest is own 1",
+      "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
+     }
+    },
+    "B offense (floor-2 back)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 1.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 1.0,
+       "stacked": 0.0
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 31 of 90 yard lines; farthest is own 60"
+     }
+    }
+   }
+  },
+  "perfect kicker vs floor-2 back [trend]": {
+   "types": [
+    "kicker",
+    "rbf"
+   ],
+   "win_prob_A": 0.19337595841548202,
+   "win_prob_A_if_A_receives_first": 0.19293427281925965,
+   "win_prob_A_if_B_receives_first": 0.1938176440117044,
+   "overtime_win_prob_A": 0.3938798410242285,
+   "overtime_A_if_A_first": 0.45455402606116563,
+   "overtime_A_if_B_first": 0.3332056559872914,
+   "block_mode": "trend",
+   "policy_at_kickoff_tied": {
+    "A offense (perfect kicker)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.48,
+       "run": 0.52,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.49,
+       "standard": 0.38,
+       "stacked": 0.13
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.45,
+       "run": 0.55,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.5,
+       "standard": 0.37,
+       "stacked": 0.13
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.87,
+       "standard": 0.12,
+       "stacked": 0.01
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.42,
+       "run": 0.58,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.39,
+       "standard": 0.36,
+       "stacked": 0.25
+      }
+     },
+     "4th&5 opp 40": "FIELD GOAL",
+     "4th&10 own 30": "FIELD GOAL",
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.43,
+       "run": 0.57,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.2,
+       "standard": 0.29,
+       "stacked": 0.51
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 90 of 90 yard lines; farthest is own 1"
+     }
+    },
+    "B offense (floor-2 back)": {
+     "1st&10 own 25": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "1st&10 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "1st&10 opp 25": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "2nd&5 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "3rd&2 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 0.0,
+       "stacked": 1.0
+      }
+     },
+     "3rd&8 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 own 30": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 1.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&1 midfield": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 1.0,
+       "standard": 0.0,
+       "stacked": 0.0
+      }
+     },
+     "4th&5 opp 40": {
+      "offense": {
+       "pass": 0.91,
+       "run": 0.09,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.83,
+       "standard": 0.16,
+       "stacked": 0.01
+      }
+     },
+     "4th&10 own 30": {
+      "offense": {
+       "pass": 0.97,
+       "run": 0.03,
+       "special back": 0.0
+      },
+      "defense box": {
+       "light": 0.88,
+       "standard": 0.11,
+       "stacked": 0.01
+      }
+     },
+     "4th&goal at 2": {
+      "offense": {
+       "pass": 0.0,
+       "run": 0.0,
+       "special back": 1.0
+      },
+      "defense box": {
+       "light": 0.0,
+       "standard": 1.0,
+       "stacked": 0.0
+      }
+     },
+     "field goal use": {
+      "down 1, 10 to go": "never kicks",
+      "down 2, 10 to go": "never kicks",
+      "down 3, 10 to go": "never kicks",
+      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is own 59"
+     }
+    }
+   }
+  }
+ }
+}

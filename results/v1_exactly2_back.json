@@ -1,0 +1,1080 @@
+{
+ "inputs": {
+  "seasons": "2016-2025 regular season",
+  "games": 2639,
+  "snaps": 389211,
+  "play_pool_rows": 263466,
+  "play_pool_rows_top5": 41156,
+  "play_pool_rows_bot5": 39838,
+  "punts": 21307,
+  "field_goals": 10276,
+  "kickoffs": 26547,
+  "fourth_down_decisions": 27451,
+  "xp_rate": 0.9442,
+  "xp_attempts": 12228,
+  "two_point_rate": 0.4772,
+  "two_point_attempts": 1228,
+  "avg_points_after_td": 0.945,
+  "kickoff_mean_start_own_yardline": 26.5,
+  "rb_seconds_per_carry": 39,
+  "fg_make_prob_by_los": {
+   "5": 0.985,
+   "15": 0.938,
+   "25": 0.821,
+   "30": 0.739,
+   "35": 0.653,
+   "40": 0.574,
+   "45": 0.344
+  },
+  "ep_1st_and_10": {
+   "95": -0.25,
+   "75": 0.92,
+   "50": 2.12,
+   "25": 3.42,
+   "10": 4.42,
+   "3": 4.98
+  },
+  "kickoff_ep": 0.982
+ },
+ "real": {
+  "all_drives": {
+   "n_drives": 58101,
+   "points_per_drive": 1.974,
+   "td_pct": 22.0,
+   "fg_pct": 15.0,
+   "missed_fg_pct": 2.7,
+   "punt_pct": 36.9,
+   "turnover_pct": 11.5,
+   "downs_pct": 5.0,
+   "safety_pct": 0.3,
+   "end_of_half_pct": 6.7
+  },
+  "drives_starting_q1_q3": {
+   "n_drives": 27814,
+   "points_per_drive": 2.167,
+   "td_pct": 24.5,
+   "fg_pct": 15.4,
+   "missed_fg_pct": 2.5,
+   "punt_pct": 42.7,
+   "turnover_pct": 11.1,
+   "downs_pct": 3.5,
+   "safety_pct": 0.2,
+   "end_of_half_pct": 0.0
+  },
+  "series_conversion_pct_q1_q3": 71.9,
+  "points_per_team_game": 22.79,
+  "snaps_per_team_game_excl_kneel_spike": 72.8,
+  "drives_per_team_game": 11.01
+ },
+ "kicker_rescore": {
+  "actual_ppd_all_drives": 1.974,
+  "kicker_ppd_all_drives": 3.525,
+  "actual_ppd_excl_end_of_half": 2.116,
+  "kicker_ppd_excl_end_of_half": 3.563,
+  "actual_ppd_top5_offenses": 2.58,
+  "kicker_ppd_top5_offenses": 3.928,
+  "actual_ppd_bot5_offenses": 1.434,
+  "kicker_ppd_bot5_offenses": 3.163,
+  "share_of_drives_changed_to_3_pct": 51.3,
+  "kick_on_first_down_ppd": 3.0
+ },
+ "ep_check": {
+  "model_ep_own25": 0.915,
+  "solved_plain_avg_own25": 1.081
+ },
+ "policy_notes": {
+  "plain_avg": {
+   "1st&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&6": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&4": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&3": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "4th&1": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY",
+    "5": "PLAY"
+   },
+   "4th&4": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "35": "PLAY",
+    "25": "PLAY",
+    "5": "PLAY"
+   },
+   "4th&10": {
+    "75": "PUNT",
+    "50": "PUNT",
+    "35": "FG",
+    "25": "FG"
+   }
+  },
+  "kicker_avg": {
+   "1st&10": {
+    "95": "FG",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&6": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&4": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&10": {
+    "95": "FG",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&3": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "4th&1": {
+    "95": "FG",
+    "75": "FG",
+    "50": "FG",
+    "25": "PLAY",
+    "5": "PLAY"
+   },
+   "4th&4": {
+    "75": "FG",
+    "50": "FG",
+    "35": "FG",
+    "25": "FG",
+    "5": "PLAY"
+   },
+   "4th&10": {
+    "75": "FG",
+    "50": "FG",
+    "35": "FG",
+    "25": "FG"
+   },
+   "share_of_states_kicking_before_4th_down_pct": 15.6
+  },
+  "rb_opt_avg": {
+   "1st&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&6": {
+    "75": "RB",
+    "50": "RB",
+    "25": "RB"
+   },
+   "2nd&4": {
+    "75": "RB",
+    "50": "RB",
+    "25": "RB"
+   },
+   "3rd&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&3": {
+    "75": "RB",
+    "50": "RB",
+    "25": "RB"
+   },
+   "4th&1": {
+    "95": "RB",
+    "75": "RB",
+    "50": "RB",
+    "25": "RB",
+    "5": "RB"
+   },
+   "4th&4": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "35": "PLAY",
+    "25": "PLAY",
+    "5": "PLAY"
+   },
+   "4th&10": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "35": "PLAY",
+    "25": "FG"
+   }
+  },
+  "rb_pess_avg": {
+   "1st&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&6": {
+    "75": "RB",
+    "50": "RB",
+    "25": "RB"
+   },
+   "2nd&4": {
+    "75": "RB",
+    "50": "RB",
+    "25": "RB"
+   },
+   "3rd&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&3": {
+    "75": "RB",
+    "50": "RB",
+    "25": "RB"
+   },
+   "4th&1": {
+    "95": "RB",
+    "75": "RB",
+    "50": "RB",
+    "25": "RB",
+    "5": "RB"
+   },
+   "4th&4": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "35": "PLAY",
+    "25": "PLAY",
+    "5": "PLAY"
+   },
+   "4th&10": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "35": "PLAY",
+    "25": "FG"
+   }
+  },
+  "opp_vs_kicker_avg": {
+   "1st&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&6": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "2nd&4": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&10": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "3rd&3": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY"
+   },
+   "4th&1": {
+    "95": "PLAY",
+    "75": "PLAY",
+    "50": "PLAY",
+    "25": "PLAY",
+    "5": "PLAY"
+   },
+   "4th&4": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "35": "PLAY",
+    "25": "PLAY",
+    "5": "FG"
+   },
+   "4th&10": {
+    "75": "PLAY",
+    "50": "PLAY",
+    "35": "FG",
+    "25": "FG"
+   }
+  }
+ },
+ "validation_coach_policy_q1_q3_starts": {
+  "points_per_drive": 2.147,
+  "td_pct": 23.8,
+  "fg_pct": 16.5,
+  "missed_fg_pct": 2.7,
+  "punt_pct": 41.5,
+  "turnover_pct": 11.4,
+  "downs_pct": 3.9,
+  "safety_pct": 0.42,
+  "plays_per_drive": 7.26,
+  "series_conversion_pct": 73.9,
+  "rb_share_of_plays_pct": 0.0
+ },
+ "drives": {
+  "coach_avg": {
+   "points_per_drive": 2.185,
+   "td_pct": 24.2,
+   "fg_pct": 16.8,
+   "missed_fg_pct": 2.8,
+   "punt_pct": 40.7,
+   "turnover_pct": 11.4,
+   "downs_pct": 3.9,
+   "safety_pct": 0.45,
+   "plays_per_drive": 7.23,
+   "series_conversion_pct": 73.9,
+   "rb_share_of_plays_pct": 0.0
+  },
+  "plain_avg": {
+   "points_per_drive": 2.582,
+   "td_pct": 32.2,
+   "fg_pct": 11.5,
+   "missed_fg_pct": 2.7,
+   "punt_pct": 20.2,
+   "turnover_pct": 13.4,
+   "downs_pct": 19.6,
+   "safety_pct": 0.46,
+   "plays_per_drive": 8.08,
+   "series_conversion_pct": 79.1,
+   "rb_share_of_plays_pct": 0.0
+  },
+  "kicker_avg": {
+   "points_per_drive": 3.527,
+   "td_pct": 23.2,
+   "fg_pct": 63.4,
+   "missed_fg_pct": 0.0,
+   "punt_pct": 0.0,
+   "turnover_pct": 9.5,
+   "downs_pct": 3.9,
+   "safety_pct": 0.03,
+   "plays_per_drive": 6.36,
+   "series_conversion_pct": 70.9,
+   "rb_share_of_plays_pct": 0.0
+  },
+  "rb_opt_avg": {
+   "points_per_drive": 4.154,
+   "td_pct": 49.7,
+   "fg_pct": 6.0,
+   "missed_fg_pct": 1.6,
+   "punt_pct": 11.4,
+   "turnover_pct": 12.5,
+   "downs_pct": 18.5,
+   "safety_pct": 0.42,
+   "plays_per_drive": 11.07,
+   "series_conversion_pct": 87.9,
+   "rb_share_of_plays_pct": 33.1
+  },
+  "rb_pess_avg": {
+   "points_per_drive": 3.596,
+   "td_pct": 42.5,
+   "fg_pct": 6.4,
+   "missed_fg_pct": 1.9,
+   "punt_pct": 16.0,
+   "turnover_pct": 17.6,
+   "downs_pct": 14.8,
+   "safety_pct": 0.89,
+   "plays_per_drive": 9.15,
+   "series_conversion_pct": 83.3,
+   "rb_share_of_plays_pct": 29.0
+  },
+  "plain_top5": {
+   "points_per_drive": 3.471,
+   "td_pct": 46.2,
+   "fg_pct": 8.8,
+   "missed_fg_pct": 1.8,
+   "punt_pct": 7.9,
+   "turnover_pct": 12.3,
+   "downs_pct": 22.8,
+   "safety_pct": 0.39,
+   "plays_per_drive": 8.59,
+   "series_conversion_pct": 85.2,
+   "rb_share_of_plays_pct": 0.0
+  },
+  "kicker_top5": {
+   "points_per_drive": 3.976,
+   "td_pct": 36.8,
+   "fg_pct": 46.7,
+   "missed_fg_pct": 0.0,
+   "punt_pct": 0.0,
+   "turnover_pct": 9.9,
+   "downs_pct": 6.4,
+   "safety_pct": 0.22,
+   "plays_per_drive": 7.46,
+   "series_conversion_pct": 80.1,
+   "rb_share_of_plays_pct": 0.0
+  },
+  "rb_opt_top5": {
+   "points_per_drive": 5.065,
+   "td_pct": 61.8,
+   "fg_pct": 4.1,
+   "missed_fg_pct": 1.0,
+   "punt_pct": 4.6,
+   "turnover_pct": 10.6,
+   "downs_pct": 17.6,
+   "safety_pct": 0.36,
+   "plays_per_drive": 11.4,
+   "series_conversion_pct": 91.4,
+   "rb_share_of_plays_pct": 34.7
+  },
+  "rb_pess_top5": {
+   "points_per_drive": 4.549,
+   "td_pct": 55.1,
+   "fg_pct": 4.7,
+   "missed_fg_pct": 1.1,
+   "punt_pct": 6.3,
+   "turnover_pct": 18.2,
+   "downs_pct": 14.0,
+   "safety_pct": 0.67,
+   "plays_per_drive": 9.63,
+   "series_conversion_pct": 88.1,
+   "rb_share_of_plays_pct": 32.4
+  },
+  "plain_bot5": {
+   "points_per_drive": 1.689,
+   "td_pct": 15.9,
+   "fg_pct": 19.4,
+   "missed_fg_pct": 4.6,
+   "punt_pct": 37.3,
+   "turnover_pct": 14.2,
+   "downs_pct": 8.2,
+   "safety_pct": 0.61,
+   "plays_per_drive": 7.16,
+   "series_conversion_pct": 69.2,
+   "rb_share_of_plays_pct": 0.0
+  },
+  "kicker_bot5": {
+   "points_per_drive": 3.111,
+   "td_pct": 5.0,
+   "fg_pct": 92.0,
+   "missed_fg_pct": 0.0,
+   "punt_pct": 0.0,
+   "turnover_pct": 2.4,
+   "downs_pct": 0.6,
+   "safety_pct": 0.01,
+   "plays_per_drive": 2.1,
+   "series_conversion_pct": 26.1,
+   "rb_share_of_plays_pct": 0.0
+  },
+  "rb_opt_bot5": {
+   "points_per_drive": 3.128,
+   "td_pct": 34.9,
+   "fg_pct": 11.3,
+   "missed_fg_pct": 3.2,
+   "punt_pct": 24.2,
+   "turnover_pct": 14.4,
+   "downs_pct": 11.5,
+   "safety_pct": 0.59,
+   "plays_per_drive": 10.18,
+   "series_conversion_pct": 82.4,
+   "rb_share_of_plays_pct": 30.1
+  },
+  "rb_pess_bot5": {
+   "points_per_drive": 2.646,
+   "td_pct": 28.5,
+   "fg_pct": 12.3,
+   "missed_fg_pct": 3.7,
+   "punt_pct": 28.2,
+   "turnover_pct": 19.2,
+   "downs_pct": 7.3,
+   "safety_pct": 1.11,
+   "plays_per_drive": 8.5,
+   "series_conversion_pct": 77.1,
+   "rb_share_of_plays_pct": 26.1
+  }
+ },
+ "games": {
+  "coach_avg vs coach_avg": {
+   "win_pct": 49.88,
+   "se_pct": 0.08,
+   "wins_per_17": 8.5,
+   "points_for": 21.3,
+   "points_against": 21.4,
+   "overtime_pct": 4.7,
+   "drives_per_game": 10.5,
+   "opp_drives_per_game": 10.5,
+   "snaps_per_game": 70.9,
+   "opp_snaps_per_game": 71.0,
+   "n_games": 400000
+  },
+  "plain_avg vs coach_avg": {
+   "win_pct": 54.25,
+   "se_pct": 0.08,
+   "wins_per_17": 9.2,
+   "points_for": 23.3,
+   "points_against": 22.1,
+   "overtime_pct": 4.2,
+   "drives_per_game": 10.0,
+   "opp_drives_per_game": 10.0,
+   "snaps_per_game": 75.1,
+   "opp_snaps_per_game": 65.7,
+   "n_games": 400000
+  },
+  "plain_avg vs plain_avg": {
+   "win_pct": 49.89,
+   "se_pct": 0.08,
+   "wins_per_17": 8.5,
+   "points_for": 23.7,
+   "points_against": 23.8,
+   "overtime_pct": 4.2,
+   "drives_per_game": 9.6,
+   "opp_drives_per_game": 9.6,
+   "snaps_per_game": 70.0,
+   "opp_snaps_per_game": 70.0,
+   "n_games": 400000
+  },
+  "kicker_avg vs plain_avg": {
+   "win_pct": 85.15,
+   "se_pct": 0.06,
+   "wins_per_17": 14.5,
+   "points_for": 35.7,
+   "points_against": 24.5,
+   "overtime_pct": 1.4,
+   "drives_per_game": 10.6,
+   "opp_drives_per_game": 10.6,
+   "snaps_per_game": 61.0,
+   "opp_snaps_per_game": 81.0,
+   "n_games": 400000
+  },
+  "kicker_avg vs opp_vs_kicker_avg": {
+   "win_pct": 83.42,
+   "se_pct": 0.06,
+   "wins_per_17": 14.2,
+   "points_for": 35.8,
+   "points_against": 25.2,
+   "overtime_pct": 1.4,
+   "drives_per_game": 10.4,
+   "opp_drives_per_game": 10.4,
+   "snaps_per_game": 59.9,
+   "opp_snaps_per_game": 81.7,
+   "n_games": 400000
+  },
+  "rb_opt_avg vs plain_avg": {
+   "win_pct": 73.72,
+   "se_pct": 0.07,
+   "wins_per_17": 12.5,
+   "points_for": 26.6,
+   "points_against": 18.6,
+   "overtime_pct": 2.8,
+   "drives_per_game": 7.7,
+   "opp_drives_per_game": 7.4,
+   "snaps_per_game": 72.2,
+   "opp_snaps_per_game": 54.4,
+   "n_games": 400000
+  },
+  "rb_opt_avg vs opp_vs_rb_opt_avg": {
+   "win_pct": 73.77,
+   "se_pct": 0.07,
+   "wins_per_17": 12.5,
+   "points_for": 26.6,
+   "points_against": 18.6,
+   "overtime_pct": 2.8,
+   "drives_per_game": 7.7,
+   "opp_drives_per_game": 7.4,
+   "snaps_per_game": 72.3,
+   "opp_snaps_per_game": 54.3,
+   "n_games": 400000
+  },
+  "rb_pess_avg vs plain_avg": {
+   "win_pct": 65.43,
+   "se_pct": 0.08,
+   "wins_per_17": 11.1,
+   "points_for": 28.7,
+   "points_against": 23.0,
+   "overtime_pct": 2.8,
+   "drives_per_game": 9.0,
+   "opp_drives_per_game": 8.7,
+   "snaps_per_game": 72.6,
+   "opp_snaps_per_game": 64.0,
+   "n_games": 400000
+  },
+  "rb_pess_avg vs opp_vs_rb_pess_avg": {
+   "win_pct": 65.53,
+   "se_pct": 0.08,
+   "wins_per_17": 11.1,
+   "points_for": 28.3,
+   "points_against": 22.6,
+   "overtime_pct": 2.8,
+   "drives_per_game": 9.1,
+   "opp_drives_per_game": 8.8,
+   "snaps_per_game": 73.6,
+   "opp_snaps_per_game": 63.1,
+   "n_games": 400000
+  },
+  "kicker_avg vs rb_opt_avg": {
+   "win_pct": 51.69,
+   "se_pct": 0.08,
+   "wins_per_17": 8.8,
+   "points_for": 27.0,
+   "points_against": 26.9,
+   "overtime_pct": 2.6,
+   "drives_per_game": 7.8,
+   "opp_drives_per_game": 8.2,
+   "snaps_per_game": 47.1,
+   "opp_snaps_per_game": 80.3,
+   "n_games": 400000
+  },
+  "kicker_avg vs rb_pess_avg": {
+   "win_pct": 64.1,
+   "se_pct": 0.08,
+   "wins_per_17": 10.9,
+   "points_for": 33.3,
+   "points_against": 29.3,
+   "overtime_pct": 2.4,
+   "drives_per_game": 9.4,
+   "opp_drives_per_game": 9.7,
+   "snaps_per_game": 56.3,
+   "opp_snaps_per_game": 82.1,
+   "n_games": 400000
+  },
+  "plain_top5 vs plain_avg": {
+   "win_pct": 70.07,
+   "se_pct": 0.07,
+   "wins_per_17": 11.9,
+   "points_for": 29.7,
+   "points_against": 22.9,
+   "overtime_pct": 3.7,
+   "drives_per_game": 9.4,
+   "opp_drives_per_game": 9.3,
+   "snaps_per_game": 70.8,
+   "opp_snaps_per_game": 68.3,
+   "n_games": 400000
+  },
+  "plain_top5 vs coach_avg": {
+   "win_pct": 75.3,
+   "se_pct": 0.07,
+   "wins_per_17": 12.8,
+   "points_for": 29.6,
+   "points_against": 21.1,
+   "overtime_pct": 3.3,
+   "drives_per_game": 9.7,
+   "opp_drives_per_game": 9.5,
+   "snaps_per_game": 75.9,
+   "opp_snaps_per_game": 63.8,
+   "n_games": 400000
+  },
+  "kicker_top5 vs plain_avg": {
+   "win_pct": 90.18,
+   "se_pct": 0.05,
+   "wins_per_17": 15.3,
+   "points_for": 37.0,
+   "points_against": 22.7,
+   "overtime_pct": 0.9,
+   "drives_per_game": 9.9,
+   "opp_drives_per_game": 9.9,
+   "snaps_per_game": 64.7,
+   "opp_snaps_per_game": 75.7,
+   "n_games": 400000
+  },
+  "kicker_top5 vs opp_vs_kicker_top5": {
+   "win_pct": 89.08,
+   "se_pct": 0.05,
+   "wins_per_17": 15.1,
+   "points_for": 37.4,
+   "points_against": 23.6,
+   "overtime_pct": 1.0,
+   "drives_per_game": 9.8,
+   "opp_drives_per_game": 9.8,
+   "snaps_per_game": 62.6,
+   "opp_snaps_per_game": 77.5,
+   "n_games": 400000
+  },
+  "rb_opt_top5 vs plain_avg": {
+   "win_pct": 86.11,
+   "se_pct": 0.05,
+   "wins_per_17": 14.6,
+   "points_for": 31.1,
+   "points_against": 17.8,
+   "overtime_pct": 2.1,
+   "drives_per_game": 7.5,
+   "opp_drives_per_game": 7.1,
+   "snaps_per_game": 71.5,
+   "opp_snaps_per_game": 53.5,
+   "n_games": 400000
+  },
+  "rb_opt_top5 vs opp_vs_rb_opt_top5": {
+   "win_pct": 85.98,
+   "se_pct": 0.05,
+   "wins_per_17": 14.6,
+   "points_for": 31.6,
+   "points_against": 18.2,
+   "overtime_pct": 2.1,
+   "drives_per_game": 7.5,
+   "opp_drives_per_game": 7.2,
+   "snaps_per_game": 70.4,
+   "opp_snaps_per_game": 54.6,
+   "n_games": 400000
+  },
+  "rb_pess_top5 vs plain_avg": {
+   "win_pct": 80.99,
+   "se_pct": 0.06,
+   "wins_per_17": 13.8,
+   "points_for": 33.6,
+   "points_against": 21.6,
+   "overtime_pct": 2.1,
+   "drives_per_game": 8.7,
+   "opp_drives_per_game": 8.4,
+   "snaps_per_game": 71.7,
+   "opp_snaps_per_game": 61.8,
+   "n_games": 400000
+  },
+  "rb_pess_top5 vs opp_vs_rb_pess_top5": {
+   "win_pct": 81.03,
+   "se_pct": 0.06,
+   "wins_per_17": 13.8,
+   "points_for": 33.6,
+   "points_against": 21.5,
+   "overtime_pct": 2.2,
+   "drives_per_game": 8.7,
+   "opp_drives_per_game": 8.4,
+   "snaps_per_game": 71.7,
+   "opp_snaps_per_game": 61.8,
+   "n_games": 400000
+  },
+  "kicker_top5 vs rb_opt_top5": {
+   "win_pct": 41.61,
+   "se_pct": 0.08,
+   "wins_per_17": 7.1,
+   "points_for": 27.8,
+   "points_against": 30.4,
+   "overtime_pct": 2.8,
+   "drives_per_game": 7.2,
+   "opp_drives_per_game": 7.7,
+   "snaps_per_game": 49.3,
+   "opp_snaps_per_game": 76.4,
+   "n_games": 400000
+  },
+  "kicker_top5 vs rb_pess_top5": {
+   "win_pct": 52.47,
+   "se_pct": 0.08,
+   "wins_per_17": 8.9,
+   "points_for": 33.4,
+   "points_against": 33.2,
+   "overtime_pct": 2.7,
+   "drives_per_game": 8.6,
+   "opp_drives_per_game": 8.9,
+   "snaps_per_game": 57.6,
+   "opp_snaps_per_game": 77.0,
+   "n_games": 400000
+  },
+  "plain_bot5 vs plain_avg": {
+   "win_pct": 27.86,
+   "se_pct": 0.07,
+   "wins_per_17": 4.7,
+   "points_for": 17.6,
+   "points_against": 24.8,
+   "overtime_pct": 3.3,
+   "drives_per_game": 10.1,
+   "opp_drives_per_game": 10.2,
+   "snaps_per_game": 66.9,
+   "opp_snaps_per_game": 73.8,
+   "n_games": 400000
+  },
+  "plain_bot5 vs coach_avg": {
+   "win_pct": 29.96,
+   "se_pct": 0.07,
+   "wins_per_17": 5.1,
+   "points_for": 16.8,
+   "points_against": 23.1,
+   "overtime_pct": 3.9,
+   "drives_per_game": 10.6,
+   "opp_drives_per_game": 10.7,
+   "snaps_per_game": 72.1,
+   "opp_snaps_per_game": 69.8,
+   "n_games": 400000
+  },
+  "kicker_bot5 vs plain_avg": {
+   "win_pct": 82.89,
+   "se_pct": 0.06,
+   "wins_per_17": 14.1,
+   "points_for": 44.6,
+   "points_against": 33.5,
+   "overtime_pct": 1.0,
+   "drives_per_game": 14.5,
+   "opp_drives_per_game": 14.6,
+   "snaps_per_game": 33.1,
+   "opp_snaps_per_game": 115.0,
+   "n_games": 400000
+  },
+  "kicker_bot5 vs opp_vs_kicker_bot5": {
+   "win_pct": 79.05,
+   "se_pct": 0.06,
+   "wins_per_17": 13.4,
+   "points_for": 42.7,
+   "points_against": 33.4,
+   "overtime_pct": 1.4,
+   "drives_per_game": 13.6,
+   "opp_drives_per_game": 13.7,
+   "snaps_per_game": 35.4,
+   "opp_snaps_per_game": 111.1,
+   "n_games": 400000
+  },
+  "rb_opt_bot5 vs plain_avg": {
+   "win_pct": 57.02,
+   "se_pct": 0.08,
+   "wins_per_17": 9.7,
+   "points_for": 22.0,
+   "points_against": 19.7,
+   "overtime_pct": 3.0,
+   "drives_per_game": 8.1,
+   "opp_drives_per_game": 7.8,
+   "snaps_per_game": 71.2,
+   "opp_snaps_per_game": 57.7,
+   "n_games": 400000
+  },
+  "rb_opt_bot5 vs opp_vs_rb_opt_bot5": {
+   "win_pct": 57.12,
+   "se_pct": 0.08,
+   "wins_per_17": 9.7,
+   "points_for": 21.7,
+   "points_against": 19.4,
+   "overtime_pct": 3.0,
+   "drives_per_game": 8.1,
+   "opp_drives_per_game": 7.9,
+   "snaps_per_game": 71.9,
+   "opp_snaps_per_game": 57.0,
+   "n_games": 400000
+  },
+  "rb_pess_bot5 vs plain_avg": {
+   "win_pct": 47.07,
+   "se_pct": 0.08,
+   "wins_per_17": 8.0,
+   "points_for": 23.2,
+   "points_against": 24.1,
+   "overtime_pct": 2.8,
+   "drives_per_game": 9.5,
+   "opp_drives_per_game": 9.2,
+   "snaps_per_game": 71.8,
+   "opp_snaps_per_game": 67.5,
+   "n_games": 400000
+  },
+  "rb_pess_bot5 vs opp_vs_rb_pess_bot5": {
+   "win_pct": 47.1,
+   "se_pct": 0.08,
+   "wins_per_17": 8.0,
+   "points_for": 22.8,
+   "points_against": 23.7,
+   "overtime_pct": 2.8,
+   "drives_per_game": 9.5,
+   "opp_drives_per_game": 9.2,
+   "snaps_per_game": 73.0,
+   "opp_snaps_per_game": 66.6,
+   "n_games": 400000
+  },
+  "kicker_bot5 vs rb_opt_bot5": {
+   "win_pct": 69.11,
+   "se_pct": 0.07,
+   "wins_per_17": 11.7,
+   "points_for": 33.5,
+   "points_against": 27.9,
+   "overtime_pct": 2.4,
+   "drives_per_game": 10.7,
+   "opp_drives_per_game": 11.2,
+   "snaps_per_game": 24.1,
+   "opp_snaps_per_game": 106.5,
+   "n_games": 400000
+  },
+  "kicker_bot5 vs rb_pess_bot5": {
+   "win_pct": 82.89,
+   "se_pct": 0.06,
+   "wins_per_17": 14.1,
+   "points_for": 44.4,
+   "points_against": 31.8,
+   "overtime_pct": 1.2,
+   "drives_per_game": 13.6,
+   "opp_drives_per_game": 14.2,
+   "snaps_per_game": 30.8,
+   "opp_snaps_per_game": 116.7,
+   "n_games": 400000
+  }
+ },
+ "games_rb_uptempo": {
+  "rb_opt_avg vs opp_vs_rb_opt_avg": {
+   "win_pct": 74.7,
+   "se_pct": 0.07,
+   "wins_per_17": 12.7,
+   "points_for": 29.3,
+   "points_against": 20.3,
+   "overtime_pct": 2.7,
+   "drives_per_game": 8.3,
+   "opp_drives_per_game": 8.0,
+   "snaps_per_game": 78.6,
+   "opp_snaps_per_game": 59.1,
+   "n_games": 400000
+  },
+  "kicker_avg vs rb_opt_avg": {
+   "win_pct": 50.91,
+   "se_pct": 0.08,
+   "wins_per_17": 8.7,
+   "points_for": 29.5,
+   "points_against": 29.8,
+   "overtime_pct": 2.7,
+   "drives_per_game": 8.4,
+   "opp_drives_per_game": 8.9,
+   "snaps_per_game": 51.6,
+   "opp_snaps_per_game": 87.9,
+   "n_games": 400000
+  },
+  "rb_pess_avg vs opp_vs_rb_pess_avg": {
+   "win_pct": 65.95,
+   "se_pct": 0.07,
+   "wins_per_17": 11.2,
+   "points_for": 30.7,
+   "points_against": 24.4,
+   "overtime_pct": 2.7,
+   "drives_per_game": 9.7,
+   "opp_drives_per_game": 9.4,
+   "snaps_per_game": 79.2,
+   "opp_snaps_per_game": 68.1,
+   "n_games": 400000
+  },
+  "kicker_avg vs rb_pess_avg": {
+   "win_pct": 63.99,
+   "se_pct": 0.08,
+   "wins_per_17": 10.9,
+   "points_for": 36.0,
+   "points_against": 32.0,
+   "overtime_pct": 2.3,
+   "drives_per_game": 10.1,
+   "opp_drives_per_game": 10.5,
+   "snaps_per_game": 61.1,
+   "opp_snaps_per_game": 89.0,
+   "n_games": 400000
+  },
+  "rb_opt_top5 vs opp_vs_rb_opt_top5": {
+   "win_pct": 86.97,
+   "se_pct": 0.05,
+   "wins_per_17": 14.8,
+   "points_for": 34.8,
+   "points_against": 19.9,
+   "overtime_pct": 1.9,
+   "drives_per_game": 8.2,
+   "opp_drives_per_game": 7.8,
+   "snaps_per_game": 76.8,
+   "opp_snaps_per_game": 59.7,
+   "n_games": 400000
+  },
+  "kicker_top5 vs rb_opt_top5": {
+   "win_pct": 40.44,
+   "se_pct": 0.08,
+   "wins_per_17": 6.9,
+   "points_for": 30.4,
+   "points_against": 33.7,
+   "overtime_pct": 2.7,
+   "drives_per_game": 7.8,
+   "opp_drives_per_game": 8.3,
+   "snaps_per_game": 54.0,
+   "opp_snaps_per_game": 83.6,
+   "n_games": 400000
+  },
+  "rb_pess_top5 vs opp_vs_rb_pess_top5": {
+   "win_pct": 81.92,
+   "se_pct": 0.06,
+   "wins_per_17": 13.9,
+   "points_for": 36.8,
+   "points_against": 23.4,
+   "overtime_pct": 1.9,
+   "drives_per_game": 9.4,
+   "opp_drives_per_game": 9.1,
+   "snaps_per_game": 77.8,
+   "opp_snaps_per_game": 67.2,
+   "n_games": 400000
+  },
+  "kicker_top5 vs rb_pess_top5": {
+   "win_pct": 51.9,
+   "se_pct": 0.08,
+   "wins_per_17": 8.8,
+   "points_for": 36.3,
+   "points_against": 36.4,
+   "overtime_pct": 2.8,
+   "drives_per_game": 9.3,
+   "opp_drives_per_game": 9.6,
+   "snaps_per_game": 62.8,
+   "opp_snaps_per_game": 83.8,
+   "n_games": 400000
+  },
+  "rb_opt_bot5 vs opp_vs_rb_opt_bot5": {
+   "win_pct": 57.43,
+   "se_pct": 0.08,
+   "wins_per_17": 9.8,
+   "points_for": 23.7,
+   "points_against": 21.0,
+   "overtime_pct": 3.0,
+   "drives_per_game": 8.7,
+   "opp_drives_per_game": 8.4,
+   "snaps_per_game": 77.5,
+   "opp_snaps_per_game": 61.5,
+   "n_games": 400000
+  },
+  "kicker_bot5 vs rb_opt_bot5": {
+   "win_pct": 69.06,
+   "se_pct": 0.07,
+   "wins_per_17": 11.7,
+   "points_for": 37.3,
+   "points_against": 31.4,
+   "overtime_pct": 2.0,
+   "drives_per_game": 11.9,
+   "opp_drives_per_game": 12.4,
+   "snaps_per_game": 26.8,
+   "opp_snaps_per_game": 118.8,
+   "n_games": 400000
+  },
+  "rb_pess_bot5 vs opp_vs_rb_pess_bot5": {
+   "win_pct": 47.01,
+   "se_pct": 0.08,
+   "wins_per_17": 8.0,
+   "points_for": 24.5,
+   "points_against": 25.4,
+   "overtime_pct": 2.9,
+   "drives_per_game": 10.1,
+   "opp_drives_per_game": 9.8,
+   "snaps_per_game": 77.8,
+   "opp_snaps_per_game": 71.1,
+   "n_games": 400000
+  },
+  "kicker_bot5 vs rb_pess_bot5": {
+   "win_pct": 83.66,
+   "se_pct": 0.06,
+   "wins_per_17": 14.2,
+   "points_for": 49.2,
+   "points_against": 35.6,
+   "overtime_pct": 1.0,
+   "drives_per_game": 15.0,
+   "opp_drives_per_game": 15.7,
+   "snaps_per_game": 34.2,
+   "opp_snaps_per_game": 129.6,
+   "n_games": 400000
+  }
+ }
+}
