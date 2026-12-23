@@ -221,6 +221,47 @@ def chart_versions(out_dir, nb, wb, rm):
          svg="".join(svg), foot="Head-to-head win probability from the exact solve. Every other player on both rosters is league average.")
 
 
+def chart_floor(out_dir, nb):
+    FLOOR = "#00a888"
+    f_avg = nb["floor-2 back vs average team [optimal]"]["win_prob_A"]
+    f_k = 1 - nb["perfect kicker vs floor-2 back [optimal]"]["win_prob_A"]
+    b_avg = nb["exactly-2 back vs average team [optimal]"]["win_prob_A"]
+    k_avg = nb["perfect kicker vs average team [optimal]"]["win_prob_A"]
+    b_k = 1 - nb["perfect kicker vs exactly-2 back [optimal]"]["win_prob_A"]
+    x0, wpx = 330, 760
+    svg = [f'<text x="0" y="22" class="lab">PROJECTED WINS IN A 17-GAME SEASON</text>']
+    xa = x0 + wpx * 0.5
+    svg.append(f'<text x="{xa:.1f}" y="22" class="mut" font-size="20" text-anchor="middle">average team, 8.5</text>')
+    rows = [("EXACTLY-2 BACK", BACK, b_avg), ("PERFECT KICKER", KICK, k_avg), ("2-YARD-FLOOR BACK", FLOOR, f_avg)]
+    for i, (name, col, p) in enumerate(rows):
+        y = 42 + i * 66
+        w = wpx * p
+        svg.append(chip(0, y + 35, col) + f'<text x="34" y="{y + 35}" class="lab">{name}</text>')
+        svg.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="50" rx="6" fill="{col}"/>')
+        svg.append(f'<text x="{x0 + w + 18:.1f}" y="{y + 39}" class="val">{17 * p:.1f}</text>')
+        svg.append(f'<text x="1424" y="{y + 35}" class="mut" text-anchor="end">beats an average team {100 * p:.0f}%</text>')
+    svg.append(f'<line x1="{xa:.1f}" x2="{xa:.1f}" y1="34" y2="{42 + 2 * 66 + 58}" stroke="{INK}" stroke-opacity=".75" stroke-width="3" stroke-dasharray="3 7"/>')
+    y1 = 292
+    svg.append(f'<text x="0" y="{y1}" class="lab">HEAD TO HEAD AGAINST THE PERFECT KICKER</text>')
+    for i, (name, col, p) in enumerate((("EXACTLY-2 BACK", BACK, b_k), ("2-YARD-FLOOR BACK", FLOOR, f_k))):
+        y = y1 + 22 + i * 78
+        full = 1094
+        w = (full - 3) * p
+        svg.append(chip(0, y + 40, col) + f'<text x="34" y="{y + 40}" class="lab">{name}</text>')
+        svg.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="60" rx="6" fill="{col}"/>')
+        svg.append(f'<rect x="{x0 + w + 3:.1f}" y="{y}" width="{full - 3 - w:.1f}" height="60" rx="6" fill="{KICK}"/>')
+        svg.append(f'<text x="{x0 + 18}" y="{y + 44}" class="val ink">{100 * p:.0f}%</text>')
+        svg.append(f'<text x="{x0 + full - 18}" y="{y + 44}" class="val ink" text-anchor="end">{100 * (1 - p):.0f}%</text>')
+    svg.append(f'<text x="{x0 + 1094}" y="{y1}" class="mut" font-size="20" text-anchor="end">perfect kicker</text>')
+    best = f_avg > max(b_avg, k_avg) and f_k > 0.5
+    page(out_dir, "chart_floor", h=470, title="A back with a 2-yard floor compared with the two original players", eyebrow="What if the back could break long runs?",
+         eyebrow_r="The 2-yard-floor back",
+         headline=("Swap the cap for a floor and the back<br>becomes the best of the three." if best
+                   else "A 2-yard floor makes the back<br>a different player."),
+         sub="A third player: a league-average back whose carries can never gain less than 2 yards but can still break long runs.",
+         svg="".join(svg), foot="Exact solve, no blocked kicks. The 2-yard-floor back's carries are real NFL carries with any gain under 2 raised to 2. He still fumbles at the real rate.")
+
+
 def chart_assumptions(out_dir):
     cols = [("IN THE MODEL", True, [
                 ("Real play outcomes", "ten NFL seasons, 2016 to 2025"),
@@ -539,6 +580,8 @@ def main(results, out_dir):
     chart_always_kick(out_dir, nb, ak)
     chart_kick_map(out_dir, ak)
     chart_versions(out_dir, nb, wb, rm)
+    if "floor-2 back vs average team [optimal]" in nb:
+        chart_floor(out_dir, nb)
     chart_assumptions(out_dir)
     chart_decisions(out_dir)
     if os.path.exists(f"{results}/sim/snap_examples.json"):

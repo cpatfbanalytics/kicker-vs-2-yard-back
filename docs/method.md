@@ -70,15 +70,18 @@ The exactly-2 back beats an average team 76.7% of the time in this version (76.9
 
 ### Variant: a back with a 2-yard floor
 
-This back is a league-average runner whose carries can never gain less than 2 yards. Each carry is a real running back run from the data with any gain under 2 raised to 2. He still fumbles at the real rate. These numbers use blockable kicks.
+This back is a league-average runner whose carries can never gain less than 2 yards. Each carry is a real running back run from the data with any gain under 2 raised to 2. He still fumbles at the real rate.
 
 | Matchup | Fully optimal | Real play-calling rates |
 |---|---|---|
-| Floor-2 back beats an average team | 87.2% | 88.5% |
+| Floor-2 back beats an average team, no blocked kicks | 87.2% | 88.6% |
+| Floor-2 back beats the kicker, no blocked kicks | 72.9% | 74.0% |
 | Floor-2 back beats the kicker, flat block risk | 75.9% | 76.9% |
 | Floor-2 back beats the kicker, rising block risk | 78.8% | 79.8% |
 
-His team projects to 14.8 wins in a 17-game season. Nothing in the model accounts for fatigue or injury. In the real play-calling version the defense gets its best box on every one of his carries, which is the harsh case for him.
+His team projects to 14.8 wins in a 17-game season, against 13.8 for the kicker's team and 13.0 for the exactly-2 back's team. His chance to beat an average team barely moves when kicks can be blocked (87.2% and 88.5%). The floor-2 back and the exactly-2 back were not solved against each other.
+
+Nothing in the model accounts for fatigue or injury. In the real play-calling version the defense gets its best box on every one of his carries, which is the harsh case for him.
 
 ## How it works
 
@@ -184,7 +187,7 @@ The download is about 480 MB. Each run script skips matchups already present in 
 | `sim/prep.py`, `sim/prep2.py` | Turn real plays into outcome distributions for every action |
 | `sim/game.py` | The solver for one clock step: the snap game, kicks, punts, tempo and timeouts |
 | `sim/solve.py` | Runs the solver through overtime, both halves and the coin toss |
-| `sim/run_no_blocks.py` | Headline version: kicker against exactly-2 back, no blocked kicks |
+| `sim/run_no_blocks.py` | Headline version: kicker against exactly-2 back, no blocked kicks. Also solves the floor-2 back under the same rules |
 | `sim/run_optimal.py` | Blocked-kick variant, fully optimal play-calling, includes the floor-2 back |
 | `sim/run_real_mix.py` | Blocked-kick variant with real play-calling rates |
 | `sim/check_always_kick.py` | The kick-on-every-snap comparison |

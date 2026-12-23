@@ -82,7 +82,13 @@ The head-to-head matchup was solved again under different assumptions. The back 
 - **Real play-calling.** Both teams call passes and runs at real NFL rates, instead of the pass-heavy mix the model prefers. The back still wins, 52 to 48.
 - **Blocked kicks.** The kicker never misses, but his kicks can be blocked at the real rate for their distance. The back wins 59 to 41. No real kick in the data is longer than 70 yards, so nobody knows how often a 90-yard try would be blocked. If the risk keeps rising with distance, the back wins 63 to 37.
 
-A different back was tested too: one whose carries can never gain less than 2 yards but can still break long runs. He is much stronger than either player above. His team beats an average team 87% of the time, about 14.8 wins a season, and beats the kicker's team 76% of the time when kicks can be blocked. Details are in the [method notes](docs/method.md).
+The full tables are in the [method notes](docs/method.md).
+
+## What if the back could break long runs?
+
+The exactly-2 back gives up every long run in exchange for certainty. A third player was tested too, the 2-yard-floor back: a league-average runner whose carries can never gain less than 2 yards but can still go the distance. By season wins he is the best of the three. His team projects to 14.8 wins a season and beats the kicker's team 73% of the time.
+
+![The 2-yard-floor back](images/chart_floor.png)
 
 ## The rules of the thought experiment
 
