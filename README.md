@@ -7,6 +7,8 @@ You are an NFL general manager. Every other player on your roster is league aver
 
 Which one wins you more games? This project answers it with ten seasons of real NFL plays and a computer model in which both coaches always make the smartest possible call.
 
+> **Update in progress.** A correction to how the model handles very long yardage (more than 15 yards to go) is being rerun. Early results tighten the head-to-head number from 57 to 43 down to about 54 to 46, still in the back's favor. The numbers, charts and video below will be refreshed when the rerun finishes.
+
 ![Question card](images/kicker_vs_back_question.png)
 
 ## The short answer
@@ -57,6 +59,27 @@ The head-to-head result was checked under different assumptions: letting kicks b
 
 There is also a version with a back whose carries can never gain less than 2 yards but can still break long runs. He is much stronger than either player above. Details are in the [method notes](docs/method.md).
 
+## The rules of the thought experiment
+
+![What the model includes and leaves out](images/chart_assumptions.png)
+
+- **Unlimited workload.** Both players are available on every snap of every game. The back's 2 yards never wear down and the kicker's leg never tires.
+- **No injuries, suspensions or career length.** The question is which player helps more over one full season, not which is the safer long-term investment.
+- **Everything else is league average.** Both teams have the same average quarterback, line, receivers and defense, so the only difference is the superpower.
+- **The rest of football stays real.** Penalties, sacks, turnovers, the clock and the scoreboard all work the way they do in real games.
+
+## Common objections
+
+**"A back who only gains 2 yards is worse than an average runner."** Per carry, yes: an average running back carry gains a little over 4 yards. But certainty is the point. Second and 6, third and 4, and fourth and 2 all become first downs unless a penalty gets in the way, and every touchdown can be worth 8. The model only hands him the ball when a sure 2 yards beats a normal play.
+
+**"What about penalties?"** They are in the model at real NFL rates, and they are the only thing that can stop him.
+
+**"He's no help late in a half, when you need yards fast."** The clock is part of every decision, so his team is free to throw when time is short. Both coaches manage the clock as well as it can be managed.
+
+**"The kicker scores on every drive."** Not quite. His offense can still turn the ball over before fourth down, and taking the 3 right away every time turns out to be a bad plan (see "Why not just kick every time?" above).
+
+**"Running backs get hurt, get suspended and age faster than kickers."** True in real life, and left out on purpose. This is a one-season question with both players always available.
+
 ## How it works
 
 1. **Start with real plays.** Ten NFL seasons (2016 to 2025, 2,639 games) show what actually happens on passes, runs, punts and kicks from every down, distance and spot on the field.
@@ -65,6 +88,20 @@ There is also a version with a back whose carries can never gain less than 2 yar
 4. **Play it out.** With the best decisions known, 10,000 full games are simulated. As a check, the kicker's side came out at 43.1% across those games once overtime is counted, the same as the 43.1% the solve predicted.
 
 The [method notes](docs/method.md) cover the details, every result table, the checks against real NFL scoring, and the limits of the model.
+
+## What "both coaches play it perfectly" means
+
+![What each coach decides on every snap](images/chart_decisions.png)
+
+Neither team gets to play against a predictable opponent.
+
+- **On every snap both sides pick at once.** The offense picks a pass, a run or a handoff to the special back. The defense picks how many players to put in the box, which is the area near the line of scrimmage. More defenders there helps against the run and leaves more room to pass.
+- **Real plays say how each matchup goes.** Ten seasons of data show what passes and runs actually gained against light, standard and stacked boxes, for every down, distance and part of the field.
+- **The model finds the mix neither side can beat.** If the defense always stacked the box, the offense would always pass. So the defense has to mix its looks and the offense has to mix its calls, like a game of rock paper scissors where some throws are stronger than others. The model works out the exact percentages for every situation.
+- **The bigger calls are optimized too.** Whether to go for it, kick or punt on fourth down, how fast to play, when to call timeout, and whether to kick the extra point or go for two.
+- **The goal is winning, not points.** Every choice is the one that gives the best chance to win the game from that exact score, time and spot on the field.
+
+One limit: the defense cannot invent a brand new scheme for these players. Its choices are the looks real defenses have used.
 
 ## Run it yourself
 

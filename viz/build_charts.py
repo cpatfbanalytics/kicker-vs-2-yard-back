@@ -219,6 +219,135 @@ def chart_versions(out_dir, nb, wb, rm):
          svg="".join(svg), foot="Head-to-head win probability from the exact solve. Every other player on both rosters is league average.")
 
 
+def chart_assumptions(out_dir):
+    cols = [("IN THE MODEL", True, [
+                ("Real play outcomes", "ten NFL seasons, 2016 to 2025"),
+                ("Penalties, sacks and turnovers", "at their real rates"),
+                ("The game clock", "tempo, timeouts, two-minute warning"),
+                ("Coaching decisions", "fourth downs, two-point tries, when to kick"),
+                ("Kickoffs, punts and overtime", ""),
+                ("League-average everything else", "both rosters, both defenses")]),
+            ("LEFT OUT ON PURPOSE", False, [
+                ("Injuries and fatigue", "both players can go on every snap"),
+                ("Suspensions and career length", "one season, every game"),
+                ("Blocked kicks", "a separate version adds them"),
+                ("New defensive schemes", "the defense can only crowd or clear the line"),
+                ("Weather, home field, specific opponents", ""),
+                ("Onside kicks, fakes and trick plays", "")])]
+    svg = []
+    for ci, (head, ok, items) in enumerate(cols):
+        x = ci * 732
+        svg.append(f'<text x="{x}" y="26" class="lab">{head}</text>')
+        svg.append(f'<line x1="{x}" x2="{x + 660}" y1="44" y2="44" stroke="{CHALK}" stroke-opacity=".25" stroke-width="2"/>')
+        for k, (a, b) in enumerate(items):
+            y = 92 + k * 66
+            if ok:
+                svg.append(f'<circle cx="{x + 18}" cy="{y - 9}" r="18" fill="{CHALK}"/>'
+                           f'<path d="M{x + 9} {y - 9} l7 7 l12 -14" fill="none" stroke="{INK}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')
+            else:
+                svg.append(f'<circle cx="{x + 18}" cy="{y - 9}" r="16.5" fill="none" stroke="{CHALK2}" stroke-width="3"/>'
+                           f'<path d="M{x + 11} {y - 16} l14 14 M{x + 25} {y - 16} l-14 14" fill="none" stroke="{CHALK2}" stroke-width="3.5" stroke-linecap="round"/>')
+            svg.append(f'<text x="{x + 52}" y="{y}" font-size="29" font-weight="700" fill="{CHALK}">{a}</text>')
+            if b:
+                svg.append(f'<text x="{x + 52}" y="{y + 26}" class="mut" font-size="21">{b}</text>')
+    page(out_dir, "chart_assumptions", h=480, title="What the model includes and what it leaves out", eyebrow="The rules of the thought experiment",
+         headline="Both players never tire, never get hurt<br>and are available on every snap.",
+         sub="The question is about one season with the superpower always on. Everything else on the field behaves like the real NFL.",
+         svg="".join(svg), foot="Workload is unlimited for both players. Every other player on both rosters is league average.")
+
+
+def chart_snap_game(out_dir, results):
+    ex = json.load(open(f"{results}/sim/snap_examples.json"))["examples"]
+    mixed = [e for e in ex if sum(v > 0.02 for v in e["offense_best_mix"].values()) > 1
+             and sum(v > 0.02 for v in e["defense_best_mix"].values()) > 1]
+    e = mixed[0] if mixed else ex[0]
+    off_kicker = e["offense"].startswith("kicker")
+    ocol, dcol = (KICK, BACK) if off_kicker else (BACK, KICK)
+    table = e["offense_win_prob_by_play_and_box"]
+    plays = [p for p in table]
+    boxes = [b for b in next(iter(table.values())) if next(iter(table.values()))[b] is not None]
+    short = {"light box (6 or fewer)": ("LIGHT BOX", "6 or fewer defenders near the line"),
+             "standard box (7)": ("STANDARD BOX", "7 defenders near the line"),
+             "stacked box (8 or more)": ("STACKED BOX", "8 or more defenders near the line")}
+    x0, cw, y0, rh = 330, 262, 150, 104
+    svg = [f'<text x="0" y="26" class="mut" font-size="20">THE OFFENSE CALLS</text>',
+           f'<text x="{x0}" y="26" class="mut" font-size="20">THE DEFENSE SHOWS</text>']
+    for j, b in enumerate(boxes):
+        x = x0 + j * cw
+        share = e["defense_best_mix"][b]
+        svg.append(f'<text x="{x}" y="62" class="lab">{short[b][0]}</text><text x="{x}" y="88" class="mut" font-size="18">{short[b][1]}</text>')
+        svg.append(f'<rect x="{x}" y="102" width="{cw - 24}" height="14" rx="4" fill="{CHALK}" fill-opacity=".10"/>')
+        svg.append(f'<rect x="{x}" y="102" width="{(cw - 24) * share:.1f}" height="14" rx="4" fill="{dcol}"/>')
+        svg.append(f'<text x="{x}" y="140" class="mut" font-size="19">shown {100 * share:.0f}% of the time</text>')
+    for i, pl in enumerate(plays):
+        y = y0 + 18 + i * rh
+        share = e["offense_best_mix"][pl]
+        svg.append(f'<text x="0" y="{y + 30}" class="lab">{pl.upper()}</text>')
+        svg.append(f'<rect x="0" y="{y + 44}" width="250" height="14" rx="4" fill="{CHALK}" fill-opacity=".10"/>')
+        svg.append(f'<rect x="0" y="{y + 44}" width="{250 * share:.1f}" height="14" rx="4" fill="{ocol}"/>')
+        svg.append(f'<text x="0" y="{y + 82}" class="mut" font-size="19">called {100 * share:.0f}% of the time</text>')
+        for j, b in enumerate(boxes):
+            x = x0 + j * cw
+            v = table[pl][b]
+            svg.append(f'<rect x="{x}" y="{y}" width="{cw - 24}" height="{rh - 16}" rx="8" fill="{CHALK}" fill-opacity=".08"/>')
+            svg.append(f'<text x="{x + (cw - 24) / 2}" y="{y + 58}" class="val" font-size="44" text-anchor="middle">{100 * v:.1f}%</text>')
+    val = e["offense_win_prob_by_choice"]["run a play"]
+    rx = x0 + len(boxes) * cw + 30
+    svg.append(f'<text x="{rx}" y="{y0 + 70}" class="val" font-size="76">{100 * val:.1f}%</text>')
+    for k, line in enumerate(["is the offense's chance to win", "the game when both sides use", "their best mix. Neither can", "gain by changing it."]):
+        svg.append(f'<text x="{rx}" y="{y0 + 108 + k * 28}" class="mut">{line}</text>')
+    dn = ["1st", "2nd", "3rd", "4th"][e["down"] - 1]
+    where = "midfield" if e["yards_to_goal"] == 50 else (f"its own {100 - e['yards_to_goal']}" if e["yards_to_goal"] > 50 else f"the opposing {e['yards_to_goal']}")
+    h = y0 + 18 + len(plays) * rh + 10
+    page(out_dir, "chart_snap_game", h=max(h, 400), title="How one snap is decided", eyebrow="How the best strategy is found",
+         headline="Every snap is a guessing game, and<br>both sides guess as well as possible.",
+         sub=f"Example: the {e['offense']} has {dn} and {e['to_go']} at {where}, opening drive, score tied. Each box is the offense's chance to win the game if that call meets that defense.",
+         svg="".join(svg), foot="Play outcomes against each box come from real NFL plays. The same calculation is made for every situation in the game.")
+
+
+def chart_decisions(out_dir):
+    """What each coach chooses on a snap. A diagram of the three defensive looks; no data."""
+    looks = [("LIGHT BOX", "6 or fewer defenders near the line", 6, "More help against the pass"),
+             ("STANDARD BOX", "7 defenders near the line", 7, "The balanced look"),
+             ("STACKED BOX", "8 or more defenders near the line", 8, "More help against the run")]
+    svg = [f'<text x="0" y="22" class="mut" font-size="20">THE DEFENSE PICKS ONE OF THREE LOOKS</text>']
+    for i, (name, gloss, n, note) in enumerate(looks):
+        x = i * 488
+        w = 430
+        svg.append(f'<rect x="{x}" y="84" width="{w}" height="118" rx="10" fill="{CHALK}" fill-opacity=".07"/>')
+        svg.append(f'<text x="{x + w - 12}" y="106" class="mut" font-size="16" text-anchor="end">the box</text>')
+        svg.append(f'<line x1="{x}" x2="{x + w}" y1="202" y2="202" stroke="{CHALK}" stroke-opacity=".6" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"/>')
+        front = min(n, 4)
+        for k in range(front):
+            cx = x + w / 2 + (k - (front - 1) / 2) * 62
+            svg.append(f'<circle cx="{cx:.1f}" cy="174" r="15" fill="{CHALK}"/>')
+        back = n - front
+        for k in range(back):
+            cx = x + w / 2 + (k - (back - 1) / 2) * 74
+            svg.append(f'<circle cx="{cx:.1f}" cy="126" r="15" fill="{CHALK}"/>')
+        for k in range(11 - n):
+            cx = x + w / 2 + (k - (11 - n - 1) / 2) * 78
+            svg.append(f'<circle cx="{cx:.1f}" cy="58" r="11" fill="none" stroke="{CHALK2}" stroke-width="2.5"/>')
+        for k in range(5):
+            cx = x + w / 2 + (k - 2) * 46
+            svg.append(f'<rect x="{cx - 14:.1f}" y="216" width="28" height="28" rx="6" fill="none" stroke="{CHALK2}" stroke-width="2.5"/>')
+        svg.append(f'<text x="{x}" y="286" class="lab">{name}</text>')
+        svg.append(f'<text x="{x}" y="314" class="mut" font-size="20">{gloss}</text>')
+        svg.append(f'<text x="{x}" y="342" font-size="22" font-weight="700" fill="{CHALK}">{note}</text>')
+    svg.append(f'<line x1="0" x2="1424" y1="372" y2="372" stroke="{CHALK}" stroke-opacity=".2" stroke-width="2"/>')
+    cols = [("THE OFFENSE PICKS ITS PLAY", "Pass, run, or hand it to the special back"),
+            ("OR SKIPS THE PLAY", "Kick a field goal, punt or kneel"),
+            ("BETWEEN SNAPS", "How fast to play, when to call timeout, kick or go for two")]
+    for i, (a, b) in enumerate(cols):
+        x = i * 488
+        svg.append(f'<text x="{x}" y="410" class="lab" font-size="20">{a}</text>')
+        svg.append(f'<text x="{x}" y="440" class="mut" font-size="21">{b}</text>')
+    page(out_dir, "chart_decisions", h=460, title="What each coach decides on every snap", eyebrow="How the best strategy is found",
+         headline="Both coaches choose at the same time,<br>and neither sees the other's call.",
+         sub="Real NFL plays show how each call fares against each defensive look. The model finds the mix of choices that neither side can beat.",
+         svg="".join(svg), foot="Filled circles are defenders in the box, open circles the rest of the defense, squares the offensive line. Every choice is made to maximize the chance of winning the game.")
+
+
 def main(results, out_dir):
     out_dir = os.path.abspath(out_dir)
     os.makedirs(out_dir, exist_ok=True)
@@ -228,6 +357,10 @@ def main(results, out_dir):
     chart_always_kick(out_dir, nb, ak)
     chart_kick_map(out_dir, ak)
     chart_versions(out_dir, nb, wb, rm)
+    chart_assumptions(out_dir)
+    chart_decisions(out_dir)
+    if os.path.exists(f"{results}/sim/snap_examples.json"):
+        chart_snap_game(out_dir, results)
     print("charts written to", out_dir)
 
 
