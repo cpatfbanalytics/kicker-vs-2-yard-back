@@ -1,6 +1,7 @@
 """No blocked kicks: perfect kicker vs exactly-2 back, head to head and each against an average team.
 
 Runs the fully optimal version first, then the version with real play-call rates on ordinary snaps.
+The last four jobs add the floor-2 back under the same rules.
 
 Usage: python3 run_no_blocks.py <cache_dir> <out_json> <tick_seconds> <max_score_gap>
 """
@@ -24,7 +25,8 @@ def main(cache, out_path, tick, smax):
     if prior.get("config") != out["config"]:
         prior = {}
     jobs = [("kicker", "rbx", 0), ("kicker", "plain", 0), ("rbx", "plain", 0),
-            ("kicker", "rbx", 2), ("kicker", "plain", 2), ("rbx", "plain", 2)]
+            ("kicker", "rbx", 2), ("kicker", "plain", 2), ("rbx", "plain", 2),
+            ("rbf", "plain", 0), ("kicker", "rbf", 0), ("rbf", "plain", 2), ("kicker", "rbf", 2)]
     out["matchups"] = dict(prior.get("matchups", {}))
     for a, b, kmode in jobs:
         key = f"{NAMES[a]} vs {NAMES[b]} [{'optimal' if kmode == 0 else 'real mix'}]"
