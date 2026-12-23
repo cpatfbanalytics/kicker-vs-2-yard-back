@@ -1,0 +1,31 @@
+{
+ "optimal_vs_average": 0.796352768576839,
+ "kicks_at_kickoff_tied_by_yards_from_goal": {
+  "down 1 and 10": [
+   [
+    84,
+    99
+   ]
+  ],
+  "down 2 and 10": [
+   [
+    79,
+    99
+   ]
+  ],
+  "down 3 and 10": [
+   [
+    77,
+    99
+   ]
+  ],
+  "down 4 and 10": [
+   [
+    10,
+    99
+   ]
+  ]
+ },
+ "always_kick_vs_plain": 0.6187767239363504,
+ "always_kick_vs_rbx": 0.17896931058877902
+}
