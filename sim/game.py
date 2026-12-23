@@ -14,7 +14,7 @@ Channels carried through the same recursion: 0 win probability, 1 points A,
 import numpy as np
 from numba import njit, prange
 
-YCAP = 15
+YCAP = 30
 NS = 4 * YCAP * 99
 SAFETY_Z = 62
 

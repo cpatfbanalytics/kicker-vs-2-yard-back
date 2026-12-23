@@ -25,13 +25,13 @@ def log(*a):
     print(f"[{time.time() - T0:7.1f}s]", *a, flush=True)
 
 
-def get_model(cache, mode):
-    path = f"{cache}/model_{mode}.pkl"
+def get_model(cache, mode, detail=False):
+    path = f"{cache}/model_{mode}{'_detail' if detail else ''}.pkl"
     if os.path.exists(path):
         return pickle.load(open(path, "rb"))
     pbp = pd.read_pickle(f"{cache}/pbp.pkl")
     part = pd.read_pickle(f"{cache}/part.pkl")
-    M = prep2.build(pbp, part, mode)
+    M = prep2.build(pbp, part, mode, detail=detail)
     M.pop("table")
     pickle.dump(M, open(path, "wb"))
     return M

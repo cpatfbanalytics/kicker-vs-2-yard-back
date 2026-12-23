@@ -12,11 +12,14 @@ import pandas as pd
 
 import prep
 
-YCAP = 15
+YCAP = 30
 NS = 4 * YCAP * 99
 MIN_POOL = 100
 MIN_AVAIL = 75
 K_GOOD, K_MISS = 5, 6
+# When True, outcomes also keep what the real play was, so simulated games can describe it:
+# 1 complete pass, 2 incomplete pass, 3 sack, 4 scramble, 5 interception, 6 fumble lost, 7 run, 8 penalty.
+DETAIL = False
 
 
 def sidx(d, y, x):
@@ -24,7 +27,7 @@ def sidx(d, y, x):
 
 
 class AtomStore:
-    FIELDS = ["w", "net", "pen", "adv", "kind", "clock", "to", "npf"]
+    FIELDS = ["w", "net", "pen", "adv", "kind", "clock", "to", "npf", "det"]
 
     def __init__(self):
         self.parts, self.st, self.n, self.total = [], [], [], 0
@@ -56,6 +59,8 @@ def hist(df, floor2=False):
     clock = df.clock.values.astype(np.int64).copy()
     to = np.nan_to_num(df.to.values.astype(float)).astype(np.int64)
     npf = df.np_flag.values.astype(np.int64).copy()
+    det = (df.det.values.astype(np.int64).copy() if (DETAIL and "det" in df.columns)
+           else np.zeros(len(df), dtype=np.int64))
     if floor2:
         real = npf == 0
         kind[real & (kind == 4)] = 0
@@ -69,8 +74,10 @@ def hist(df, floor2=False):
     to[~t] = 0
     for arr, val in ((net, 0), (pen, 0), (adv, 1), (clock, 0), (npf, 0)):
         arr[t | dead] = val
-    key = ((((((kind * 200 + (net + 50)) * 2 + pen) * 2 + adv) * 3 + clock) * 300 + (to + 150)) * 2 + npf)
+    key = ((((((kind * 200 + (net + 50)) * 2 + pen) * 2 + adv) * 3 + clock) * 300 + (to + 150)) * 2 + npf) * 9 + det
     uniq, cnt = np.unique(key, return_counts=True)
+    det_u = uniq % 9
+    uniq = uniq // 9
     npf_u = uniq % 2
     r = uniq // 2
     to_u = r % 300 - 150
@@ -84,7 +91,7 @@ def hist(df, floor2=False):
     net_u = r % 200 - 50
     kind_u = r // 200
     return {"w": cnt / cnt.sum(), "net": net_u, "pen": pen_u, "adv": adv_u, "kind": kind_u,
-            "clock": clock_u, "to": to_u, "npf": npf_u}
+            "clock": clock_u, "to": to_u, "npf": npf_u, "det": det_u}
 
 
 def mix(parts):
@@ -98,9 +105,10 @@ def mix(parts):
     return out
 
 
-def single(net=0, pen=0, adv=1, kind=0, clock=1, to=0, npf=0):
+def single(net=0, pen=0, adv=1, kind=0, clock=1, to=0, npf=0, det=0):
     return {"w": np.array([1.0]), "net": np.array([net]), "pen": np.array([pen]), "adv": np.array([adv]),
-            "kind": np.array([kind]), "clock": np.array([clock]), "to": np.array([to]), "npf": np.array([npf])}
+            "kind": np.array([kind]), "clock": np.array([clock]), "to": np.array([to]), "npf": np.array([npf]),
+            "det": np.array([det])}
 
 
 def table(pbp, part):
@@ -111,6 +119,10 @@ def table(pbp, part):
     s["ptype"] = np.select([s["pass"] == 1, s["rush"] == 1], [0, 1], -1)
     s["clock"] = np.where((s.play_type == "no_play") | (s.incomplete_pass == 1), 0,
                           np.where(s.out_of_bounds == 1, 2, 1))
+    s["det"] = np.select(
+        [s.play_type == "no_play", s.interception == 1, s.fumble_lost == 1, s.sack == 1, s.qb_scramble == 1,
+         s.complete_pass == 1, s.incomplete_pass == 1, s["rush"] == 1],
+        [8, 5, 6, 3, 4, 1, 2, 7], 0)
     return s
 
 
@@ -140,9 +152,12 @@ def fine_pools(rows, store, make_atoms, min_n=MIN_POOL):
     return fine
 
 
-def build(pbp, part, block_mode="held"):
+def build(pbp, part, block_mode="held", detail=False):
     """block_mode: 'held' keeps long-kick block risk at the longest real attempt's level,
-    'trend' extends the fitted rise with distance, 'none' removes blocks."""
+    'trend' extends the fitted rise with distance, 'none' removes blocks.
+    detail=True keeps each outcome's real play result; win probabilities are unchanged by it."""
+    global DETAIL
+    DETAIL = bool(detail)
     info = {}
     s = table(pbp, part)
     base = s[s.neutral & ~((s.kind == 2) & s.to.isna())
@@ -265,7 +280,7 @@ def build(pbp, part, block_mode="held"):
     pu = s[s.play_type == "punt"].copy()
     pu = pu[(pu.kind == 3) | pu.to.notna()]
     pu["pz"] = ((pu.x - 30) // 10).clip(0, 6)
-    pu["pen"], pu["adv"], pu["clock"] = 0, 1, 0
+    pu["pen"], pu["adv"], pu["clock"], pu["det"] = 0, 1, 0, 0
     pu["kind"] = np.where(pu.kind == 3, 3, 2)
     pz_pool = []
     for z in range(7):

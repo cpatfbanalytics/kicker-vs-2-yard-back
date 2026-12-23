@@ -28,7 +28,7 @@ TYPES = ("kicker", "rbx")          # team A is the perfect kicker, team B has th
 BLOCK = "none"
 ST62 = int(sidx(1, 10, 62))
 NF = 30                             # numbers kept per game
-NR = 17                             # numbers kept per play when a game is recorded
+NR = 18                             # numbers kept per play when a game is recorded
 MAXROWS = 700
 
 
@@ -59,7 +59,7 @@ def half_with_values(M, TA, cfg, term, half, Vm, Vw):
 
 def stage_solve(cache, tick=5, smax=28):
     cfg = solve.Cfg(tick=tick, smax=smax)
-    M = get_model(cache, BLOCK)
+    M = get_model(cache, BLOCK, detail=True)
     TA = solve.team_arrays(M, TYPES, 1)
     NSC, s0 = cfg.NSC, cfg.SC0
     d = values_dir(cache)
@@ -330,6 +330,7 @@ def play_game(C, seed, record, rec, wps, out):
         out[j] = 0
     pts = np.zeros(2, dtype=np.int64)
     nrow = 0
+    yt = 10                             # true distance to the line to gain; the solver's own states cap it at 15
 
     # coin toss: the winner picks whichever opening arrangement is better for it
     _kick_tables(C, 1, T, 3, 3, K0, K)
@@ -383,6 +384,7 @@ def play_game(C, seed, record, rec, wps, out):
                     nrow += 1
                 o = recv
                 st = sidx(1, min(10, z), z)
+                yt = min(10, z)
                 pending_kick = False
                 new_drive = True
                 continue
@@ -447,7 +449,7 @@ def play_game(C, seed, record, rec, wps, out):
                 pid = kneelpool
                 act = 5
             i = _draw_atom(C, pid)
-            et, idx, net = _resolve(C, i, d, y, x, oob)
+            et, idx, net = _resolve(C, i, d, yt, x, oob)
 
             out[8 + o] += 1
             if act == 0:
@@ -466,6 +468,13 @@ def play_game(C, seed, record, rec, wps, out):
             t_next, a_next, b_next, called = t - 1, a, b, 0
             conv, conv_good = 0, 0
             o_next, st_next = o, st
+            yt_next = yt
+            if et == 0 or et == 1:
+                yt_next = sy[idx] if (net >= yt or C[12][i] == 1) else yt - net
+            elif et == 2:
+                yt_next = min(10, idx)
+            elif et == 6:
+                yt_next = 10
             if et == 0:
                 st_next = idx
             elif et == 1:
@@ -512,7 +521,7 @@ def play_game(C, seed, record, rec, wps, out):
                 rec[nrow, 2] = t
                 rec[nrow, 3] = o
                 rec[nrow, 4] = d
-                rec[nrow, 5] = y
+                rec[nrow, 5] = yt
                 rec[nrow, 6] = x
                 rec[nrow, 7] = act
                 rec[nrow, 8] = box
@@ -524,6 +533,7 @@ def play_game(C, seed, record, rec, wps, out):
                 rec[nrow, 14] = C[17][i] + 2 * C[12][i] + 4 * called + 16 * (1 if (C[14][i] == 2 and act <= 2) else 0)
                 rec[nrow, 15] = t_next
                 rec[nrow, 16] = a_next * 4 + b_next
+                rec[nrow, 17] = C[25][i]
                 wps[nrow] = wp_here
                 nrow += 1
 
@@ -539,6 +549,7 @@ def play_game(C, seed, record, rec, wps, out):
 
             t, a, b = t_next, a_next, b_next
             o, st = o_next, st_next
+            yt = yt_next
             if t <= 0 and not pending_kick:
                 break
         if record and nrow < MAXROWS:
@@ -572,7 +583,7 @@ def load_context(cache):
     d = values_dir(cache)
     meta = json.load(open(f"{d}/meta.json"))
     cfg = solve.Cfg(tick=meta["tick_seconds"], smax=meta["max_score_gap"])
-    M = get_model(cache, BLOCK)
+    M = get_model(cache, BLOCK, detail=True)
     TA = solve.team_arrays(M, TYPES, 1)
     A = M["A"]
     Vm = np.load(f"{d}/Vm.npy", mmap_mode="r").view(np.ndarray)
@@ -586,7 +597,7 @@ def load_context(cache):
          as_i(A["net"]), as_i(A["pen"]), as_i(A["adv"]), as_i(A["kind"]), as_i(A["clock"]), as_i(A["to"]),
          as_i(A["npf"]), as_i(A["st"]), as_i(A["n"]), np.ascontiguousarray(M["pk"]).astype(np.float64),
          np.ascontiguousarray(TA["pxp"]).astype(np.float64), np.ascontiguousarray(TA["p2"]).astype(np.float64),
-         I, float(M["p_ktd"]))
+         I, float(M["p_ktd"]), as_i(A["det"]))
     return C, cfg, meta
 
 
@@ -642,7 +653,7 @@ def stage_run(cache, out_dir, n, seed0):
     rec, wps, out = record_game(C, seed0 + g)
     assert (out == outs[g]).all(), "replay of the typical game does not match"
     names = ["row_type", "half", "ticks_left", "offense", "down", "to_go", "yards_to_goal", "action", "box", "event",
-             "net", "aux", "points_A", "points_B", "flags", "ticks_left_after", "timeouts_after"]
+             "net", "aux", "points_A", "points_B", "flags", "ticks_left_after", "timeouts_after", "detail"]
     plays = [dict({k: int(v) for k, v in zip(names, r)}, win_prob_A=round(float(w), 4)) for r, w in zip(rec, wps)]
     json.dump({"sim_number": g + 1, "of_games": n, "seed": seed0 + g, "tick_seconds": meta["tick_seconds"],
                "teams": {"A": "perfect kicker", "B": "exactly-2 back"},
@@ -655,6 +666,9 @@ def stage_run(cache, out_dir, n, seed0):
                           "aux": "snap ending in a change of possession: new offense's yards to goal; touchdown: "
                                  "10 or 11 extra point missed or made, 20 or 21 two-point try failed or made; "
                                  "kickoff: 1 if the kick before it was returned for a touchdown",
+                          "detail": "what the real play behind this outcome was: 1 complete pass, 2 incomplete pass, "
+                                    "3 sack, 4 scramble, 5 interception, 6 fumble lost, 7 run, 8 penalty with no play",
+                          "to_go": "true yards to the line to gain",
                           "win_prob_A": "perfect kicker's win probability before the play"},
                "plays": plays}, open(f"{out_dir}/typical_game.json", "w"), indent=0)
     log("typical game written:", g + 1, "of", n)
