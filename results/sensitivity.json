@@ -1,0 +1,53 @@
+{
+ "baseline": {
+  "tick_seconds": 5,
+  "max_score_gap": 28,
+  "block_mode": "none",
+  "timeout_window_seconds": 180
+ },
+ "runs": {
+  "10-second clock step": {
+   "tick_seconds": 10,
+   "max_score_gap": 28,
+   "matchups": {
+    "perfect kicker vs exactly-2 back [optimal]": {
+     "win_prob_A": 0.4745012899103864,
+     "headline_win_prob_A": 0.45923520053159944,
+     "change_in_points": 1.53
+    },
+    "perfect kicker vs average team [optimal]": {
+     "win_prob_A": 0.8078746299700531,
+     "headline_win_prob_A": 0.8114539816721169,
+     "change_in_points": -0.36
+    },
+    "exactly-2 back vs average team [optimal]": {
+     "win_prob_A": 0.7524850715455653,
+     "headline_win_prob_A": 0.7669950434346412,
+     "change_in_points": -1.45
+    }
+   }
+  },
+  "score gap tracked to 35": {
+   "tick_seconds": 5,
+   "max_score_gap": 35,
+   "matchups": {
+    "perfect kicker vs exactly-2 back [optimal]": {
+     "win_prob_A": 0.45940830035211444,
+     "headline_win_prob_A": 0.45923520053159944,
+     "change_in_points": 0.02
+    },
+    "perfect kicker vs average team [optimal]": {
+     "win_prob_A": 0.8114897797150533,
+     "headline_win_prob_A": 0.8114539816721169,
+     "change_in_points": 0.0
+    },
+    "exactly-2 back vs average team [optimal]": {
+     "win_prob_A": 0.7669181077075808,
+     "headline_win_prob_A": 0.7669950434346412,
+     "change_in_points": -0.01
+    }
+   }
+  }
+ },
+ "largest_change_in_points": 1.53
+}

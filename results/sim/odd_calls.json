@@ -1,0 +1,88 @@
+{
+ "games": 3000,
+ "kicker_team_kneels": {
+  "per_game": 1.91,
+  "share_followed_by_a_field_goal": 0.942,
+  "share_in_last_200_seconds_of_a_half": 0.609,
+  "late_ones_per_game_first_half": 0.83,
+  "late_ones_per_game_second_half": 0.34,
+  "earlier_ones_per_game": 0.75,
+  "earlier_ones_first_half": {
+   "per_game": 0.25,
+   "median_to_go": 16.0,
+   "median_yards_from_goal": 90.0,
+   "share_with_more_than_10_to_go": 0.818,
+   "share_inside_own_25": 0.932
+  },
+  "earlier_ones_second_half": {
+   "per_game": 0.5,
+   "share_while_ahead": 0.955,
+   "median_lead": 13.0
+  }
+ },
+ "back_team_kneels": {
+  "per_game": 1.05,
+  "share_with_2_or_fewer_to_go": 0.894,
+  "share_followed_by_a_back_carry": 0.892,
+  "share_followed_by_the_end_of_the_half": 0.083,
+  "share_inside_the_opponent_3": 0.484,
+  "inside_the_opponent_3": {
+   "per_game": 0.51,
+   "share_while_ahead_or_tied": 0.775,
+   "share_in_last_60_seconds_of_first_half": 0.212,
+   "share_followed_by_a_back_carry": 0.982
+  },
+  "with_2_or_fewer_to_go_elsewhere": {
+   "per_game": 0.43,
+   "share_while_ahead": 0.892,
+   "share_followed_by_a_back_carry": 0.988
+  },
+  "other": {
+   "per_game": 0.11,
+   "share_in_last_60_seconds_of_first_half": 0.85
+  }
+ },
+ "kicker_field_goals_before_4th_down": {
+  "per_game": 0.35,
+  "share_of_all_his_tries": 0.0601,
+  "share_in_last_30_seconds_of_a_half": 0.486,
+  "share_from_inside_own_25_not_in_last_30_seconds": 0.439,
+  "share_other": 0.076,
+  "other_median_seconds_left_in_half": 180.0,
+  "other_median_yards_from_goal": 56.0
+ },
+ "back_carries_that_cannot_reach_the_line": {
+  "definition": "more yards to go than 2 times the downs left, so carries alone cannot convert",
+  "per_game": 0.44,
+  "share_of_all_his_carries": 0.0182,
+  "share_in_last_2_minutes_of_a_half": 0.776,
+  "share_earlier_while_ahead": 0.224,
+  "share_earlier_not_ahead": 0.0,
+  "earlier_while_ahead_median_win_prob": 0.998,
+  "earlier_while_ahead_median_seconds_left_in_half": 202.5
+ },
+ "kicker_team_punts": {
+  "per_game": 0.004,
+  "count": 12,
+  "share_with_a_lead_of_28_or_more": 0.833,
+  "smallest_lead": 1
+ },
+ "clock_run_off_after_an_in_bounds_play": {
+  "note": "outside the last 5 minutes of a half, no timeout called",
+  "offense behind": {
+   "plays": 136026,
+   "share_15_seconds": 0.823,
+   "share_45_seconds": 0.164
+  },
+  "tied": {
+   "plays": 30348,
+   "share_15_seconds": 0.367,
+   "share_45_seconds": 0.622
+  },
+  "offense ahead": {
+   "plays": 100195,
+   "share_15_seconds": 0.028,
+   "share_45_seconds": 0.965
+  }
+ }
+}
