@@ -548,8 +548,9 @@ def chart_fg_distance(out_dir, tables):
 
 
 def chart_back_usage(out_dir, tables):
-    snaps = tables["usage"]["back_team_snaps_by_down_and_to_go"]
-    carries = tables["usage"]["back_carries_by_down_and_to_go"]
+    live = tables["usage"]["in_doubt"]       # decided games are left out: every call is worth the same there
+    snaps = live["back_team_snaps_by_down_and_to_go"]
+    carries = live["back_carries_by_down_and_to_go"]
     x0, cw, y0, rh = 150, 124, 64, 96
     svg = [f'<text x="{x0}" y="16" class="mut" font-size="18">YARDS TO GO</text>']
     for c in range(10):
@@ -564,11 +565,10 @@ def chart_back_usage(out_dir, tables):
             svg.append(f'<rect x="{x}" y="{y}" width="{cw - 8}" height="{rh - 8}" rx="7" fill="{BACK}" fill-opacity="{share:.3f}"/>')
             tc = INK if share > 0.6 else CHALK
             svg.append(f'<text x="{x + (cw - 8) / 2:.0f}" y="{y + 56}" font-size="34" font-weight="900" fill="{tc}" text-anchor="middle">{100 * share:.0f}%</text>')
-    per_game = tables["usage"]["calls_per_game"]["back's team"]["exactly-2 back carry"]
     page(out_dir, "chart_back_usage", h=y0 + 18 + 4 * rh + 6, title="How often the exactly-2 back carries, by down and distance", eyebrow="How the back gets used",
          headline="The back gets the ball when a sure<br>2 yards is exactly enough.",
-         sub=f"Share of his team's snaps where he carries, by down and yards to go. He carries about {per_game:.0f} times a game.",
-         svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games against the perfect kicker's team. Most first downs are 1st and 10, where he almost never carries.")
+         sub=f"Share of his team's snaps where he carries while the game is still in doubt. That is about {live['back_carries_per_game']:.0f} carries a game.",
+         svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games against the perfect kicker's team. In doubt means each team still has at least a 1% chance to win.")
 
 
 def main(results, out_dir):
