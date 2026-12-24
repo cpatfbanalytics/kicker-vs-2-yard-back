@@ -51,9 +51,11 @@ Both teams average about 38 points, but they get there differently:
 
 ## How each superpower gets used
 
-The back does not carry on every play. He averages about 27 carries a game, and they come when a sure 2 yards finishes the job: almost always on 4th and 1 or 2 and on 3rd and 2 to 4, and almost never on 1st and 10.
+The back does not carry on every play. While the game is still in doubt he averages about 23 carries, and they come when a sure 2 yards finishes the job: almost always on 4th and 1 or 2 and on 3rd and 2 to 4, and almost never on 1st and 10. He stays out on 4th and 3 or more, where 2 yards would hand the ball over (24 carries in 3,000 games, all to run out the clock on the last snap of the first half).
 
 ![When the back carries](images/chart_back_usage.png)
+
+The chart counts only snaps where each team still has at least a 1% chance to win. Once a game is decided every play call is worth the same, so the model's pick there means nothing. Counting those snaps too, he has about 27 carries a game.
 
 The kicker turns the whole field into scoring range. He tries about 6 field goals a game, and his typical kick is from 77 yards. The longest real field goal made in ten seasons of data is 68.
 
@@ -152,6 +154,7 @@ python3 sim/simulate_games.py solve cache
 python3 sim/simulate_games.py run cache results/sim 10000 1
 python3 sim/snap_examples.py cache results/sim/snap_examples.json
 python3 sim/chart_tables.py cache results/sim/chart_tables.json
+python3 sim/check_decided_calls.py cache results/sim/decided_calls.json
 python3 sim/check_always_kick.py cache results/always_kick.json
 python3 viz/build_cards.py results/no_blocks.json images
 python3 viz/build_charts.py results images

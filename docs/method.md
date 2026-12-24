@@ -124,6 +124,8 @@ Two details make the play-by-play read like a real game. The forward games track
 
 Because the forward games use the same rules as the solve, their results should match it, and they do: across 10,000 games the kicker's side came out at 45.9% (standard error 0.5 points) against 45.9% from the solve.
 
+Calls made in a decided game carry no meaning. Once one team is certain to win, every call is worth the same and the simulator's pick is arbitrary. The clearest sign is the exactly-2 back carrying on 4th and 3 or more, where 2 yards turns the ball over. That happened 642 times in the 3,000 recorded games behind the usage chart. In 613 of them one team's win probability was already under 0.1%, and in 554 the carry was exactly tied with the best other call. None was worse than another call. Of the 253 on 4th and 4, 230 followed carries on 1st and 10, 2nd and 8 and 3rd and 6, which is the same tie repeated down the series. Of the 29 in games that were not yet settled, 24 were the last snap of the first half: the model offers no kneel on 4th down, and a carry that cannot be fumbled, intercepted or blocked is the safest way to run out the clock. The usage chart therefore counts only snaps where each team still has at least a 1% chance to win. By that count he carries 23.2 times a game (27.0 over all snaps) and 24 times in 3,000 games on 4th and 3 or more. `sim/check_decided_calls.py` reproduces these counts.
+
 ### Two versions of play-calling
 
 - **Fully optimal.** Offense and defense choose play type and box freely. In this version an average offense passes on almost every early down, because passing gains more than running in the data.
@@ -171,6 +173,7 @@ python3 sim/simulate_games.py solve cache
 python3 sim/simulate_games.py run cache results/sim 10000 1
 python3 sim/snap_examples.py cache results/sim/snap_examples.json
 python3 sim/chart_tables.py cache results/sim/chart_tables.json
+python3 sim/check_decided_calls.py cache results/sim/decided_calls.json
 
 python3 viz/build_cards.py results/no_blocks.json images
 python3 viz/build_charts.py results images
@@ -194,6 +197,7 @@ The download is about 480 MB. Each run script skips matchups already present in 
 | `sim/simulate_games.py` | Plays full games forward under the solved strategies |
 | `sim/snap_examples.py` | Writes out the play-call and box choice for a few example snaps |
 | `sim/chart_tables.py` | Usage tables from 3,000 recorded games and the fourth-down choice from every spot |
+| `sim/check_decided_calls.py` | Looks at every carry by the exactly-2 back on 4th and 3 or more in those games |
 | `viz/build_cards.py` | The question and answer cards |
 | `viz/build_charts.py` | The README charts |
 | `viz/make_video.py`, `viz/encode_mp4.swift` | The typical-game GIF and MP4 |
