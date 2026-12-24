@@ -20,10 +20,6 @@ Either player turns an average roster into a 13 or 14 win team:
 
 ![Season win totals](images/chart_season.png)
 
-> **Corrected twice.** Both fixes are described in the [method notes](docs/method.md#corrections).
-> 1. An earlier version had the back winning head to head 57 to 43. It treated any distance longer than 15 yards to go as 15, which made long conversions too easy. With distances tracked up to 30 yards the result is 54 to 46.
-> 2. The per-game numbers used to include the minutes after a game was already decided. The model has no preference between calls there, so those minutes are noise (one chart showed the back carrying on 4th and long because of it). Every game is now counted only up to the point it was decided. No win probability changed.
-
 ## The rules
 
 ![What the model includes and leaves out](images/chart_assumptions.png)
