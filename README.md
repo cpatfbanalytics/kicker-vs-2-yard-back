@@ -118,6 +118,20 @@ The exactly-2 back gives up every long run in exchange for certainty. A third pl
 
 ![The 2-yard-floor back](images/chart_floor.png)
 
+## What if the back could not take the two-point try?
+
+A reader asked how the answer changes if the back is kept off two-point tries. After a touchdown his team then has to kick the extra point or go for 2 with its other players, which works 48% of the time in real games. He can still carry on every other snap.
+
+The head-to-head result flips: the kicker's team wins 57 to 43. The kicker's season edge grows from under one win to two, because the back's team drops from 13.0 wins to 11.8 while the kicker's team stays at 13.8.
+
+![The back kept off two-point tries](images/chart_no_two_point.png)
+
+- **The 8-point touchdown was his edge over the kicker.** With the back, a two-point try works 97% of the time, so his team's touchdowns are worth almost 8. Without him, the extra point (good 94% of the time) and the ordinary two-point try (2 points, 48% of the time) are each worth about 1 point. That costs his team about a point per touchdown. In 10,000 simulated games it scored 30.8 points to the kicker's 34.1. When he can take the tries, both teams score about 36.
+- **The kicker's team scores a little less too.** These games have about half a possession fewer for each team. The kicker's team scores 3.6 points per drive either way.
+- **His team still goes for 2 on most touchdowns.** The kick and the ordinary try are worth almost the same on average (0.94 and 0.95 points), so the score decides. It goes for 2 after 64% of its touchdowns and makes 1.2 of its 2.5 tries a game.
+- **He is still worth more than 3 wins.** An average team wins 8.5 games and his team wins 11.8. The try accounts for 1.2 of the 4.5 wins he adds when he can take it. The fourth-down conversions are still there: his team goes for it 10 times a game.
+- **Blocked kicks decide how far the flip goes.** The try is worth 10 to 11 points of head-to-head win probability in every version solved. With real play-calling and no blocks the kicker wins 59 to 41. If kicks can be blocked at real rates the kicker wins narrowly, 53 to 47 (54 to 46 with real play-calling), and his team projects to 13.0 wins to the back's 11.8. If block risk keeps rising on very long kicks, the back still wins narrowly, 52 to 48 (51 to 49 with real play-calling).
+
 ## Common objections
 
 **"A back who only gains 2 yards is worse than an average runner."** Per carry, yes: an average running back carry gains a little over 4 yards. But certainty is the point. Second and 6, third and 4, and fourth and 2 all become first downs unless a penalty gets in the way, and every touchdown can be worth 8. The model only hands him the ball when a sure 2 yards beats a normal play.
@@ -175,12 +189,14 @@ python3 sim/check_decided_calls.py cache results/sim/decided_calls.json
 python3 sim/check_odd_calls.py cache results/sim/odd_calls.json
 python3 sim/check_always_kick.py cache results/always_kick.json
 python3 sim/check_sensitivity.py cache results/no_blocks.json results/sensitivity.json
+python3 sim/run_no_two_point.py solve cache results/no_blocks.json results/optimal_with_blocks.json results/real_mix_with_blocks.json results/no_two_point_back.json
+python3 sim/run_no_two_point.py games cache results/sim_no_two_point 10000 1
 python3 viz/build_cards.py results/no_blocks.json images
 python3 viz/build_charts.py results images
 python3 viz/make_video.py results/sim media
 ```
 
-The download is about 480 MB and the game simulator keeps about 15 GB of working files in `cache/`. The full list of scripts and options is in the [method notes](docs/method.md).
+The download is about 480 MB. The game simulator keeps about 15 GB of working files in `cache/` for each version it plays out, so about 30 GB with the two-point variant. The full list of scripts and options is in the [method notes](docs/method.md).
 
 ## What is in the repo
 

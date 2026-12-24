@@ -123,6 +123,46 @@ His team projects to 14.8 wins in a 17-game season, against 13.8 for the kicker'
 
 Nothing in the model accounts for fatigue or injury. In the real play-calling version the defense gets its best box on every one of his carries, which is the harsh case for him.
 
+### Variant: the exactly-2 back kept off two-point tries
+
+Here the exactly-2 back may not be used on two-point tries. After a touchdown his team chooses between the extra point (good 94.4% of the time) and a two-point try by its other players (47.7%, the real rate over the ten seasons). With him the try works 97.3% of the time. Nothing else changes: he can carry on any other snap and both coaches still make the best call, including the choice between the kick and the try.
+
+| Matchup | Play-calling | Kicks | Back takes the tries | Back kept off the tries |
+|---|---|---|---|---|
+| Exactly-2 back beats the kicker | Fully optimal | Cannot be blocked | 54.1% | 42.7% |
+| Exactly-2 back beats the kicker | Real rates | Cannot be blocked | 52.2% | 41.4% |
+| Exactly-2 back beats the kicker | Fully optimal | Flat block risk past 70 yards | 58.6% | 47.5% |
+| Exactly-2 back beats the kicker | Real rates | Flat block risk past 70 yards | 56.9% | 46.3% |
+| Exactly-2 back beats the kicker | Fully optimal | Rising block risk | 63.2% | 52.4% |
+| Exactly-2 back beats the kicker | Real rates | Rising block risk | 61.6% | 51.4% |
+| Exactly-2 back beats an average team | Fully optimal | Cannot be blocked | 76.7% | 69.5% |
+| Exactly-2 back beats an average team | Real rates | Cannot be blocked | 76.9% | 70.5% |
+| Exactly-2 back beats an average team | Fully optimal | Flat block risk past 70 yards | 76.7% | 69.5% |
+
+Losing the try costs him 10.2 to 11.4 points of head-to-head win probability in all six versions. That turns his lead into a deficit when kicks cannot be blocked or block risk is flat. With rising block risk he keeps a narrow lead.
+
+His team projects to 11.8 wins in a 17-game season instead of 13.0 (12.0 instead of 13.1 with real play-calling rates). The kicker's projected wins do not change, because they are measured against an average team: 13.8, 13.0 with flat block risk and 12.0 with rising block risk. The back's team against an average team was not solved with rising block risk; its number barely moves between the two versions that were solved (69.5% in both).
+
+The best his team can expect after a touchdown falls from 1.95 points (two points 97.3% of the time) to 0.95 (two points 47.7% of the time, slightly more than the 0.94 from kicking).
+
+10,000 games of this variant were played forward, head to head with no blocked kicks and fully optimal calls, and counted the same way as the headline games (`results/sim_no_two_point/`):
+
+| A game | Back's team, back takes the tries | Back's team, back kept off | Kicker's team, back takes the tries | Kicker's team, back kept off |
+|---|---|---|---|---|
+| Points | 35.8 | 30.8 | 36.0 | 34.1 |
+| Touchdowns | 4.1 | 3.9 | 2.7 | 2.4 |
+| Field goals made | 1.1 | 1.2 | 5.8 | 5.8 |
+| Two-point tries | 4.1 (4.0 made) | 2.5 (1.2 made) | 0.6 (0.3 made) | 0.3 (0.1 made) |
+| Offensive snaps | 96.6 | 93.5 | 62.0 | 57.7 |
+| Exactly-2 back carries | 24.4 | 23.8 | | |
+| Fourth-down tries | 10.4 | 10.1 | 1.3 | 1.0 |
+
+Kept off the tries, his team still goes for 2 after 64% of its touchdowns (it went for 2 after 99.7% of them when he could take the try) and makes 48% of them. The kick and the ordinary try are nearly equal in expected points, so the choice depends on the score.
+
+Both teams have about half a drive fewer per game in this variant: 9.4 instead of 9.9 for the kicker's team and 10.0 instead of 10.5 for the back's team. That is why the kicker's team scores less too. Per drive nothing changes for it (3.6 points both ways), and the back's team scores a touchdown on 39% of its drives both ways. The counted part of a game has fewer snaps because more game time passes per snap (22.2 seconds against 21.4) and a little more of the game falls after the point it was decided (244 seconds on average against 214). The likely cause is the team in front running the clock more often, which was not checked directly.
+
+Two checks on this variant. The 10,000 games gave the kicker's team a win probability of 56.5% with a standard error of 0.5 points. That is 1.8 standard errors below the 57.3% from the exact solve, so a second batch of 40,000 games was played from different random draws (`results/sim_no_two_point/second_batch_summary.json`). It gave 57.3% with a standard error of 0.2 points. As a check on the code, the head-to-head matchup was also solved in the headline setup with the back's two-point rate overwritten by the ordinary one. That gave the identical number, which shows the new team type changes nothing else.
+
 ## How it works
 
 ### Data
@@ -189,7 +229,7 @@ The data cannot show how defenses would adjust to an offense that passes every d
 - The score gap is tracked up to 28 points, and distance to go up to 30 yards. A team that leads by 28 sees no value in more points, so its calls with a lead that big are slightly off. 1.2% of simulated games have a lead past 28 when they are decided. The margins chart groups everything from 28 up for this reason, and so do most of the kicker's team's rare punts (10 of the 12 in 3,000 recorded games came with a lead of 28 or more).
 - Optimal football scores more than real football: the two teams here score about 36 points each. Optimal fourth-down decisions and pass-heavy play-calling add scoring.
 - When pace makes no difference to win probability the solver defaults to the fastest tempo. In the forward games that only happens after a game is decided, and those snaps are not counted. Before that, tempo follows the score: after an in-bounds play the offense runs 45 seconds off 96% of the time when it leads and 15 seconds 82% of the time when it trails.
-- "No blocked kicks" removes blocked field goals and extra points for every team. Average kickers still miss at real rates.
+- "No blocked kicks" removes blocked field goals for every team and blocked extra points for the perfect kicker. Average kickers still miss at real rates. An ordinary extra point is good 94.4% of the time in every version: that is the real rate, and it counts the 0.85% of tries that were blocked as misses.
 
 ## Reproduce it
 
@@ -220,6 +260,13 @@ python3 sim/check_odd_calls.py cache results/sim/odd_calls.json
 # the headline matchups on a 10-second clock and with the score gap tracked to 35
 python3 sim/check_sensitivity.py cache results/no_blocks.json results/sensitivity.json
 
+# the exactly-2 back kept off two-point tries: win probabilities, then 10,000 forward games (about 15 GB more in cache/)
+python3 sim/run_no_two_point.py solve cache results/no_blocks.json results/optimal_with_blocks.json results/real_mix_with_blocks.json results/no_two_point_back.json
+python3 sim/run_no_two_point.py games cache results/sim_no_two_point 10000 1
+python3 sim/run_no_two_point.py check cache results/no_two_point_back.json
+# the second batch of games; its sim_summary.json is saved as results/sim_no_two_point/second_batch_summary.json
+python3 sim/run_no_two_point.py games cache second_batch 40000 20001
+
 python3 viz/build_cards.py results/no_blocks.json images
 python3 viz/build_charts.py results images
 python3 viz/make_video.py results/sim media
@@ -245,10 +292,11 @@ The download is about 480 MB. Each run script skips matchups already present in 
 | `sim/check_decided_calls.py` | What the simulator's calls look like after a game is decided, and a check that none of it is counted |
 | `sim/check_odd_calls.py` | When and why kneel-downs, early field goals and out-of-reach carries happen in live games |
 | `sim/check_sensitivity.py` | The headline matchups on a coarser clock and a wider score gap |
+| `sim/run_no_two_point.py` | Variant: the exactly-2 back kept off two-point tries, solved and played forward |
 | `viz/build_cards.py` | The question and answer cards |
 | `viz/build_charts.py` | The README charts |
 | `viz/make_video.py`, `viz/encode_mp4.swift` | The typical-game GIF and MP4 |
-| `results/` | Saved output of each run; `results/sim/` holds the 10,000 games and the typical game's play-by-play |
+| `results/` | Saved output of each run; `results/sim/` holds the 10,000 games and the typical game's play-by-play, `results/sim_no_two_point/` the 10,000 games of the no-two-point variant |
 | `sim/engine.py`, `sim/run.py`, `sim/run_floor.py` | First version, kept for history (see below) |
 
 ### First version
