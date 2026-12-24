@@ -18,7 +18,8 @@ import solve
 from game import sidx
 
 T0 = time.time()
-NAMES = {"plain": "average team", "kicker": "perfect kicker", "rbx": "exactly-2 back", "rbf": "floor-2 back"}
+NAMES = {"plain": "average team", "kicker": "perfect kicker", "rbx": "exactly-2 back", "rbf": "floor-2 back",
+         "rbx_no2": "exactly-2 back kept off two-point tries"}
 
 
 def log(*a):

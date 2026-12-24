@@ -27,7 +27,8 @@ class Cfg:
 
 
 def team_arrays(Mdl, types, C):
-    """types: two of 'plain', 'kicker', 'rbx' (exactly 2 yards), 'rbf' (2-yard floor)."""
+    """types: two of 'plain', 'kicker', 'rbx' (exactly 2 yards), 'rbf' (2-yard floor),
+    'rbx_no2' (the exactly-2 back, who may not be used on two-point tries)."""
     nrows = np.zeros(2, dtype=np.int64)
     rowpool = np.zeros((2, 3, 3, NS), dtype=np.int32)
     fgpool = np.zeros((2, 100), dtype=np.int32)
@@ -40,7 +41,7 @@ def team_arrays(Mdl, types, C):
         rowpool[o, 0] = Mdl["rp_pass"]
         rowpool[o, 1] = Mdl["rp_run"]
         nrows[o] = 2
-        if ty == "rbx":
+        if ty in ("rbx", "rbx_no2"):
             rowpool[o, 2] = Mdl["rp_rbx"]
             nrows[o] = 3
         elif ty == "rbf":
@@ -55,7 +56,7 @@ def team_arrays(Mdl, types, C):
             inc_oth[o, 5] = 1.0
             if ty == "kicker":
                 inc_fg[o, 3 + o] = 1.0
-            if ty in ("rbx", "rbf"):
+            if ty in ("rbx", "rbx_no2", "rbf"):
                 inc_row[o, 2, 3 + o] = 1.0
     return {"nrows": nrows, "rowpool": rowpool, "fgpool": fgpool, "pxp": pxp, "p2": p2,
             "inc_row": inc_row, "inc_fg": inc_fg, "inc_oth": inc_oth, "types": types}
