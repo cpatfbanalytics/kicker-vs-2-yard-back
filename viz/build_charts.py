@@ -272,6 +272,53 @@ def chart_floor(out_dir, nb):
          svg="".join(svg), foot="Exact solve, no blocked kicks. The 2-yard-floor back's carries are real NFL carries with any gain under 2 raised to 2. He still fumbles at the real rate.")
 
 
+def chart_no_two_point(out_dir, nb, n2):
+    """The exactly-2 back kept off two-point tries, next to the headline version."""
+    m, rates = n2["matchups"], n2["rates_after_a_touchdown"]
+    b_avg = nb["exactly-2 back vs average team [optimal]"]["win_prob_A"]
+    k_avg = nb["perfect kicker vs average team [optimal]"]["win_prob_A"]
+    b_k = 1 - nb["perfect kicker vs exactly-2 back [optimal]"]["win_prob_A"]
+    off = "exactly-2 back kept off two-point tries"
+    n_avg = m[f"{off} vs average team [optimal, no blocked kicks]"]["win_prob_A"]
+    n_k = 1 - m[f"perfect kicker vs {off} [optimal, no blocked kicks]"]["win_prob_A"]
+    x0, wpx = 410, 700
+    svg = [f'<text x="0" y="22" class="lab">PROJECTED WINS IN A 17-GAME SEASON</text>']
+    xa = x0 + wpx * 0.5
+    svg.append(f'<text x="{xa:.1f}" y="22" class="mut" font-size="20" text-anchor="middle">average team, 8.5</text>')
+    rows = [("BACK TAKES THE TRIES", BACK, b_avg), ("BACK KEPT OFF THE TRIES", BACK, n_avg), ("PERFECT KICKER", KICK, k_avg)]
+    for i, (name, col, p) in enumerate(rows):
+        y = 42 + i * 66
+        w = wpx * p
+        svg.append(chip(0, y + 35, col) + f'<text x="34" y="{y + 35}" class="lab">{name}</text>')
+        svg.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="50" rx="6" fill="{col}"/>')
+        svg.append(f'<text x="{x0 + w + 18:.1f}" y="{y + 39}" class="val">{17 * p:.1f}</text>')
+        svg.append(f'<text x="1424" y="{y + 35}" class="mut" text-anchor="end">beats an average team {100 * p:.0f}%</text>')
+    svg.append(f'<line x1="{xa:.1f}" x2="{xa:.1f}" y1="34" y2="{42 + 2 * 66 + 58}" stroke="{INK}" stroke-opacity=".75" stroke-width="3" stroke-dasharray="3 7"/>')
+    y1 = 292
+    svg.append(f'<text x="0" y="{y1}" class="lab">THE BACK HEAD TO HEAD AGAINST THE PERFECT KICKER</text>')
+    full = 1014
+    for i, (name, p) in enumerate((("BACK TAKES THE TRIES", b_k), ("BACK KEPT OFF THE TRIES", n_k))):
+        y = y1 + 22 + i * 78
+        w = (full - 3) * p
+        svg.append(chip(0, y + 40, BACK) + f'<text x="34" y="{y + 40}" class="lab">{name}</text>')
+        svg.append(f'<rect x="{x0}" y="{y}" width="{w:.1f}" height="60" rx="6" fill="{BACK}"/>')
+        svg.append(f'<rect x="{x0 + w + 3:.1f}" y="{y}" width="{full - 3 - w:.1f}" height="60" rx="6" fill="{KICK}"/>')
+        svg.append(f'<text x="{x0 + 18}" y="{y + 44}" class="val ink">{100 * p:.0f}%</text>')
+        svg.append(f'<text x="{x0 + full - 18}" y="{y + 44}" class="val ink" text-anchor="end">{100 * (1 - p):.0f}%</text>')
+    svg.append(f'<text x="{x0 + full}" y="{y1}" class="mut" font-size="20" text-anchor="end">perfect kicker</text>')
+    assert n_k < b_k and n_avg < b_avg, "losing the two-point try should not help the back"
+    if n_k < 0.5:
+        headline = "Keep the back off 2-point tries and<br>the kicker wins head to head."
+    else:
+        headline = "Kept off 2-point tries, the back<br>still wins head to head."
+    page(out_dir, "chart_no_two_point", h=470, title="The exactly-2 back kept off two-point tries", eyebrow="What if the back could not take the 2-point try?",
+         headline=headline,
+         sub="Same model, except that after a touchdown the back's team must kick the extra point or go for 2 with its other players.",
+         svg="".join(svg),
+         foot=(f"Exact solve, no blocked kicks. Real NFL rates after a touchdown: extra point {100 * rates['extra_point_good']:.0f}%, "
+               f"2-point try {100 * rates['two_point_try_ordinary_players']:.0f}%. With the back, the 2-point try works {100 * rates['two_point_try_exactly_2_back']:.0f}% of the time."))
+
+
 def chart_assumptions(out_dir):
     cols = [("IN THE MODEL", True, [
                 ("Real play outcomes", "ten NFL seasons, 2016 to 2025"),
@@ -599,6 +646,8 @@ def main(results, out_dir):
     chart_versions(out_dir, nb, wb, rm)
     if "floor-2 back vs average team [optimal]" in nb:
         chart_floor(out_dir, nb)
+    if os.path.exists(f"{results}/no_two_point_back.json"):
+        chart_no_two_point(out_dir, nb, json.load(open(f"{results}/no_two_point_back.json")))
     chart_assumptions(out_dir)
     chart_decisions(out_dir)
     if os.path.exists(f"{results}/sim/snap_examples.json"):
