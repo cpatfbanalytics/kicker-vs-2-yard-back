@@ -1,0 +1,23 @@
+{
+ "games": 3000,
+ "back_team_calls_on_4th_and_3_or_more": {
+  "pass": 13121,
+  "run": 775,
+  "exactly-2 back carry": 642,
+  "field goal try": 3582,
+  "punt": 2005,
+  "kneel": 0
+ },
+ "carries": 642,
+ "carries_in_settled_games": 613,
+ "settled_rule": "one team's win probability under 0.1%",
+ "of_those_already_won": 351,
+ "of_those_already_lost": 262,
+ "carries_tied_with_best_other_call": 554,
+ "largest_edge_over_best_other_call": 0.00414,
+ "carries_worse_than_another_call": 0,
+ "carries_in_games_not_settled": 29,
+ "of_those_last_snap_of_first_half": 24,
+ "carries_on_4th_and_4": 253,
+ "of_those_after_carries_on_1st_and_10_2nd_and_8_3rd_and_6": 230
+}
