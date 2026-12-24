@@ -1,0 +1,160 @@
+{
+ "config": {
+  "tick_seconds": 5,
+  "max_score_gap": 28,
+  "timeout_window_seconds": 180
+ },
+ "matchups": {
+  "perfect kicker vs exactly-2 back kept off two-point tries [optimal, no blocked kicks]": {
+   "types": [
+    "kicker",
+    "rbx_no2"
+   ],
+   "play_calling": "optimal",
+   "kicks": "no blocked kicks",
+   "win_prob_A": 0.5733250462776553,
+   "win_prob_A_if_A_receives_first": 0.5714408167458758,
+   "win_prob_A_if_B_receives_first": 0.575209275809435,
+   "overtime_win_prob_A": 0.5316898618413373,
+   "compared_with": "perfect kicker vs exactly-2 back [optimal]",
+   "win_prob_A_when_he_may_take_the_try": 0.45923520053159944,
+   "change_in_points": 11.41
+  },
+  "exactly-2 back kept off two-point tries vs average team [optimal, no blocked kicks]": {
+   "types": [
+    "rbx_no2",
+    "plain"
+   ],
+   "play_calling": "optimal",
+   "kicks": "no blocked kicks",
+   "win_prob_A": 0.6952595737961331,
+   "win_prob_A_if_A_receives_first": 0.693872309136913,
+   "win_prob_A_if_B_receives_first": 0.6966468384553534,
+   "overtime_win_prob_A": 0.5722826188731545,
+   "compared_with": "exactly-2 back vs average team [optimal]",
+   "win_prob_A_when_he_may_take_the_try": 0.7669950434346412,
+   "change_in_points": -7.17,
+   "wins_in_17_games": 11.82,
+   "wins_in_17_games_when_he_may_take_the_try": 13.04
+  },
+  "perfect kicker vs exactly-2 back kept off two-point tries [real mix, no blocked kicks]": {
+   "types": [
+    "kicker",
+    "rbx_no2"
+   ],
+   "play_calling": "real mix",
+   "kicks": "no blocked kicks",
+   "win_prob_A": 0.5856532647020873,
+   "win_prob_A_if_A_receives_first": 0.5840018370707045,
+   "win_prob_A_if_B_receives_first": 0.58730469233347,
+   "overtime_win_prob_A": 0.5369903152861801,
+   "compared_with": "perfect kicker vs exactly-2 back [real mix]",
+   "win_prob_A_when_he_may_take_the_try": 0.4777483657331602,
+   "change_in_points": 10.79
+  },
+  "exactly-2 back kept off two-point tries vs average team [real mix, no blocked kicks]": {
+   "types": [
+    "rbx_no2",
+    "plain"
+   ],
+   "play_calling": "real mix",
+   "kicks": "no blocked kicks",
+   "win_prob_A": 0.7050459435726819,
+   "win_prob_A_if_A_receives_first": 0.7038429486025467,
+   "win_prob_A_if_B_receives_first": 0.7062489385428171,
+   "overtime_win_prob_A": 0.5760520106436829,
+   "compared_with": "exactly-2 back vs average team [real mix]",
+   "win_prob_A_when_he_may_take_the_try": 0.7690575849368586,
+   "change_in_points": -6.4,
+   "wins_in_17_games": 11.99,
+   "wins_in_17_games_when_he_may_take_the_try": 13.07
+  },
+  "perfect kicker vs exactly-2 back kept off two-point tries [optimal, block risk flat past 70 yards]": {
+   "types": [
+    "kicker",
+    "rbx_no2"
+   ],
+   "play_calling": "optimal",
+   "kicks": "block risk flat past 70 yards",
+   "win_prob_A": 0.5253983696785727,
+   "win_prob_A_if_A_receives_first": 0.5232964022708984,
+   "win_prob_A_if_B_receives_first": 0.5275003370862469,
+   "overtime_win_prob_A": 0.5161311185509376,
+   "compared_with": "perfect kicker vs exactly-2 back [held]",
+   "win_prob_A_when_he_may_take_the_try": 0.4138612764379911,
+   "change_in_points": 11.15
+  },
+  "exactly-2 back kept off two-point tries vs average team [optimal, block risk flat past 70 yards]": {
+   "types": [
+    "rbx_no2",
+    "plain"
+   ],
+   "play_calling": "optimal",
+   "kicks": "block risk flat past 70 yards",
+   "win_prob_A": 0.6947915670212021,
+   "win_prob_A_if_A_receives_first": 0.6933962678385774,
+   "win_prob_A_if_B_receives_first": 0.6961868662038269,
+   "overtime_win_prob_A": 0.5713840396325818,
+   "compared_with": "exactly-2 back vs average team [held]",
+   "win_prob_A_when_he_may_take_the_try": 0.7666308150467691,
+   "change_in_points": -7.18,
+   "wins_in_17_games": 11.81,
+   "wins_in_17_games_when_he_may_take_the_try": 13.03
+  },
+  "perfect kicker vs exactly-2 back kept off two-point tries [optimal, block risk rising past 70 yards]": {
+   "types": [
+    "kicker",
+    "rbx_no2"
+   ],
+   "play_calling": "optimal",
+   "kicks": "block risk rising past 70 yards",
+   "win_prob_A": 0.47603542240419855,
+   "win_prob_A_if_A_receives_first": 0.47396710684955334,
+   "win_prob_A_if_B_receives_first": 0.47810373795884376,
+   "overtime_win_prob_A": 0.5026774107054313,
+   "compared_with": "perfect kicker vs exactly-2 back [trend]",
+   "win_prob_A_when_he_may_take_the_try": 0.36829310706388396,
+   "change_in_points": 10.77
+  },
+  "perfect kicker vs exactly-2 back kept off two-point tries [real mix, block risk flat past 70 yards]": {
+   "types": [
+    "kicker",
+    "rbx_no2"
+   ],
+   "play_calling": "real mix",
+   "kicks": "block risk flat past 70 yards",
+   "win_prob_A": 0.5368025603448943,
+   "win_prob_A_if_A_receives_first": 0.5348212967396165,
+   "win_prob_A_if_B_receives_first": 0.5387838239501721,
+   "overtime_win_prob_A": 0.5214992202255678,
+   "compared_with": "perfect kicker vs exactly-2 back [held]",
+   "win_prob_A_when_he_may_take_the_try": 0.43147558221188764,
+   "change_in_points": 10.53
+  },
+  "perfect kicker vs exactly-2 back kept off two-point tries [real mix, block risk rising past 70 yards]": {
+   "types": [
+    "kicker",
+    "rbx_no2"
+   ],
+   "play_calling": "real mix",
+   "kicks": "block risk rising past 70 yards",
+   "win_prob_A": 0.48643380873864495,
+   "win_prob_A_if_A_receives_first": 0.4844602479596302,
+   "win_prob_A_if_B_receives_first": 0.4884073695176596,
+   "overtime_win_prob_A": 0.5071295748900868,
+   "compared_with": "perfect kicker vs exactly-2 back [trend]",
+   "win_prob_A_when_he_may_take_the_try": 0.38424368649257745,
+   "change_in_points": 10.22
+  }
+ },
+ "rates_after_a_touchdown": {
+  "extra_point_good": 0.9442,
+  "two_point_try_ordinary_players": 0.4772,
+  "two_point_try_exactly_2_back": 0.9729
+ },
+ "check_headline_setup_with_the_ordinary_two_point_rate": {
+  "matchup": "perfect kicker vs exactly-2 back kept off two-point tries [optimal, no blocked kicks]",
+  "win_prob_A": 0.5733250462776553,
+  "identical_to_saved": true
+ }
+}
