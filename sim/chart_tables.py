@@ -1,9 +1,9 @@
 """Tables behind some of the README charts, built from recorded simulated games and the saved values.
 
 1. How the two special players get used: the kicker's field goal distances, and how often the
-   exactly-2 back carries in each down and distance. The back's table is kept twice: over every
-   snap, and over snaps where the game is still in doubt (each team has at least a 1% chance to
-   win). Once a game is decided every call is worth the same, so the calls there carry no meaning.
+   exactly-2 back carries in each down and distance. Like the box scores, these count each game
+   only up to the point it was decided (see simulate_games.py). Once a game is decided every call
+   is worth the same, so the calls there carry no meaning.
 2. The fourth-down choice (go for it, kick, punt) for both teams from every spot on the field.
 
 Usage: python3 chart_tables.py <cache_dir> <out_json> [n_games] [seed]
@@ -18,66 +18,68 @@ import numpy as np
 import pandas as pd
 
 from game import sidx
-from simulate_games import load_context, record_game
+from simulate_games import load_context, record_game, NF, DECIDED
 from snap_examples import snap_table
 
 MAX_Y = 15
-IN_DOUBT = 0.01                     # a snap counts as in doubt when both teams' win probability is at least this
 
 
 def usage(C, n, seed0):
     fg_dist = np.zeros(120, dtype=np.int64)
+    fg_down = np.zeros(5, dtype=np.int64)
     snaps = np.zeros((2, 5, 12), dtype=np.int64)      # team, down, yards to go (11 = more than 10)
     special = np.zeros((5, 12), dtype=np.int64)
-    live_snaps = np.zeros((5, 12), dtype=np.int64)    # the back's team, snaps where the game is in doubt
-    live_special = np.zeros((5, 12), dtype=np.int64)
     calls = np.zeros((2, 6), dtype=np.int64)          # team, action
+    whistle_calls = np.zeros((2, 6), dtype=np.int64)  # the same, with every snap to the final whistle
+    whistle_long = 0                                  # back carries on 4th and 3 or more, every snap
     for g in range(n):
-        rec, wps, _ = record_game(C, seed0 + g)
-        is_snap = rec[:, 0] == 0
-        s = rec[is_snap]
-        for o, d, y, x, act, wp in zip(s[:, 3], s[:, 4], s[:, 5], s[:, 6], s[:, 7], wps[is_snap]):
-            yb = min(int(y), 11)
+        rec, _, out = record_game(C, seed0 + g)
+        counted = int(out[2 * NF + 1])
+        for k in np.nonzero(rec[:, 0] == 0)[0]:
+            o, d, y, x, act = (int(v) for v in rec[k, 3:8])
+            yb = min(y, 11)
+            whistle_calls[o, act] += 1
+            if o == 1 and act == 2 and d == 4 and y >= 3:
+                whistle_long += 1
+            if k >= counted:
+                continue
             snaps[o, d, yb] += 1
             calls[o, act] += 1
             if act == 2:
                 special[d, yb] += 1
-            if o == 1 and IN_DOUBT <= wp <= 1 - IN_DOUBT:
-                live_snaps[d, yb] += 1
-                if act == 2:
-                    live_special[d, yb] += 1
             if act == 3 and o == 0:
-                fg_dist[min(int(x) + 18, 119)] += 1
+                fg_dist[min(x + 18, 119)] += 1
+                fg_down[d] += 1
     names = ["pass", "run", "exactly-2 back carry", "field goal try", "punt", "kneel"]
     d = np.repeat(np.arange(120), fg_dist)
     return {
         "games": n,
+        "counting_rule": f"each game is counted up to the last snap at which both teams had at least a {DECIDED:.1%} chance to win",
         "kicker_field_goal_tries": {"per_game": round(float(fg_dist.sum() / n), 2), "by_distance": fg_dist.tolist(),
+                                    "by_down": fg_down[1:].tolist(),
                                     "median_distance": float(np.median(d)), "share_60_or_longer": round(float((d >= 60).mean()), 4),
                                     "share_70_or_longer": round(float((d >= 70).mean()), 4), "longest": int(d.max())},
         "back_team_snaps_by_down_and_to_go": snaps[1, 1:, 1:].tolist(),
         "back_carries_by_down_and_to_go": special[1:, 1:].tolist(),
-        "in_doubt": {"rule": f"snaps where each team's win probability is at least {IN_DOUBT:.0%}",
-                     "back_team_snaps_by_down_and_to_go": live_snaps[1:, 1:].tolist(),
-                     "back_carries_by_down_and_to_go": live_special[1:, 1:].tolist(),
-                     "back_team_snaps_per_game": round(float(live_snaps.sum() / n), 2),
-                     "back_carries_per_game": round(float(live_special.sum() / n), 2),
-                     "back_carries_on_4th_and_3_or_more": int(live_special[4, 3:].sum()),
-                     "back_carries_on_4th_and_3_or_more_all_snaps": int(special[4, 3:].sum())},
+        "back_carries_on_4th_and_3_or_more": int(special[4, 3:].sum()),
+        "back_carries_on_4th_and_3_or_more_to_final_whistle": int(whistle_long),
         "calls_per_game": {team: {names[a]: round(float(calls[o, a] / n), 2) for a in range(6)}
                            for o, team in ((0, "kicker's team"), (1, "back's team"))},
+        "calls_per_game_to_final_whistle": {team: {names[a]: round(float(whistle_calls[o, a] / n), 2) for a in range(6)}
+                                            for o, team in ((0, "kicker's team"), (1, "back's team"))},
     }
 
 
 def fourth_down(C, cfg):
-    out = {}
+    out, edges = {}, {}
     for o, team in ((0, "kicker's team"), (1, "back's team")):
-        grid = []
+        grid, egrid = [], []
         for y in range(1, MAX_Y + 1):
-            row = []
+            row, erow = [], []
             for x in range(1, 100):
                 if y > x:
                     row.append(-1)
+                    erow.append(-1)
                     continue
                 vals, p, q, alt = np.zeros((3, 3)), np.zeros(3), np.zeros(3), np.zeros(4)
                 snap_table(C, 1, cfg.T, 3, 3, o, int(sidx(4, y, x)), cfg.SC0, vals, p, q, alt)
@@ -86,18 +88,24 @@ def fourth_down(C, cfg):
                 for k in (1, 2):
                     if alt[k] >= 0 and sgn * alt[k] > bv + 1e-13:
                         best, bv = k, sgn * alt[k]
+                others = [sgn * alt[k] for k in (0, 1, 2) if k != best and (k == 0 or alt[k] >= 0)]
                 row.append(best)
+                erow.append(round(100 * (bv - max(others)), 2))
             grid.append(row)
+            egrid.append(erow)
         out[team] = grid
+        edges[team] = egrid
     return {"legend": "rows are yards to go 1 to 15, columns are yards from the goal 1 to 99; "
                       "0 go for it, 1 field goal, 2 punt, -1 not possible", "situation": "opening kickoff, score tied",
-            "choice": out}
+            "choice": out,
+            "edge_over_next_best_choice": edges,
+            "edge_legend": "how much win probability, in points, the chosen call is worth over the next best one"}
 
 
 def real_kicks(cache):
     """Distances of real NFL field goal tries in the data, for comparison."""
     pbp = pd.read_pickle(f"{cache}/pbp.pkl")
-    fg = pbp[(pbp.play_type == "field_goal") & pbp.field_goal_result.notna()]
+    fg = pbp[(pbp.play_type == "field_goal") & pbp.field_goal_result.notna() & pbp.down.notna()]   # same tries the model uses
     dist = (fg.yardline_100 + 18).astype(int).values
     return {"tries": int(len(dist)), "by_distance": np.bincount(dist, minlength=120).tolist(),
             "median_distance": float(np.median(dist)), "longest_made": int(dist[(fg.field_goal_result == "made").values].max()),

@@ -5,6 +5,12 @@ situation on disk. Stage 2 plays games forward: at each snap it works out both
 teams' best choices from those saved values, draws the play and its real-life
 outcome at random, and moves to the next situation.
 
+Every game is played to the final whistle, but its box score is counted only up
+to the point the game was decided: the last snap at which both teams still had
+at least a 1 in 1,000 chance to win. After that point every call is worth the
+same (or nearly), so what the simulator picks there says nothing about strategy.
+The final-whistle numbers are kept next to the counted ones.
+
 Usage:
   python3 simulate_games.py solve <cache_dir>
   python3 simulate_games.py run <cache_dir> <out_dir> [n_games] [seed]
@@ -28,6 +34,9 @@ TYPES = ("kicker", "rbx")          # team A is the perfect kicker, team B has th
 BLOCK = "none"
 ST62 = int(sidx(1, 10, 62))
 NF = 30                             # numbers kept per game
+DECIDED = 0.001                     # a game is decided once one team's win probability is under this for good
+NX = 2 * NF + 3                     # per game: the NF numbers up to the point it was decided, the same NF at the
+                                    # final whistle, clock steps left when decided, recorded rows counted, spare
 NR = 18                             # numbers kept per play when a game is recorded
 MAXROWS = 700
 
@@ -314,7 +323,9 @@ def _draw_start(C):
 
 @njit
 def play_game(C, seed, record, rec, wps, out):
-    """One game. Fills out[] with the game's totals; if record, rec[] gets one row per play."""
+    """One game. out[:NF] gets the totals up to the point the game was decided, out[NF:2*NF] the totals at the
+    final whistle, out[2*NF] the clock steps left in the game when it was decided (0 if it went to the last snap)
+    and out[2*NF+1] how many recorded rows are counted. If record, rec[] gets one row per play."""
     np.random.seed(seed)
     I = C[23]
     T, WIN, OOB1, OOB2, NSC, SC0, kneelpool = I[0], I[1], I[3], I[4], I[7], I[8], I[9]
@@ -326,10 +337,14 @@ def play_game(C, seed, record, rec, wps, out):
     p = np.zeros(3)
     q = np.zeros(3)
     bl = np.zeros(3, dtype=np.int64)
-    for j in range(NF):
+    for j in range(NX):
         out[j] = 0
     pts = np.zeros(2, dtype=np.int64)
     nrow = 0
+    snap = np.zeros(NF, dtype=np.int64)     # the totals as of the last snap where the result was still open
+    snap_left = 0
+    snap_rows = 0
+    had_live = False
     yt = 10                             # true distance to the line to gain; the solver's own states cap it at 15
 
     # coin toss: the winner picks whichever opening arrangement is better for it
@@ -547,6 +562,15 @@ def play_game(C, seed, record, rec, wps, out):
             if lead != 0:
                 lead_prev = lead
 
+            if wp_here >= DECIDED and wp_here <= 1.0 - DECIDED:
+                for j in range(NF):
+                    snap[j] = out[j]
+                snap[0] = pts[0]
+                snap[1] = pts[1]
+                snap_left = max(t_next, 0) + (T if half == 1 else 0)
+                snap_rows = nrow
+                had_live = True
+
             t, a, b = t_next, a_next, b_next
             o, st = o_next, st_next
             yt = yt_next
@@ -561,6 +585,18 @@ def play_game(C, seed, record, rec, wps, out):
             nrow += 1
     out[0] = pts[0]
     out[1] = pts[1]
+    for j in range(NF):
+        out[NF + j] = out[j]
+    out[2 * NF + 1] = nrow
+    # count the game only up to the point it was decided, as long as the score at that point shows the same result
+    d_snap = snap[0] - snap[1]
+    d_end = pts[0] - pts[1]
+    same = (d_snap > 0 and d_end > 0) or (d_snap < 0 and d_end < 0) or (d_snap == 0 and d_end == 0)
+    if had_live and same and snap_left > 0:
+        for j in range(NF):
+            out[j] = snap[j]
+        out[2 * NF] = snap_left
+        out[2 * NF + 1] = snap_rows
     return nrow
 
 
@@ -570,6 +606,11 @@ def play_many(C, n, seed0, outs):
         rec = np.zeros((1, NR), dtype=np.int32)
         wps = np.zeros(1, dtype=np.float32)
         play_game(C, seed0 + g, False, rec, wps, outs[g])
+
+
+def counted_rows(rec, out):
+    """The recorded rows of a game up to the point it was decided."""
+    return rec[:int(out[2 * NF + 1])]
 
 
 FIELDS = ["points_A", "points_B", "td_A", "td_B", "fg_made_A", "fg_made_B", "fg_tried_A", "fg_tried_B",
@@ -604,22 +645,26 @@ def load_context(cache):
 def record_game(C, seed):
     rec = np.zeros((MAXROWS, NR), dtype=np.int32)
     wps = np.zeros(MAXROWS, dtype=np.float32)
-    out = np.zeros(NF, dtype=np.int64)
+    out = np.zeros(NX, dtype=np.int64)
     n = play_game(C, seed, True, rec, wps, out)
     return rec[:n], wps[:n], out
 
 
 def stage_run(cache, out_dir, n, seed0):
     C, cfg, meta = load_context(cache)
-    outs = np.zeros((n, NF), dtype=np.int64)
+    full = np.zeros((n, NX), dtype=np.int64)
     t0 = time.time()
-    play_many(C, n, seed0, outs)
+    play_many(C, n, seed0, full)
     log(f"{n} games played in {time.time() - t0:.0f}s")
     os.makedirs(out_dir, exist_ok=True)
-    header = ",".join(["seed"] + FIELDS)
-    table = np.column_stack([seed0 + np.arange(n), outs])
+    outs = full[:, :NF]                       # counted: up to the point each game was decided
+    whistle = full[:, NF:2 * NF]              # the same numbers at the final whistle
+    left = full[:, 2 * NF] * meta["tick_seconds"]
+    header = ",".join(["seed"] + FIELDS + ["seconds_left_when_decided"] + [f"whistle_{f}" for f in FIELDS])
+    table = np.column_stack([seed0 + np.arange(n), outs, left, whistle])
     np.savetxt(f"{out_dir}/sim_games.csv", table, fmt="%d", delimiter=",", header=header, comments="")
-    pa, pb = outs[:, 0], outs[:, 1]
+    pa, pb = whistle[:, 0], whistle[:, 1]
+    assert (np.sign(pa - pb) == np.sign(outs[:, 0] - outs[:, 1])).all(), "a counted score shows the wrong result"
     tied = pa == pb
     credit = np.where(pa > pb, 1.0, np.where(tied, meta["overtime_value_A"], 0.0))
     p = float(credit.mean())
@@ -628,7 +673,16 @@ def stage_run(cache, out_dir, n, seed0):
                "A_wins_in_regulation": round(float((pa > pb).mean()), 4),
                "B_wins_in_regulation": round(float((pb > pa).mean()), 4),
                "tied_after_regulation": round(float(tied.mean()), 4),
-               "averages": {f: round(float(outs[:, j].mean()), 2) for j, f in enumerate(FIELDS)}}
+               "counting_rule": f"each game's numbers are counted up to the last snap at which both teams had at least a "
+                                f"{DECIDED:.1%} chance to win; the game is still played to the final whistle",
+               "share_of_games_decided_before_the_last_snap": round(float((left > 0).mean()), 4),
+               "median_seconds_left_when_decided": float(np.median(left[left > 0])),
+               "share_of_games_with_a_lead_past_the_tracked_gap_when_decided":
+                   round(float((np.abs(outs[:, 0] - outs[:, 1]) > meta["max_score_gap"]).mean()), 4),
+               "share_of_drives_that_score": {t: round(float((outs[:, FIELDS.index(f"td_{t}")] + outs[:, FIELDS.index(f"fg_made_{t}")]).sum()
+                                                             / outs[:, FIELDS.index(f"drives_{t}")].sum()), 4) for t in "AB"},
+               "averages": {f: round(float(outs[:, j].mean()), 2) for j, f in enumerate(FIELDS)},
+               "averages_at_final_whistle": {f: round(float(whistle[:, j].mean()), 2) for j, f in enumerate(FIELDS)}}
     # the typical game: decided in regulation, won by the more frequent winner, box score closest to the median game
     keys = ["points_A", "points_B", "td_A", "td_B", "fg_made_A", "fg_made_B", "special_carries_B", "drives_A", "drives_B"]
     cols = [FIELDS.index(k) for k in keys]
@@ -647,15 +701,29 @@ def stage_run(cache, out_dir, n, seed0):
                                           "share_of_games": round(float(counts[top] / n), 4)}
     summary["median_game"] = {k: float(m) for k, m in zip(keys, med)}
     summary["typical_game"] = {"seed": seed0 + g, "sim_number": g + 1,
-                               "box_score": {f: int(outs[g, j]) for j, f in enumerate(FIELDS)}}
+                               "chosen_from": "games won in regulation by the team that wins more often",
+                               "games_it_was_chosen_from": int(ok.sum()),
+                               "box_score": {f: int(outs[g, j]) for j, f in enumerate(FIELDS)},
+                               "seconds_left_when_decided": int(left[g]),
+                               "score_at_final_whistle": {"A": int(pa[g]), "B": int(pb[g])}}
+    # margins and close games, by winner
+    for tag, won, diff in (("A", pa > pb, outs[:, 0] - outs[:, 1]), ("B", pb > pa, outs[:, 1] - outs[:, 0])):
+        summary[f"when_{tag}_wins"] = {"average_margin": round(float(diff[won].mean()), 2),
+                                        "median_margin": float(np.median(diff[won])),
+                                        "share_won_by_8_or_fewer": round(float((diff[won] <= 8).mean()), 4),
+                                        "average_margin_at_final_whistle": round(float(np.abs(pa - pb)[won].mean()), 2)}
     json.dump(summary, open(f"{out_dir}/sim_summary.json", "w"), indent=1)
     log(json.dumps(summary))
     rec, wps, out = record_game(C, seed0 + g)
-    assert (out == outs[g]).all(), "replay of the typical game does not match"
+    assert (out[:2 * NF + 1] == full[g, :2 * NF + 1]).all(), "replay of the typical game does not match"
     names = ["row_type", "half", "ticks_left", "offense", "down", "to_go", "yards_to_goal", "action", "box", "event",
              "net", "aux", "points_A", "points_B", "flags", "ticks_left_after", "timeouts_after", "detail"]
     plays = [dict({k: int(v) for k, v in zip(names, r)}, win_prob_A=round(float(w), 4)) for r, w in zip(rec, wps)]
     json.dump({"sim_number": g + 1, "of_games": n, "seed": seed0 + g, "tick_seconds": meta["tick_seconds"],
+               "plays_counted": int(out[2 * NF + 1]), "seconds_left_when_decided": int(left[g]),
+               "win_prob_A_before_kickoff": round(float(meta["start_value_A_receives_first"] if int(out[NF + 26]) == 0
+                                                        else meta["start_value_B_receives_first"]), 4),
+               "chosen_from": summary["typical_game"]["chosen_from"],
                "teams": {"A": "perfect kicker", "B": "exactly-2 back"},
                "legend": {"row_type": "0 snap, 1 kickoff, 3 end of half",
                           "action": "0 pass, 1 run, 2 exactly-2 back carry, 3 field goal try, 4 punt, 5 kneel",
