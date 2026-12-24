@@ -1,7 +1,8 @@
 """Build the README charts from the saved results.
 
 Usage: python3 build_charts.py <results_dir> <out_dir>
-Every number is read from the result files. Needs Google Chrome (macOS path) to turn each page into a PNG.
+Numbers are read from the result files; headlines that state a finding are checked against them where the
+script can. Needs Google Chrome (macOS path) to turn each page into a PNG.
 """
 import os
 import sys
@@ -91,15 +92,19 @@ def chart_scoring(out_dir, sim, games):
         svg.append(f'<text x="{x + 22:.1f}" y="{y + 68}" class="val">{pts:.1f}</text>')
         svg.append(f'<text x="{x + 24:.1f}" y="{y + 96}" class="mut" font-size="20">points a game</text>')
     a, b = rows[0][2], rows[1][2]
+    head = (f"Both teams score about {round(a)} points." if round(a) == round(b) else
+            f"The teams score about {round(a)} and {round(b)} points.")
+    fg_share = 3 * rows[1][5] / b
+    assert rows[0][4] > rows[1][4] and 0.4 < fg_share < 0.6, "the scoring chart's subtitle no longer matches the data"
     page(out_dir, "chart_scoring", title="How each team scores", eyebrow="How each team scores",
-         headline=f"Both teams average about {round((a + b) / 2)} points.<br>They get there in different ways.",
-         sub="The back's team scores more touchdowns and turns most of them into 8 points. The kicker's team gets half its points from field goals.",
-         svg="".join(svg), foot=f"Averages across {n:,} simulated games with no blocked kicks. After touchdowns means extra points and two-point tries, plus the rare safety.")
+         headline=f"{head}<br>They get there in different ways.",
+         sub="The back's team scores more touchdowns and makes most of them worth 8. The kicker's team gets half its points from field goals.",
+         svg="".join(svg), foot=f"Averages across {n:,} simulated games, each counted up to the point it was decided. After touchdowns means extra points and two-point tries, plus the rare safety.")
 
 
 def chart_margins(out_dir, sim, games):
     n = len(games)
-    lim = 42
+    lim = 28                             # the model does not track leads past 28 points
     counts = {}
     for g in games:
         m = max(-lim, min(lim, int(g["points_B"]) - int(g["points_A"])))
@@ -115,9 +120,9 @@ def chart_margins(out_dir, sim, games):
         col = BACK if m > 0 else (KICK if m < 0 else CHALK)
         h = hgt * c / top
         svg.append(f'<rect x="{(m + lim) * bw + 1:.1f}" y="{base - h:.1f}" width="{bw - 2:.1f}" height="{h:.1f}" rx="3" fill="{col}"/>')
-    for t in range(-40, 41, 10):
+    for t in range(-lim, lim + 1, 7):
         x = (t + lim + 0.5) * bw
-        lab = "tie" if t == 0 else (f"{abs(t)}+" if abs(t) == 40 else str(abs(t)))
+        lab = "tie" if t == 0 else (f"{abs(t)}+" if abs(t) == lim else str(abs(t)))
         svg.append(f'<text x="{x:.1f}" y="{base + 34}" class="mut" text-anchor="middle">{lab}</text>')
     svg.append(f'<text x="0" y="{base + 70}" class="lab" font-size="20">KICKER\'S TEAM WINS BY</text>')
     svg.append(f'<text x="1424" y="{base + 70}" class="lab" font-size="20" text-anchor="end">BACK\'S TEAM WINS BY</text>')
@@ -125,10 +130,13 @@ def chart_margins(out_dir, sim, games):
     svg.append(chip(1090, 70, BACK) + f'<text x="1124" y="72" class="val" font-size="64">{100 * pb:.0f}%</text><text x="1126" y="104" class="mut">of games won by the back\'s team</text>')
     svg.append(chip(40, 70, KICK) + f'<text x="74" y="72" class="val" font-size="64">{100 * pa:.0f}%</text><text x="76" y="104" class="mut">won by the kicker\'s team</text>')
     svg.append(f'<text x="712" y="40" class="mut" text-anchor="middle">{100 * tie:.0f}% tied, go to overtime</text>')
-    page(out_dir, "chart_margins", title="Final margins across the simulated games", eyebrow="Final margins",
+    wb, wa = sim["when_B_wins"], sim["when_A_wins"]
+    assert pb > pa and wa["median_margin"] > wb["median_margin"], "the margins chart's headline no longer matches the data"
+    page(out_dir, "chart_margins", title="Winning margins across the simulated games", eyebrow="Winning margins",
          headline="The back wins more often.<br>The kicker wins bigger.",
-         sub="Each bar is the share of simulated games that ended with that margin. The back's wins cluster in close games.",
-         svg="".join(svg), foot=f"{n:,} simulated games, no blocked kicks, both teams playing the solved strategy. Margins beyond 40 are grouped at the ends.")
+         sub=(f"Half of the back's team's wins are by {wb['median_margin']:.0f} points or fewer. "
+              f"For the kicker's team the halfway mark is {wa['median_margin']:.0f} points."),
+         svg="".join(svg), foot=f"{n:,} simulated games, each scored up to the point it was decided. The model does not track leads past {lim} points, so bigger margins are grouped at the ends.")
 
 
 def chart_always_kick(out_dir, nb, ak):
@@ -155,8 +163,9 @@ def chart_always_kick(out_dir, nb, ak):
     svg.append(f'<text x="1110" y="150" class="val" font-size="72">{17 * opt_avg:.1f}</text><text x="1112" y="186" class="mut">wins a season with the solved strategy</text>')
     svg.append(f'<text x="1110" y="290" class="val" font-size="72">{17 * ak["always_kick_vs_plain"]:.1f}</text><text x="1112" y="326" class="mut">wins a season kicking every snap</text>')
     page(out_dir, "chart_always_kick", title="Why the kicker should not kick on every snap", eyebrow="Why not just take the 3 every time?",
-         headline=f"Kicking on every snap costs the<br>kicker's team {words.get(lost, str(lost))} wins a season.",
-         sub="The 3 points are still there on 4th down, so three tries at a touchdown first are close to free. Kicking right away also hands the ball straight back.",
+         headline=f"Kicking on every snap costs the<br>kicker's team about {words.get(lost, str(lost))} wins a season.",
+         eyebrow_r="The perfect kicker's team",
+         sub="He can still kick on 4th down, so three tries at a touchdown first cost little. Kicking at once also hands the ball back.",
          svg="".join(svg), foot="Kicker's chance to win a game, no blocked kicks. Season wins are 17 times the chance to beat an average team.")
 
 
@@ -187,7 +196,8 @@ def chart_kick_map(out_dir, ak):
             xx = x0 + (99 - t) * px
             svg.append(f'<line x1="{xx:.1f}" x2="{xx:.1f}" y1="{y + 56}" y2="{y + 68}" stroke="{CHALK}" stroke-opacity=".4" stroke-width="2"/>')
     page(out_dir, "chart_kick_map", h=460, title="Where the perfect kicker kicks before fourth down", eyebrow="When the kicker takes the 3",
-         headline="He kicks early only when pinned<br>near his own goal line.",
+         eyebrow_r="Perfect kicker vs an average team",
+         headline="Early in a game he kicks before 4th down<br>only when pinned near his own goal line.",
          sub="Blue is where the solved strategy kicks a field goal right away, with 10 yards to go, at the opening kickoff of a tied game.",
          svg="".join(svg), foot="No blocked kicks, against an average team. Deep in his own end a turnover or safety costs the most, so the sure 3 wins out.")
 
@@ -256,7 +266,7 @@ def chart_floor(out_dir, nb):
     best = f_avg > max(b_avg, k_avg) and f_k > 0.5
     page(out_dir, "chart_floor", h=470, title="A back with a 2-yard floor compared with the two original players", eyebrow="What if the back could break long runs?",
          eyebrow_r="The 2-yard-floor back",
-         headline=("Swap the cap for a floor and the back<br>becomes the best of the three." if best
+         headline=("Swap the cap for a floor and the back's<br>team wins the most games of the three." if best
                    else "A 2-yard floor makes the back<br>a different player."),
          sub="A third player: a league-average back whose carries can never gain less than 2 yards but can still break long runs.",
          svg="".join(svg), foot="Exact solve, no blocked kicks. The 2-yard-floor back's carries are real NFL carries with any gain under 2 raised to 2. He still fumbles at the real rate.")
@@ -395,6 +405,8 @@ GO, FGC, PUNT = "#00a888", "#d28e05", "#5d6d63"
 
 def chart_fourth_down(out_dir, tables):
     grids = tables["fourth_down"]["choice"]
+    edges = tables["fourth_down"]["edge_over_next_best_choice"]
+    CLOSE = 0.5                          # a call within this many points of the next best is drawn lighter
     cols = {0: GO, 1: FGC, 2: PUNT}
     pw, rh, top = 672, 25, 74
     cw = pw / 99.0
@@ -405,12 +417,14 @@ def chart_fourth_down(out_dir, tables):
         for r, row in enumerate(grids[key]):
             y = top + r * rh
             c0, start = None, 0
-            cells = [row[99 - 1 - k] for k in range(99)]          # left to right: own goal line to the opposing goal line
+            # left to right: own goal line to the opposing goal line; a cell is its choice and whether it is a close call
+            cells = [(row[99 - 1 - k], edges[key][r][99 - 1 - k] < CLOSE) for k in range(99)]
             for k in range(100):
                 c = cells[k] if k < 99 else None
                 if c != c0:
-                    if c0 is not None and c0 >= 0:
-                        svg.append(f'<rect x="{x0 + 44 + start * cw:.1f}" y="{y}" width="{(k - start) * cw + 0.4:.1f}" height="{rh - 2}" fill="{cols[c0]}"/>')
+                    if c0 is not None and c0[0] >= 0:
+                        svg.append(f'<rect x="{x0 + 44 + start * cw:.1f}" y="{y}" width="{(k - start) * cw + 0.4:.1f}" height="{rh - 2}" '
+                                   f'fill="{cols[c0[0]]}" fill-opacity="{0.42 if c0[1] else 1}"/>')
                     c0, start = c, k
             if r in (0, 4, 9, 14):
                 svg.append(f'<text x="{x0 + 34}" y="{y + 18}" class="mut" font-size="18" text-anchor="end">{r + 1}</text>')
@@ -423,10 +437,13 @@ def chart_fourth_down(out_dir, tables):
     for col, lab in ((GO, "GO FOR IT"), (FGC, "KICK A FIELD GOAL"), (PUNT, "PUNT")):
         svg.append(f'<rect x="{lx}" y="{ly - 20}" width="22" height="22" rx="5" fill="{col}"/><text x="{lx + 34}" y="{ly}" class="lab" font-size="20">{lab}</text>')
         lx += 80 + 13.5 * len(lab)
+    svg.append(f'<rect x="{lx}" y="{ly - 20}" width="22" height="22" rx="5" fill="{GO}" fill-opacity=".42"/>'
+               f'<rect x="{lx + 26}" y="{ly - 20}" width="22" height="22" rx="5" fill="{FGC}" fill-opacity=".42"/>'
+               f'<text x="{lx + 60}" y="{ly}" class="lab" font-size="20">DIMMED: A CLOSE CALL</text>')
     page(out_dir, "chart_fourth_down", h=ly + 16, title="Fourth-down choices for both teams", eyebrow="Fourth down",
          headline="On fourth down the back's team goes for it<br>and the kicker's team takes the points.",
          sub="The best fourth-down choice from every spot on the field, at the opening kickoff of a tied game.",
-         svg="".join(svg), foot="From the solved strategies with no blocked kicks. Rows are yards to go, columns are field position.")
+         svg="".join(svg), foot="Solved strategies, no blocked kicks. A close call is one where the next best choice is within half a point of win probability.")
 
 
 def chart_wp_game(out_dir, results):
@@ -479,7 +496,7 @@ def chart_wp_game(out_dir, results):
     lead = sum(1 for (t, w) in pts if w > 0.5) / len(pts)
     page(out_dir, "chart_wp_game", h=y1 + 84, title="Win probability through the typical simulated game", eyebrow="The typical game, play by play",
          headline=f"The typical game ended back {final[1]}, kicker {final[0]}.<br>Here is how the chance to win moved.",
-         sub=f"Chance to win after every play of simulated game {g['sim_number']:,}, the one closest to the middle of all {g['of_games']:,}.",
+         sub=f"Chance to win after every play of simulated game {g['sim_number']:,} of {g['of_games']:,}: the back's-team win closest to the median box score.",
          svg="".join(svg), foot="The line is the back's team's chance to win under the solved strategies. Each mark is a score by the team shown.")
 
 
@@ -520,13 +537,13 @@ def chart_season(out_dir, nb):
 def chart_fg_distance(out_dir, tables):
     sim_d = tables["usage"]["kicker_field_goal_tries"]
     real = tables["real_field_goal_tries"]
-    bins = list(range(20, 120, 5))
+    bins = list(range(15, 120, 5))
     def shares(by):
         tot = sum(by)
         return [sum(by[b:b + 5]) / tot for b in bins]
     a, r = shares(sim_d["by_distance"]), shares(real["by_distance"])
     top = max(max(a), max(r))
-    x0, bw, base, hgt = 0, 71.2, 400, 340
+    x0, bw, base, hgt = 0, 1424 / len(bins), 400, 340
     svg = [f'<line x1="0" x2="1424" y1="{base}" y2="{base}" stroke="{CHALK}" stroke-opacity=".35" stroke-width="2"/>']
     for i, b in enumerate(bins):
         x = x0 + i * bw
@@ -535,7 +552,7 @@ def chart_fg_distance(out_dir, tables):
         hr = hgt * r[i] / top
         if r[i] > 0.0005:
             svg.append(f'<rect x="{x + 12:.1f}" y="{base - hr:.1f}" width="{bw - 24:.1f}" height="{hr:.1f}" rx="3" fill="none" stroke="{CHALK}" stroke-width="2.5" stroke-dasharray="1 0"/>')
-        if i % 2 == 0:
+        if b % 10 == 0:
             svg.append(f'<text x="{x + bw / 2:.1f}" y="{base + 32}" class="mut" font-size="20" text-anchor="middle">{b}</text>')
     svg.append(f'<text x="712" y="{base + 68}" class="mut" text-anchor="middle">length of the field goal try, in yards</text>')
     lx = 880
@@ -544,13 +561,13 @@ def chart_fg_distance(out_dir, tables):
     page(out_dir, "chart_fg_distance", h=base + 84, title="Length of the perfect kicker's field goal tries", eyebrow="How the kicker gets used",
          headline=f"His typical field goal is from {sim_d['median_distance']:.0f} yards.<br>The longest real one made is {real['longest_made']}.",
          sub=f"He tries {sim_d['per_game']:.1f} a game and {100 * sim_d['share_60_or_longer']:.0f}% are from 60 yards or longer. For real NFL kickers that share is {100 * real['share_60_or_longer']:.0f}%.",
-         svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games, no blocked kicks, and {real['tries']:,} real field goal tries. Bars show the share of tries in each 5-yard range.")
+         svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games, each counted up to the point it was decided, and {real['tries']:,} real field goal tries. Bars are the share of tries in each 5-yard range, labeled by where the range starts.")
 
 
 def chart_back_usage(out_dir, tables):
-    live = tables["usage"]["in_doubt"]       # decided games are left out: every call is worth the same there
-    snaps = live["back_team_snaps_by_down_and_to_go"]
-    carries = live["back_carries_by_down_and_to_go"]
+    u = tables["usage"]                      # each game is counted only up to the point it was decided
+    snaps = u["back_team_snaps_by_down_and_to_go"]
+    carries = u["back_carries_by_down_and_to_go"]
     x0, cw, y0, rh = 150, 124, 64, 96
     svg = [f'<text x="{x0}" y="16" class="mut" font-size="18">YARDS TO GO</text>']
     for c in range(10):
@@ -566,9 +583,9 @@ def chart_back_usage(out_dir, tables):
             tc = INK if share > 0.6 else CHALK
             svg.append(f'<text x="{x + (cw - 8) / 2:.0f}" y="{y + 56}" font-size="34" font-weight="900" fill="{tc}" text-anchor="middle">{100 * share:.0f}%</text>')
     page(out_dir, "chart_back_usage", h=y0 + 18 + 4 * rh + 6, title="How often the exactly-2 back carries, by down and distance", eyebrow="How the back gets used",
-         headline="The back gets the ball when a sure<br>2 yards is exactly enough.",
-         sub=f"Share of his team's snaps where he carries while the game is still in doubt. That is about {live['back_carries_per_game']:.0f} carries a game.",
-         svg="".join(svg), foot=f"{tables['usage']['games']:,} simulated games against the perfect kicker's team. In doubt means each team still has at least a 1% chance to win.")
+         headline="The back gets the ball when 2 yards a carry<br>is sure to reach the line to gain.",
+         sub=f"Share of his team's snaps where he carries, by down and yards to go. That is about {u['calls_per_game']["back's team"]['exactly-2 back carry']:.0f} carries a game.",
+         svg="".join(svg), foot=f"{u['games']:,} simulated games against the perfect kicker's team, each counted up to the point it was decided. The small shares beyond his reach come at the end of a half or late with a big lead.")
 
 
 def main(results, out_dir):

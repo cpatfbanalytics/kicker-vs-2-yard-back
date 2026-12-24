@@ -176,7 +176,7 @@ def describe(p):
     elif act == 5:
         cap = "Kneel down"
     elif act == 2 and not (fl & 1):
-        cap = "Exactly-2 back carries for 2"
+        cap = f"Exactly-2 back carries for {net}"          # 2, or 1 when the goal line is a yard away
     elif det == 8 or fl & 1:
         cap = f"Penalty, {abs(net)} yards " + ("on the defense" if net > 0 else "on the offense")
     elif det == 5:
@@ -224,9 +224,13 @@ def build_beats(game, n_games):
     stats = {0: {"td": 0, "fgm": 0, "fga": 0, "long": 0, "to": 0, "two_m": 0, "two_a": 0, "carries": 0},
              1: {"td": 0, "fgm": 0, "fga": 0, "long": 0, "to": 0, "two_m": 0, "two_a": 0, "carries": 0}}
     beats, wp_pts = [], []
+    if "win_prob_A_before_kickoff" in game:
+        wp_pts.append((0, game["win_prob_A_before_kickoff"]))      # the opening card shows the chance before the kickoff
     score = [0, 0]
     to_left = [3, 3]
-    footer = f"Simulated game {game['sim_number']:,} of {n_games:,}, the one closest to the median box score. Not a prediction."
+    winner = "back's team" if plays[-1]["points_B"] > plays[-1]["points_A"] else "kicker's team"
+    footer = (f"Simulated game {game['sim_number']:,} of {n_games:,}: the {winner} win whose box score is closest "
+              f"to the median game. Not a prediction.")
 
     def elapsed(half, ticks):
         return (half - 1) * 1800 + (360 * tick_s - max(ticks, 0) * tick_s)
@@ -239,7 +243,7 @@ def build_beats(game, n_games):
         b.update(kw)
         return b
 
-    beats.append(base(plays[0], poss=None, big=("10,000 SIMULATED GAMES", "Here is the most typical one"), frames=44))
+    beats.append(base(plays[0], poss=None, big=(f"{n_games:,} SIMULATED GAMES", "Here is a typical one"), frames=44))
     drive_start = None
     for i, p in enumerate(plays):
         o = p["offense"]
@@ -254,6 +258,7 @@ def build_beats(game, n_games):
             b = base(plays[i - 1], big=big, frames=70 if last else 26, poss=None)
             b["q"], b["clock"] = ("FINAL", "") if last else ("HALF", "")
             beats.append(b)
+            to_left = [3, 3]                                           # each team gets its timeouts back at halftime
             continue
         if p["row_type"] == 1:
             if p["ticks_left"] <= 0:

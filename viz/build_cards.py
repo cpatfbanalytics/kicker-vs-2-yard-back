@@ -1,7 +1,8 @@
 """Build the two share images (question and answer) from the saved no-blocks results.
 
 Usage: python3 build_cards.py <no_blocks.json> <out_dir>
-Every number on the cards is read from the results file.
+The win probabilities and win totals are read from the results file. The data and model sizes in the
+method box (games, seasons, situations solved) are typed in below and must be updated if the model changes.
 """
 import os
 import json
