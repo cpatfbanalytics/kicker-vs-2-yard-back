@@ -63,7 +63,9 @@ def policy_notes(pol, TA, cfg):
         kick = {}
         for d in range(1, 5):
             xs = [x for x in range(10, 100) if act[o, sidx(d, 10, x), s0] == 1]
-            kick[f"down {d}, 10 to go"] = (f"kicks from {len(xs)} of 90 yard lines; farthest is own {100 - max(xs)}"
+            far = max(xs) if xs else 0                  # the kick taken farthest from the opposing goal line
+            spot = f"own {100 - far}" if far > 50 else ("midfield" if far == 50 else f"the opposing {far}")
+            kick[f"down {d}, 10 to go"] = (f"kicks from {len(xs)} of 90 yard lines; farthest is {spot}"
                                            if xs else "never kicks")
         rows["field goal use"] = kick
         out[f"{'A' if o == 0 else 'B'} offense ({NAMES[TA['types'][o]]})"] = rows

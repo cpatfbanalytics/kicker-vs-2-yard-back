@@ -146,7 +146,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is the opposing 44"
      }
     },
     "B offense (average team)": {
@@ -275,7 +275,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is the opposing 44"
      }
     }
    }
@@ -526,7 +526,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 28 of 90 yard lines; farthest is own 63"
+      "down 4, 10 to go": "kicks from 28 of 90 yard lines; farthest is the opposing 37"
      }
     }
    }
@@ -777,7 +777,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is the opposing 44"
      }
     }
    }
@@ -921,7 +921,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 31 of 90 yard lines; farthest is own 60"
+      "down 4, 10 to go": "kicks from 31 of 90 yard lines; farthest is the opposing 40"
      }
     },
     "B offense (average team)": {
@@ -1050,7 +1050,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is own 59"
+      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is the opposing 41"
      }
     }
    }
@@ -1301,7 +1301,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 29 of 90 yard lines; farthest is own 62"
+      "down 4, 10 to go": "kicks from 29 of 90 yard lines; farthest is the opposing 38"
      }
     }
    }
@@ -1552,7 +1552,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is own 56"
+      "down 4, 10 to go": "kicks from 35 of 90 yard lines; farthest is the opposing 44"
      }
     }
    }
@@ -1707,7 +1707,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is own 59"
+      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is the opposing 41"
      }
     },
     "B offense (average team)": {
@@ -1847,7 +1847,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 28 of 90 yard lines; farthest is own 63"
+      "down 4, 10 to go": "kicks from 28 of 90 yard lines; farthest is the opposing 37"
      }
     }
    }
@@ -2109,7 +2109,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 31 of 90 yard lines; farthest is own 60"
+      "down 4, 10 to go": "kicks from 31 of 90 yard lines; farthest is the opposing 40"
      }
     }
    }
@@ -2382,7 +2382,7 @@
       "down 1, 10 to go": "never kicks",
       "down 2, 10 to go": "never kicks",
       "down 3, 10 to go": "never kicks",
-      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is own 59"
+      "down 4, 10 to go": "kicks from 32 of 90 yard lines; farthest is the opposing 41"
      }
     }
    }
